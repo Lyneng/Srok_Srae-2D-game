@@ -1,0 +1,2822 @@
+tile_set: "/assets/tiles/terrain.tilesource"
+layers {
+  id: "overhead"
+  z: 0.0
+  is_visible: 1
+  cell {
+    x: 29
+    y: 39
+    tile: 316
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 39
+    tile: 317
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 38
+    tile: 319
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 38
+    tile: 320
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 38
+    tile: 321
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 38
+    tile: 322
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 38
+    tile: 323
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 38
+    tile: 324
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 38
+    tile: 325
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 38
+    tile: 326
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 38
+    tile: 327
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 38
+    tile: 328
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 38
+    tile: 329
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 38
+    tile: 330
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 38
+    tile: 331
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 37
+    tile: 319
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 37
+    tile: 320
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 37
+    tile: 321
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 37
+    tile: 322
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 37
+    tile: 334
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 37
+    tile: 335
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 37
+    tile: 336
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 37
+    tile: 337
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 37
+    tile: 338
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 37
+    tile: 339
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 37
+    tile: 340
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 37
+    tile: 341
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 37
+    tile: 342
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 37
+    tile: 343
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 37
+    tile: 344
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 37
+    tile: 345
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 38
+    y: 37
+    tile: 331
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 37
+    tile: 346
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 37
+    tile: 347
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 37
+    tile: 348
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 36
+    tile: 334
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 36
+    tile: 335
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 36
+    tile: 336
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 36
+    tile: 337
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 36
+    tile: 350
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 36
+    tile: 352
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 36
+    tile: 354
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 36
+    tile: 356
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 36
+    tile: 358
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 17
+    y: 36
+    tile: 359
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 25
+    y: 36
+    tile: 360
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 36
+    tile: 362
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 36
+    tile: 364
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 36
+    tile: 366
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 36
+    tile: 368
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 36
+    tile: 370
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 36
+    tile: 372
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 36
+    tile: 374
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 36
+    tile: 376
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 34
+    y: 36
+    tile: 377
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 37
+    y: 36
+    tile: 346
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 38
+    y: 36
+    tile: 347
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 39
+    y: 36
+    tile: 348
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 36
+    tile: 378
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 36
+    tile: 380
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 36
+    tile: 382
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 36
+    tile: 384
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 36
+    tile: 386
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 36
+    tile: 388
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 57
+    y: 36
+    tile: 389
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 35
+    tile: 350
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 35
+    tile: 352
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 35
+    tile: 354
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 35
+    tile: 356
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 35
+    tile: 358
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 35
+    tile: 394
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 35
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 35
+    tile: 398
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 35
+    tile: 400
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 35
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 17
+    y: 35
+    tile: 402
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 35
+    tile: 404
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 35
+    tile: 406
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 35
+    tile: 412
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 35
+    tile: 414
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 35
+    tile: 378
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 35
+    tile: 380
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 37
+    y: 35
+    tile: 382
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 38
+    y: 35
+    tile: 384
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 39
+    y: 35
+    tile: 386
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 40
+    y: 35
+    tile: 388
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 35
+    tile: 389
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 35
+    tile: 421
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 35
+    tile: 423
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 35
+    tile: 425
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 35
+    tile: 427
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 35
+    tile: 429
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 35
+    tile: 431
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 57
+    y: 35
+    tile: 432
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 34
+    tile: 433
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 34
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 34
+    tile: 398
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 34
+    tile: 400
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 34
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 34
+    tile: 402
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 34
+    tile: 421
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 34
+    tile: 423
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 37
+    y: 34
+    tile: 425
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 38
+    y: 34
+    tile: 427
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 39
+    y: 34
+    tile: 429
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 40
+    y: 34
+    tile: 431
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 34
+    tile: 432
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 26
+    tile: 87
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 26
+    tile: 88
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 26
+    tile: 87
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 26
+    tile: 88
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 25
+    tile: 91
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 25
+    tile: 92
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 25
+    tile: 93
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 25
+    tile: 94
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 25
+    tile: 515
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 25
+    tile: 516
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 25
+    tile: 517
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 25
+    tile: 518
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 25
+    tile: 316
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 25
+    tile: 317
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 2
+    y: 24
+    tile: 95
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 3
+    y: 24
+    tile: 96
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 24
+    tile: 97
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 24
+    tile: 98
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 24
+    tile: 99
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 24
+    tile: 100
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 24
+    tile: 101
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 24
+    tile: 102
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 24
+    tile: 103
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 24
+    tile: 104
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 24
+    tile: 105
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 24
+    tile: 520
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 24
+    tile: 521
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 24
+    tile: 522
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 24
+    tile: 523
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 24
+    tile: 524
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 24
+    tile: 526
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 24
+    tile: 527
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 24
+    tile: 528
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 24
+    tile: 323
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 24
+    tile: 324
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 24
+    tile: 325
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 24
+    tile: 326
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 24
+    tile: 327
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 24
+    tile: 328
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 24
+    tile: 329
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 24
+    tile: 330
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 3
+    y: 23
+    tile: 112
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 23
+    tile: 113
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 23
+    tile: 114
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 23
+    tile: 115
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 23
+    tile: 116
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 23
+    tile: 117
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 23
+    tile: 118
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 23
+    tile: 120
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 23
+    tile: 531
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 23
+    tile: 532
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 23
+    tile: 533
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 23
+    tile: 112
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 23
+    tile: 113
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 23
+    tile: 114
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 23
+    tile: 115
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 23
+    tile: 116
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 23
+    tile: 117
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 23
+    tile: 118
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 23
+    tile: 338
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 23
+    tile: 339
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 23
+    tile: 340
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 23
+    tile: 341
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 23
+    tile: 342
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 23
+    tile: 343
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 23
+    tile: 344
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 23
+    tile: 345
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 3
+    y: 22
+    tile: 126
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 22
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 22
+    tile: 130
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 22
+    tile: 132
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 22
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 22
+    tile: 135
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 22
+    tile: 541
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 22
+    tile: 542
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 22
+    tile: 543
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 22
+    tile: 544
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 22
+    tile: 545
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 22
+    tile: 546
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 17
+    y: 22
+    tile: 547
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 22
+    tile: 126
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 22
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 22
+    tile: 130
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 22
+    tile: 132
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 22
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 22
+    tile: 135
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 47
+    y: 22
+    tile: 360
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 22
+    tile: 362
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 22
+    tile: 364
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 22
+    tile: 366
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 22
+    tile: 368
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 22
+    tile: 370
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 22
+    tile: 372
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 22
+    tile: 374
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 22
+    tile: 376
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 22
+    tile: 377
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 21
+    tile: 566
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 21
+    tile: 568
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 21
+    tile: 570
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 21
+    tile: 572
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 21
+    tile: 574
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 21
+    tile: 576
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 17
+    y: 21
+    tile: 577
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 21
+    tile: 404
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 21
+    tile: 406
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 21
+    tile: 412
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 21
+    tile: 414
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 20
+    tile: 591
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 20
+    tile: 596
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 20
+    tile: 600
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 23
+    y: 19
+    tile: 103
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 24
+    y: 19
+    tile: 104
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 25
+    y: 19
+    tile: 105
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 19
+    tile: 614
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 19
+    tile: 615
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 24
+    y: 18
+    tile: 120
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 18
+    tile: 103
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 18
+    tile: 104
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 37
+    y: 18
+    tile: 105
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 18
+    tile: 624
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 18
+    tile: 625
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 1
+    y: 17
+    tile: 103
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 2
+    y: 17
+    tile: 104
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 3
+    y: 17
+    tile: 105
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 17
+    tile: 120
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 17
+    tile: 639
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 2
+    y: 16
+    tile: 120
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 12
+    tile: 648
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 12
+    tile: 649
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 17
+    y: 12
+    tile: 650
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 18
+    y: 12
+    tile: 651
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 19
+    y: 12
+    tile: 652
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 20
+    y: 12
+    tile: 653
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 14
+    y: 11
+    tile: 657
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 15
+    y: 11
+    tile: 659
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 16
+    y: 11
+    tile: 661
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 17
+    y: 11
+    tile: 663
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 18
+    y: 11
+    tile: 665
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 19
+    y: 11
+    tile: 667
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 20
+    y: 11
+    tile: 668
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 11
+    tile: 672
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 28
+    y: 11
+    tile: 674
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 11
+    tile: 675
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 10
+    tile: 87
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 10
+    tile: 88
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 10
+    tile: 684
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 29
+    y: 10
+    tile: 687
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 39
+    y: 10
+    tile: 689
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 40
+    y: 10
+    tile: 690
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 10
+    tile: 691
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 42
+    y: 10
+    tile: 692
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 10
+    tile: 690
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 10
+    tile: 693
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 45
+    y: 10
+    tile: 694
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 10
+    tile: 695
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 10
+    tile: 696
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 10
+    tile: 697
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 10
+    tile: 698
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 10
+    tile: 699
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 10
+    tile: 700
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 10
+    tile: 701
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 9
+    tile: 702
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 9
+    tile: 703
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 9
+    tile: 704
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 9
+    tile: 705
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 38
+    y: 9
+    tile: 714
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 39
+    y: 9
+    tile: 716
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 40
+    y: 9
+    tile: 718
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 9
+    tile: 720
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 42
+    y: 9
+    tile: 722
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 9
+    tile: 718
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 9
+    tile: 725
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 45
+    y: 9
+    tile: 726
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 9
+    tile: 727
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 9
+    tile: 729
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 9
+    tile: 731
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 9
+    tile: 733
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 9
+    tile: 735
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 9
+    tile: 737
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 9
+    tile: 739
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 9
+    tile: 740
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 3
+    y: 8
+    tile: 742
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 8
+    tile: 743
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 8
+    tile: 744
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 8
+    tile: 745
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 8
+    tile: 746
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 8
+    tile: 747
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 8
+    tile: 748
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 8
+    tile: 749
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 8
+    tile: 87
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 34
+    y: 8
+    tile: 88
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 7
+    tile: 112
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 7
+    tile: 113
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 7
+    tile: 114
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 7
+    tile: 115
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 7
+    tile: 116
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 7
+    tile: 117
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 10
+    y: 7
+    tile: 118
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 7
+    tile: 515
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 7
+    tile: 763
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 34
+    y: 7
+    tile: 764
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 7
+    tile: 765
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 4
+    y: 6
+    tile: 126
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 5
+    y: 6
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 6
+    y: 6
+    tile: 130
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 7
+    y: 6
+    tile: 132
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 8
+    y: 6
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 9
+    y: 6
+    tile: 135
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 30
+    y: 6
+    tile: 520
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 6
+    tile: 781
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 6
+    tile: 782
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 6
+    tile: 783
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 34
+    y: 6
+    tile: 785
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 6
+    tile: 786
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 6
+    tile: 787
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 37
+    y: 6
+    tile: 528
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 5
+    tile: 112
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 5
+    tile: 113
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 5
+    tile: 114
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 34
+    y: 5
+    tile: 115
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 5
+    tile: 116
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 5
+    tile: 117
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 37
+    y: 5
+    tile: 118
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 5
+    tile: 319
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 42
+    y: 5
+    tile: 320
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 5
+    tile: 321
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 5
+    tile: 322
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 5
+    tile: 331
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 5
+    tile: 319
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 5
+    tile: 320
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 57
+    y: 5
+    tile: 321
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 58
+    y: 5
+    tile: 322
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 31
+    y: 4
+    tile: 126
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 32
+    y: 4
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 33
+    y: 4
+    tile: 130
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 34
+    y: 4
+    tile: 132
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 35
+    y: 4
+    tile: 128
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 36
+    y: 4
+    tile: 135
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 4
+    tile: 334
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 42
+    y: 4
+    tile: 335
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 4
+    tile: 336
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 4
+    tile: 337
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 4
+    tile: 346
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 4
+    tile: 347
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 4
+    tile: 348
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 4
+    tile: 334
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 4
+    tile: 335
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 57
+    y: 4
+    tile: 336
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 58
+    y: 4
+    tile: 337
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 11
+    y: 3
+    tile: 103
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 3
+    tile: 104
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 13
+    y: 3
+    tile: 105
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 25
+    y: 3
+    tile: 103
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 3
+    tile: 104
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 27
+    y: 3
+    tile: 105
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 40
+    y: 3
+    tile: 350
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 3
+    tile: 352
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 42
+    y: 3
+    tile: 354
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 3
+    tile: 356
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 3
+    tile: 358
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 45
+    y: 3
+    tile: 359
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 47
+    y: 3
+    tile: 378
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 3
+    tile: 380
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 3
+    tile: 382
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 3
+    tile: 384
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 3
+    tile: 386
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 3
+    tile: 388
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 3
+    tile: 389
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 3
+    tile: 350
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 3
+    tile: 352
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 3
+    tile: 354
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 57
+    y: 3
+    tile: 356
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 58
+    y: 3
+    tile: 358
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 59
+    y: 3
+    tile: 359
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 12
+    y: 2
+    tile: 120
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 26
+    y: 2
+    tile: 120
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 40
+    y: 2
+    tile: 433
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 41
+    y: 2
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 42
+    y: 2
+    tile: 398
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 43
+    y: 2
+    tile: 400
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 44
+    y: 2
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 45
+    y: 2
+    tile: 402
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 47
+    y: 2
+    tile: 421
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 48
+    y: 2
+    tile: 423
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 49
+    y: 2
+    tile: 425
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 50
+    y: 2
+    tile: 427
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 51
+    y: 2
+    tile: 429
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 52
+    y: 2
+    tile: 431
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 53
+    y: 2
+    tile: 432
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 54
+    y: 2
+    tile: 433
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 55
+    y: 2
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 56
+    y: 2
+    tile: 398
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 57
+    y: 2
+    tile: 400
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 58
+    y: 2
+    tile: 396
+    h_flip: 0
+    v_flip: 0
+  }
+  cell {
+    x: 59
+    y: 2
+    tile: 402
+    h_flip: 0
+    v_flip: 0
+  }
+}
+material: "/builtins/materials/tile_map.material"
+blend_mode: BLEND_MODE_ALPHA

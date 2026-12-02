@@ -1,0 +1,152 @@
+key_trigger {
+  input: KEY_W
+  action: "up"
+}
+key_trigger {
+  input: KEY_UP
+  action: "up"
+}
+key_trigger {
+  input: KEY_S
+  action: "down"
+}
+key_trigger {
+  input: KEY_DOWN
+  action: "down"
+}
+key_trigger {
+  input: KEY_A
+  action: "left"
+}
+key_trigger {
+  input: KEY_LEFT
+  action: "left"
+}
+key_trigger {
+  input: KEY_D
+  action: "right"
+}
+key_trigger {
+  input: KEY_RIGHT
+  action: "right"
+}
+key_trigger {
+  input: KEY_SPACE
+  action: "use"
+}
+key_trigger {
+  input: KEY_E
+  action: "interact"
+}
+key_trigger {
+  input: KEY_ENTER
+  action: "interact"
+}
+key_trigger {
+  input: KEY_F
+  action: "eat"
+}
+key_trigger {
+  input: KEY_ESC
+  action: "back"
+}
+key_trigger {
+  input: KEY_I
+  action: "inventory"
+}
+key_trigger {
+  input: KEY_TAB
+  action: "inventory"
+}
+key_trigger {
+  input: KEY_C
+  action: "craft"
+}
+key_trigger {
+  input: KEY_M
+  action: "map"
+}
+key_trigger {
+  input: KEY_BACKSPACE
+  action: "backspace"
+}
+key_trigger {
+  input: KEY_ENTER
+  action: "confirm"
+}
+key_trigger {
+  input: KEY_P
+  action: "pause"
+}
+key_trigger {
+  input: KEY_Q
+  action: "quests"
+}
+key_trigger {
+  input: KEY_LSHIFT
+  action: "sprint"
+}
+key_trigger {
+  input: KEY_RSHIFT
+  action: "sprint"
+}
+key_trigger {
+  input: KEY_1
+  action: "hot1"
+}
+key_trigger {
+  input: KEY_2
+  action: "hot2"
+}
+key_trigger {
+  input: KEY_3
+  action: "hot3"
+}
+key_trigger {
+  input: KEY_4
+  action: "hot4"
+}
+key_trigger {
+  input: KEY_5
+  action: "hot5"
+}
+key_trigger {
+  input: KEY_6
+  action: "hot6"
+}
+key_trigger {
+  input: KEY_7
+  action: "hot7"
+}
+key_trigger {
+  input: KEY_8
+  action: "hot8"
+}
+key_trigger {
+  input: KEY_9
+  action: "hot9"
+}
+key_trigger {
+  input: KEY_0
+  action: "hot10"
+}
+mouse_trigger {
+  input: MOUSE_BUTTON_LEFT
+  action: "click"
+}
+mouse_trigger {
+  input: MOUSE_BUTTON_RIGHT
+  action: "interact"
+}
+mouse_trigger {
+  input: MOUSE_WHEEL_UP
+  action: "hot_prev"
+}
+mouse_trigger {
+  input: MOUSE_WHEEL_DOWN
+  action: "hot_next"
+}
+text_trigger {
+  input: TEXT
+  action: "text"
+}

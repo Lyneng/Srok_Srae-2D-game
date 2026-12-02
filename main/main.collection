@@ -1,0 +1,137 @@
+name: "main"
+instances {
+  id: "zone_farm"
+  prototype: "/main/zones/farm.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_village"
+  prototype: "/main/zones/village.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_wat"
+  prototype: "/main/zones/wat.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_river"
+  prototype: "/main/zones/river.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_forest"
+  prototype: "/main/zones/forest.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_town"
+  prototype: "/main/zones/town.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_kep"
+  prototype: "/main/zones/kep.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "zone_ruins"
+  prototype: "/main/zones/ruins.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+instances {
+  id: "cursor"
+  prototype: "/main/cursor.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.7
+  }
+}
+instances {
+  id: "bobber"
+  prototype: "/main/bobber.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.65
+  }
+}
+instances {
+  id: "selector"
+  prototype: "/main/selector.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.8
+  }
+}
+instances {
+  id: "heart"
+  prototype: "/main/heart.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.8
+  }
+}
+instances {
+  id: "player"
+  prototype: "/main/player.go"
+  position {
+    x: 88.0
+    y: 344.0
+    z: 0.5
+  }
+}
+instances {
+  id: "camera"
+  prototype: "/main/camera.go"
+  position {
+    x: 320.0
+    y: 240.0
+    z: 0.0
+  }
+}
+instances {
+  id: "game"
+  prototype: "/main/game.go"
+  position {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+}
+scale_along_z: 0

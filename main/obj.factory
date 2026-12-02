@@ -1,0 +1,2 @@
+prototype: "/main/obj.go"
+load_dynamically: false

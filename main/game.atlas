@@ -1,0 +1,5145 @@
+images {
+  image: "/assets/images/acc_1_down_0.png"
+}
+images {
+  image: "/assets/images/acc_1_down_1.png"
+}
+images {
+  image: "/assets/images/acc_1_down_2.png"
+}
+images {
+  image: "/assets/images/acc_1_down_3.png"
+}
+images {
+  image: "/assets/images/acc_1_side_0.png"
+}
+images {
+  image: "/assets/images/acc_1_side_1.png"
+}
+images {
+  image: "/assets/images/acc_1_side_2.png"
+}
+images {
+  image: "/assets/images/acc_1_side_3.png"
+}
+images {
+  image: "/assets/images/acc_1_up_0.png"
+}
+images {
+  image: "/assets/images/acc_1_up_1.png"
+}
+images {
+  image: "/assets/images/acc_1_up_2.png"
+}
+images {
+  image: "/assets/images/acc_1_up_3.png"
+}
+images {
+  image: "/assets/images/acc_2_down_0.png"
+}
+images {
+  image: "/assets/images/acc_2_down_1.png"
+}
+images {
+  image: "/assets/images/acc_2_down_2.png"
+}
+images {
+  image: "/assets/images/acc_2_down_3.png"
+}
+images {
+  image: "/assets/images/acc_2_side_0.png"
+}
+images {
+  image: "/assets/images/acc_2_side_1.png"
+}
+images {
+  image: "/assets/images/acc_2_side_2.png"
+}
+images {
+  image: "/assets/images/acc_2_side_3.png"
+}
+images {
+  image: "/assets/images/acc_2_up_0.png"
+}
+images {
+  image: "/assets/images/acc_2_up_1.png"
+}
+images {
+  image: "/assets/images/acc_2_up_2.png"
+}
+images {
+  image: "/assets/images/acc_2_up_3.png"
+}
+images {
+  image: "/assets/images/acc_3_down_0.png"
+}
+images {
+  image: "/assets/images/acc_3_down_1.png"
+}
+images {
+  image: "/assets/images/acc_3_down_2.png"
+}
+images {
+  image: "/assets/images/acc_3_down_3.png"
+}
+images {
+  image: "/assets/images/acc_3_side_0.png"
+}
+images {
+  image: "/assets/images/acc_3_side_1.png"
+}
+images {
+  image: "/assets/images/acc_3_side_2.png"
+}
+images {
+  image: "/assets/images/acc_3_side_3.png"
+}
+images {
+  image: "/assets/images/acc_3_up_0.png"
+}
+images {
+  image: "/assets/images/acc_3_up_1.png"
+}
+images {
+  image: "/assets/images/acc_3_up_2.png"
+}
+images {
+  image: "/assets/images/acc_3_up_3.png"
+}
+images {
+  image: "/assets/images/acc_4_down_0.png"
+}
+images {
+  image: "/assets/images/acc_4_down_1.png"
+}
+images {
+  image: "/assets/images/acc_4_down_2.png"
+}
+images {
+  image: "/assets/images/acc_4_down_3.png"
+}
+images {
+  image: "/assets/images/acc_4_side_0.png"
+}
+images {
+  image: "/assets/images/acc_4_side_1.png"
+}
+images {
+  image: "/assets/images/acc_4_side_2.png"
+}
+images {
+  image: "/assets/images/acc_4_side_3.png"
+}
+images {
+  image: "/assets/images/acc_4_up_0.png"
+}
+images {
+  image: "/assets/images/acc_4_up_1.png"
+}
+images {
+  image: "/assets/images/acc_4_up_2.png"
+}
+images {
+  image: "/assets/images/acc_4_up_3.png"
+}
+images {
+  image: "/assets/images/acc_5_down_0.png"
+}
+images {
+  image: "/assets/images/acc_5_down_1.png"
+}
+images {
+  image: "/assets/images/acc_5_down_2.png"
+}
+images {
+  image: "/assets/images/acc_5_down_3.png"
+}
+images {
+  image: "/assets/images/acc_5_side_0.png"
+}
+images {
+  image: "/assets/images/acc_5_side_1.png"
+}
+images {
+  image: "/assets/images/acc_5_side_2.png"
+}
+images {
+  image: "/assets/images/acc_5_side_3.png"
+}
+images {
+  image: "/assets/images/acc_5_up_0.png"
+}
+images {
+  image: "/assets/images/acc_5_up_1.png"
+}
+images {
+  image: "/assets/images/acc_5_up_2.png"
+}
+images {
+  image: "/assets/images/acc_5_up_3.png"
+}
+images {
+  image: "/assets/images/arms_1_down_0.png"
+}
+images {
+  image: "/assets/images/arms_1_down_1.png"
+}
+images {
+  image: "/assets/images/arms_1_down_2.png"
+}
+images {
+  image: "/assets/images/arms_1_down_3.png"
+}
+images {
+  image: "/assets/images/arms_1_side_0.png"
+}
+images {
+  image: "/assets/images/arms_1_side_1.png"
+}
+images {
+  image: "/assets/images/arms_1_side_2.png"
+}
+images {
+  image: "/assets/images/arms_1_side_3.png"
+}
+images {
+  image: "/assets/images/arms_1_up_0.png"
+}
+images {
+  image: "/assets/images/arms_1_up_1.png"
+}
+images {
+  image: "/assets/images/arms_1_up_2.png"
+}
+images {
+  image: "/assets/images/arms_1_up_3.png"
+}
+images {
+  image: "/assets/images/bird_0.png"
+}
+images {
+  image: "/assets/images/bird_1.png"
+}
+images {
+  image: "/assets/images/bird_2.png"
+}
+images {
+  image: "/assets/images/bird_3.png"
+}
+images {
+  image: "/assets/images/bobber_0.png"
+}
+images {
+  image: "/assets/images/bobber_1.png"
+}
+images {
+  image: "/assets/images/bobber_bite_0.png"
+}
+images {
+  image: "/assets/images/bobber_bite_1.png"
+}
+images {
+  image: "/assets/images/boots_1_down_0.png"
+}
+images {
+  image: "/assets/images/boots_1_down_1.png"
+}
+images {
+  image: "/assets/images/boots_1_down_2.png"
+}
+images {
+  image: "/assets/images/boots_1_down_3.png"
+}
+images {
+  image: "/assets/images/boots_1_side_0.png"
+}
+images {
+  image: "/assets/images/boots_1_side_1.png"
+}
+images {
+  image: "/assets/images/boots_1_side_2.png"
+}
+images {
+  image: "/assets/images/boots_1_side_3.png"
+}
+images {
+  image: "/assets/images/boots_1_up_0.png"
+}
+images {
+  image: "/assets/images/boots_1_up_1.png"
+}
+images {
+  image: "/assets/images/boots_1_up_2.png"
+}
+images {
+  image: "/assets/images/boots_1_up_3.png"
+}
+images {
+  image: "/assets/images/boots_2_down_0.png"
+}
+images {
+  image: "/assets/images/boots_2_down_1.png"
+}
+images {
+  image: "/assets/images/boots_2_down_2.png"
+}
+images {
+  image: "/assets/images/boots_2_down_3.png"
+}
+images {
+  image: "/assets/images/boots_2_side_0.png"
+}
+images {
+  image: "/assets/images/boots_2_side_1.png"
+}
+images {
+  image: "/assets/images/boots_2_side_2.png"
+}
+images {
+  image: "/assets/images/boots_2_side_3.png"
+}
+images {
+  image: "/assets/images/boots_2_up_0.png"
+}
+images {
+  image: "/assets/images/boots_2_up_1.png"
+}
+images {
+  image: "/assets/images/boots_2_up_2.png"
+}
+images {
+  image: "/assets/images/boots_2_up_3.png"
+}
+images {
+  image: "/assets/images/buffalo_0.png"
+}
+images {
+  image: "/assets/images/buffalo_1.png"
+}
+images {
+  image: "/assets/images/buffalo_2.png"
+}
+images {
+  image: "/assets/images/buffalo_3.png"
+}
+images {
+  image: "/assets/images/cat_black_0.png"
+}
+images {
+  image: "/assets/images/cat_black_1.png"
+}
+images {
+  image: "/assets/images/cat_black_2.png"
+}
+images {
+  image: "/assets/images/cat_black_3.png"
+}
+images {
+  image: "/assets/images/cat_grey_0.png"
+}
+images {
+  image: "/assets/images/cat_grey_1.png"
+}
+images {
+  image: "/assets/images/cat_grey_2.png"
+}
+images {
+  image: "/assets/images/cat_grey_3.png"
+}
+images {
+  image: "/assets/images/cat_orange_0.png"
+}
+images {
+  image: "/assets/images/cat_orange_1.png"
+}
+images {
+  image: "/assets/images/cat_orange_2.png"
+}
+images {
+  image: "/assets/images/cat_orange_3.png"
+}
+images {
+  image: "/assets/images/chicken_0.png"
+}
+images {
+  image: "/assets/images/chicken_1.png"
+}
+images {
+  image: "/assets/images/chicken_2.png"
+}
+images {
+  image: "/assets/images/chicken_3.png"
+}
+images {
+  image: "/assets/images/cow_0.png"
+}
+images {
+  image: "/assets/images/cow_1.png"
+}
+images {
+  image: "/assets/images/cow_2.png"
+}
+images {
+  image: "/assets/images/cow_3.png"
+}
+images {
+  image: "/assets/images/crop_bitter_melon_ripe.png"
+}
+images {
+  image: "/assets/images/crop_bitter_melon_young.png"
+}
+images {
+  image: "/assets/images/crop_chili_ripe.png"
+}
+images {
+  image: "/assets/images/crop_chili_young.png"
+}
+images {
+  image: "/assets/images/crop_corn_ripe.png"
+}
+images {
+  image: "/assets/images/crop_corn_young.png"
+}
+images {
+  image: "/assets/images/crop_cucumber_ripe.png"
+}
+images {
+  image: "/assets/images/crop_cucumber_young.png"
+}
+images {
+  image: "/assets/images/crop_dead.png"
+}
+images {
+  image: "/assets/images/crop_eggplant_ripe.png"
+}
+images {
+  image: "/assets/images/crop_eggplant_young.png"
+}
+images {
+  image: "/assets/images/crop_ginger_ripe.png"
+}
+images {
+  image: "/assets/images/crop_ginger_young.png"
+}
+images {
+  image: "/assets/images/crop_kampot_pepper_ripe.png"
+}
+images {
+  image: "/assets/images/crop_kampot_pepper_young.png"
+}
+images {
+  image: "/assets/images/crop_lemongrass_ripe.png"
+}
+images {
+  image: "/assets/images/crop_lemongrass_young.png"
+}
+images {
+  image: "/assets/images/crop_long_bean_ripe.png"
+}
+images {
+  image: "/assets/images/crop_long_bean_young.png"
+}
+images {
+  image: "/assets/images/crop_morning_glory_ripe.png"
+}
+images {
+  image: "/assets/images/crop_morning_glory_young.png"
+}
+images {
+  image: "/assets/images/crop_mustard_greens_ripe.png"
+}
+images {
+  image: "/assets/images/crop_mustard_greens_young.png"
+}
+images {
+  image: "/assets/images/crop_peanut_ripe.png"
+}
+images {
+  image: "/assets/images/crop_peanut_young.png"
+}
+images {
+  image: "/assets/images/crop_pumpkin_ripe.png"
+}
+images {
+  image: "/assets/images/crop_pumpkin_young.png"
+}
+images {
+  image: "/assets/images/crop_rice_ripe.png"
+}
+images {
+  image: "/assets/images/crop_rice_young.png"
+}
+images {
+  image: "/assets/images/crop_seed.png"
+}
+images {
+  image: "/assets/images/crop_sprout.png"
+}
+images {
+  image: "/assets/images/crop_sugarcane_ripe.png"
+}
+images {
+  image: "/assets/images/crop_sugarcane_young.png"
+}
+images {
+  image: "/assets/images/crop_sweet_potato_ripe.png"
+}
+images {
+  image: "/assets/images/crop_sweet_potato_young.png"
+}
+images {
+  image: "/assets/images/crop_taro_ripe.png"
+}
+images {
+  image: "/assets/images/crop_taro_young.png"
+}
+images {
+  image: "/assets/images/crop_tomato_ripe.png"
+}
+images {
+  image: "/assets/images/crop_tomato_young.png"
+}
+images {
+  image: "/assets/images/crop_watermelon_ripe.png"
+}
+images {
+  image: "/assets/images/crop_watermelon_young.png"
+}
+images {
+  image: "/assets/images/cursor.png"
+}
+images {
+  image: "/assets/images/dog_black_0.png"
+}
+images {
+  image: "/assets/images/dog_black_1.png"
+}
+images {
+  image: "/assets/images/dog_black_2.png"
+}
+images {
+  image: "/assets/images/dog_black_3.png"
+}
+images {
+  image: "/assets/images/dog_brown_0.png"
+}
+images {
+  image: "/assets/images/dog_brown_1.png"
+}
+images {
+  image: "/assets/images/dog_brown_2.png"
+}
+images {
+  image: "/assets/images/dog_brown_3.png"
+}
+images {
+  image: "/assets/images/dog_cream_0.png"
+}
+images {
+  image: "/assets/images/dog_cream_1.png"
+}
+images {
+  image: "/assets/images/dog_cream_2.png"
+}
+images {
+  image: "/assets/images/dog_cream_3.png"
+}
+images {
+  image: "/assets/images/duck_0.png"
+}
+images {
+  image: "/assets/images/duck_1.png"
+}
+images {
+  image: "/assets/images/duck_2.png"
+}
+images {
+  image: "/assets/images/duck_3.png"
+}
+images {
+  image: "/assets/images/eyes_1_down_0.png"
+}
+images {
+  image: "/assets/images/eyes_1_down_1.png"
+}
+images {
+  image: "/assets/images/eyes_1_down_2.png"
+}
+images {
+  image: "/assets/images/eyes_1_down_3.png"
+}
+images {
+  image: "/assets/images/eyes_1_side_0.png"
+}
+images {
+  image: "/assets/images/eyes_1_side_1.png"
+}
+images {
+  image: "/assets/images/eyes_1_side_2.png"
+}
+images {
+  image: "/assets/images/eyes_1_side_3.png"
+}
+images {
+  image: "/assets/images/eyes_1_up_0.png"
+}
+images {
+  image: "/assets/images/eyes_1_up_1.png"
+}
+images {
+  image: "/assets/images/eyes_1_up_2.png"
+}
+images {
+  image: "/assets/images/eyes_1_up_3.png"
+}
+images {
+  image: "/assets/images/eyes_2_down_0.png"
+}
+images {
+  image: "/assets/images/eyes_2_down_1.png"
+}
+images {
+  image: "/assets/images/eyes_2_down_2.png"
+}
+images {
+  image: "/assets/images/eyes_2_down_3.png"
+}
+images {
+  image: "/assets/images/eyes_2_side_0.png"
+}
+images {
+  image: "/assets/images/eyes_2_side_1.png"
+}
+images {
+  image: "/assets/images/eyes_2_side_2.png"
+}
+images {
+  image: "/assets/images/eyes_2_side_3.png"
+}
+images {
+  image: "/assets/images/eyes_2_up_0.png"
+}
+images {
+  image: "/assets/images/eyes_2_up_1.png"
+}
+images {
+  image: "/assets/images/eyes_2_up_2.png"
+}
+images {
+  image: "/assets/images/eyes_2_up_3.png"
+}
+images {
+  image: "/assets/images/eyes_3_down_0.png"
+}
+images {
+  image: "/assets/images/eyes_3_down_1.png"
+}
+images {
+  image: "/assets/images/eyes_3_down_2.png"
+}
+images {
+  image: "/assets/images/eyes_3_down_3.png"
+}
+images {
+  image: "/assets/images/eyes_3_side_0.png"
+}
+images {
+  image: "/assets/images/eyes_3_side_1.png"
+}
+images {
+  image: "/assets/images/eyes_3_side_2.png"
+}
+images {
+  image: "/assets/images/eyes_3_side_3.png"
+}
+images {
+  image: "/assets/images/eyes_3_up_0.png"
+}
+images {
+  image: "/assets/images/eyes_3_up_1.png"
+}
+images {
+  image: "/assets/images/eyes_3_up_2.png"
+}
+images {
+  image: "/assets/images/eyes_3_up_3.png"
+}
+images {
+  image: "/assets/images/ftree_banana_0.png"
+}
+images {
+  image: "/assets/images/ftree_banana_1.png"
+}
+images {
+  image: "/assets/images/ftree_banana_2.png"
+}
+images {
+  image: "/assets/images/ftree_banana_3.png"
+}
+images {
+  image: "/assets/images/ftree_coconut_0.png"
+}
+images {
+  image: "/assets/images/ftree_coconut_1.png"
+}
+images {
+  image: "/assets/images/ftree_coconut_2.png"
+}
+images {
+  image: "/assets/images/ftree_coconut_3.png"
+}
+images {
+  image: "/assets/images/ftree_durian_0.png"
+}
+images {
+  image: "/assets/images/ftree_durian_1.png"
+}
+images {
+  image: "/assets/images/ftree_durian_2.png"
+}
+images {
+  image: "/assets/images/ftree_durian_3.png"
+}
+images {
+  image: "/assets/images/ftree_jackfruit_0.png"
+}
+images {
+  image: "/assets/images/ftree_jackfruit_1.png"
+}
+images {
+  image: "/assets/images/ftree_jackfruit_2.png"
+}
+images {
+  image: "/assets/images/ftree_jackfruit_3.png"
+}
+images {
+  image: "/assets/images/ftree_mango_0.png"
+}
+images {
+  image: "/assets/images/ftree_mango_1.png"
+}
+images {
+  image: "/assets/images/ftree_mango_2.png"
+}
+images {
+  image: "/assets/images/ftree_mango_3.png"
+}
+images {
+  image: "/assets/images/ftree_papaya_0.png"
+}
+images {
+  image: "/assets/images/ftree_papaya_1.png"
+}
+images {
+  image: "/assets/images/ftree_papaya_2.png"
+}
+images {
+  image: "/assets/images/ftree_papaya_3.png"
+}
+images {
+  image: "/assets/images/goat_0.png"
+}
+images {
+  image: "/assets/images/goat_1.png"
+}
+images {
+  image: "/assets/images/goat_2.png"
+}
+images {
+  image: "/assets/images/goat_3.png"
+}
+images {
+  image: "/assets/images/hair_1_down_0.png"
+}
+images {
+  image: "/assets/images/hair_1_down_1.png"
+}
+images {
+  image: "/assets/images/hair_1_down_2.png"
+}
+images {
+  image: "/assets/images/hair_1_down_3.png"
+}
+images {
+  image: "/assets/images/hair_1_side_0.png"
+}
+images {
+  image: "/assets/images/hair_1_side_1.png"
+}
+images {
+  image: "/assets/images/hair_1_side_2.png"
+}
+images {
+  image: "/assets/images/hair_1_side_3.png"
+}
+images {
+  image: "/assets/images/hair_1_up_0.png"
+}
+images {
+  image: "/assets/images/hair_1_up_1.png"
+}
+images {
+  image: "/assets/images/hair_1_up_2.png"
+}
+images {
+  image: "/assets/images/hair_1_up_3.png"
+}
+images {
+  image: "/assets/images/hair_2_down_0.png"
+}
+images {
+  image: "/assets/images/hair_2_down_1.png"
+}
+images {
+  image: "/assets/images/hair_2_down_2.png"
+}
+images {
+  image: "/assets/images/hair_2_down_3.png"
+}
+images {
+  image: "/assets/images/hair_2_side_0.png"
+}
+images {
+  image: "/assets/images/hair_2_side_1.png"
+}
+images {
+  image: "/assets/images/hair_2_side_2.png"
+}
+images {
+  image: "/assets/images/hair_2_side_3.png"
+}
+images {
+  image: "/assets/images/hair_2_up_0.png"
+}
+images {
+  image: "/assets/images/hair_2_up_1.png"
+}
+images {
+  image: "/assets/images/hair_2_up_2.png"
+}
+images {
+  image: "/assets/images/hair_2_up_3.png"
+}
+images {
+  image: "/assets/images/hair_3_down_0.png"
+}
+images {
+  image: "/assets/images/hair_3_down_1.png"
+}
+images {
+  image: "/assets/images/hair_3_down_2.png"
+}
+images {
+  image: "/assets/images/hair_3_down_3.png"
+}
+images {
+  image: "/assets/images/hair_3_side_0.png"
+}
+images {
+  image: "/assets/images/hair_3_side_1.png"
+}
+images {
+  image: "/assets/images/hair_3_side_2.png"
+}
+images {
+  image: "/assets/images/hair_3_side_3.png"
+}
+images {
+  image: "/assets/images/hair_3_up_0.png"
+}
+images {
+  image: "/assets/images/hair_3_up_1.png"
+}
+images {
+  image: "/assets/images/hair_3_up_2.png"
+}
+images {
+  image: "/assets/images/hair_3_up_3.png"
+}
+images {
+  image: "/assets/images/hair_4_down_0.png"
+}
+images {
+  image: "/assets/images/hair_4_down_1.png"
+}
+images {
+  image: "/assets/images/hair_4_down_2.png"
+}
+images {
+  image: "/assets/images/hair_4_down_3.png"
+}
+images {
+  image: "/assets/images/hair_4_side_0.png"
+}
+images {
+  image: "/assets/images/hair_4_side_1.png"
+}
+images {
+  image: "/assets/images/hair_4_side_2.png"
+}
+images {
+  image: "/assets/images/hair_4_side_3.png"
+}
+images {
+  image: "/assets/images/hair_4_up_0.png"
+}
+images {
+  image: "/assets/images/hair_4_up_1.png"
+}
+images {
+  image: "/assets/images/hair_4_up_2.png"
+}
+images {
+  image: "/assets/images/hair_4_up_3.png"
+}
+images {
+  image: "/assets/images/hair_5_down_0.png"
+}
+images {
+  image: "/assets/images/hair_5_down_1.png"
+}
+images {
+  image: "/assets/images/hair_5_down_2.png"
+}
+images {
+  image: "/assets/images/hair_5_down_3.png"
+}
+images {
+  image: "/assets/images/hair_5_side_0.png"
+}
+images {
+  image: "/assets/images/hair_5_side_1.png"
+}
+images {
+  image: "/assets/images/hair_5_side_2.png"
+}
+images {
+  image: "/assets/images/hair_5_side_3.png"
+}
+images {
+  image: "/assets/images/hair_5_up_0.png"
+}
+images {
+  image: "/assets/images/hair_5_up_1.png"
+}
+images {
+  image: "/assets/images/hair_5_up_2.png"
+}
+images {
+  image: "/assets/images/hair_5_up_3.png"
+}
+images {
+  image: "/assets/images/hat_1_down_0.png"
+}
+images {
+  image: "/assets/images/hat_1_down_1.png"
+}
+images {
+  image: "/assets/images/hat_1_down_2.png"
+}
+images {
+  image: "/assets/images/hat_1_down_3.png"
+}
+images {
+  image: "/assets/images/hat_1_side_0.png"
+}
+images {
+  image: "/assets/images/hat_1_side_1.png"
+}
+images {
+  image: "/assets/images/hat_1_side_2.png"
+}
+images {
+  image: "/assets/images/hat_1_side_3.png"
+}
+images {
+  image: "/assets/images/hat_1_up_0.png"
+}
+images {
+  image: "/assets/images/hat_1_up_1.png"
+}
+images {
+  image: "/assets/images/hat_1_up_2.png"
+}
+images {
+  image: "/assets/images/hat_1_up_3.png"
+}
+images {
+  image: "/assets/images/hat_2_down_0.png"
+}
+images {
+  image: "/assets/images/hat_2_down_1.png"
+}
+images {
+  image: "/assets/images/hat_2_down_2.png"
+}
+images {
+  image: "/assets/images/hat_2_down_3.png"
+}
+images {
+  image: "/assets/images/hat_2_side_0.png"
+}
+images {
+  image: "/assets/images/hat_2_side_1.png"
+}
+images {
+  image: "/assets/images/hat_2_side_2.png"
+}
+images {
+  image: "/assets/images/hat_2_side_3.png"
+}
+images {
+  image: "/assets/images/hat_2_up_0.png"
+}
+images {
+  image: "/assets/images/hat_2_up_1.png"
+}
+images {
+  image: "/assets/images/hat_2_up_2.png"
+}
+images {
+  image: "/assets/images/hat_2_up_3.png"
+}
+images {
+  image: "/assets/images/hat_3_down_0.png"
+}
+images {
+  image: "/assets/images/hat_3_down_1.png"
+}
+images {
+  image: "/assets/images/hat_3_down_2.png"
+}
+images {
+  image: "/assets/images/hat_3_down_3.png"
+}
+images {
+  image: "/assets/images/hat_3_side_0.png"
+}
+images {
+  image: "/assets/images/hat_3_side_1.png"
+}
+images {
+  image: "/assets/images/hat_3_side_2.png"
+}
+images {
+  image: "/assets/images/hat_3_side_3.png"
+}
+images {
+  image: "/assets/images/hat_3_up_0.png"
+}
+images {
+  image: "/assets/images/hat_3_up_1.png"
+}
+images {
+  image: "/assets/images/hat_3_up_2.png"
+}
+images {
+  image: "/assets/images/hat_3_up_3.png"
+}
+images {
+  image: "/assets/images/head_1_down_0.png"
+}
+images {
+  image: "/assets/images/head_1_down_1.png"
+}
+images {
+  image: "/assets/images/head_1_down_2.png"
+}
+images {
+  image: "/assets/images/head_1_down_3.png"
+}
+images {
+  image: "/assets/images/head_1_side_0.png"
+}
+images {
+  image: "/assets/images/head_1_side_1.png"
+}
+images {
+  image: "/assets/images/head_1_side_2.png"
+}
+images {
+  image: "/assets/images/head_1_side_3.png"
+}
+images {
+  image: "/assets/images/head_1_up_0.png"
+}
+images {
+  image: "/assets/images/head_1_up_1.png"
+}
+images {
+  image: "/assets/images/head_1_up_2.png"
+}
+images {
+  image: "/assets/images/head_1_up_3.png"
+}
+images {
+  image: "/assets/images/head_2_down_0.png"
+}
+images {
+  image: "/assets/images/head_2_down_1.png"
+}
+images {
+  image: "/assets/images/head_2_down_2.png"
+}
+images {
+  image: "/assets/images/head_2_down_3.png"
+}
+images {
+  image: "/assets/images/head_2_side_0.png"
+}
+images {
+  image: "/assets/images/head_2_side_1.png"
+}
+images {
+  image: "/assets/images/head_2_side_2.png"
+}
+images {
+  image: "/assets/images/head_2_side_3.png"
+}
+images {
+  image: "/assets/images/head_2_up_0.png"
+}
+images {
+  image: "/assets/images/head_2_up_1.png"
+}
+images {
+  image: "/assets/images/head_2_up_2.png"
+}
+images {
+  image: "/assets/images/head_2_up_3.png"
+}
+images {
+  image: "/assets/images/head_3_down_0.png"
+}
+images {
+  image: "/assets/images/head_3_down_1.png"
+}
+images {
+  image: "/assets/images/head_3_down_2.png"
+}
+images {
+  image: "/assets/images/head_3_down_3.png"
+}
+images {
+  image: "/assets/images/head_3_side_0.png"
+}
+images {
+  image: "/assets/images/head_3_side_1.png"
+}
+images {
+  image: "/assets/images/head_3_side_2.png"
+}
+images {
+  image: "/assets/images/head_3_side_3.png"
+}
+images {
+  image: "/assets/images/head_3_up_0.png"
+}
+images {
+  image: "/assets/images/head_3_up_1.png"
+}
+images {
+  image: "/assets/images/head_3_up_2.png"
+}
+images {
+  image: "/assets/images/head_3_up_3.png"
+}
+images {
+  image: "/assets/images/heart.png"
+}
+images {
+  image: "/assets/images/legs_1_down_0.png"
+}
+images {
+  image: "/assets/images/legs_1_down_1.png"
+}
+images {
+  image: "/assets/images/legs_1_down_2.png"
+}
+images {
+  image: "/assets/images/legs_1_down_3.png"
+}
+images {
+  image: "/assets/images/legs_1_side_0.png"
+}
+images {
+  image: "/assets/images/legs_1_side_1.png"
+}
+images {
+  image: "/assets/images/legs_1_side_2.png"
+}
+images {
+  image: "/assets/images/legs_1_side_3.png"
+}
+images {
+  image: "/assets/images/legs_1_up_0.png"
+}
+images {
+  image: "/assets/images/legs_1_up_1.png"
+}
+images {
+  image: "/assets/images/legs_1_up_2.png"
+}
+images {
+  image: "/assets/images/legs_1_up_3.png"
+}
+images {
+  image: "/assets/images/mark_quest.png"
+}
+images {
+  image: "/assets/images/mark_turnin.png"
+}
+images {
+  image: "/assets/images/npc_achar_down.png"
+}
+images {
+  image: "/assets/images/npc_achar_side.png"
+}
+images {
+  image: "/assets/images/npc_achar_up.png"
+}
+images {
+  image: "/assets/images/npc_chantrea_down.png"
+}
+images {
+  image: "/assets/images/npc_chantrea_side.png"
+}
+images {
+  image: "/assets/images/npc_chantrea_up.png"
+}
+images {
+  image: "/assets/images/npc_chea_down.png"
+}
+images {
+  image: "/assets/images/npc_chea_side.png"
+}
+images {
+  image: "/assets/images/npc_chea_up.png"
+}
+images {
+  image: "/assets/images/npc_chief_down.png"
+}
+images {
+  image: "/assets/images/npc_chief_side.png"
+}
+images {
+  image: "/assets/images/npc_chief_up.png"
+}
+images {
+  image: "/assets/images/npc_grandma_down.png"
+}
+images {
+  image: "/assets/images/npc_grandma_down_0.png"
+}
+images {
+  image: "/assets/images/npc_grandma_down_1.png"
+}
+images {
+  image: "/assets/images/npc_grandma_down_2.png"
+}
+images {
+  image: "/assets/images/npc_grandma_down_3.png"
+}
+images {
+  image: "/assets/images/npc_grandma_side.png"
+}
+images {
+  image: "/assets/images/npc_grandma_side_0.png"
+}
+images {
+  image: "/assets/images/npc_grandma_side_1.png"
+}
+images {
+  image: "/assets/images/npc_grandma_side_2.png"
+}
+images {
+  image: "/assets/images/npc_grandma_side_3.png"
+}
+images {
+  image: "/assets/images/npc_grandma_up.png"
+}
+images {
+  image: "/assets/images/npc_grandma_up_0.png"
+}
+images {
+  image: "/assets/images/npc_grandma_up_1.png"
+}
+images {
+  image: "/assets/images/npc_grandma_up_2.png"
+}
+images {
+  image: "/assets/images/npc_grandma_up_3.png"
+}
+images {
+  image: "/assets/images/npc_grandpa_down.png"
+}
+images {
+  image: "/assets/images/npc_grandpa_side.png"
+}
+images {
+  image: "/assets/images/npc_grandpa_up.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_down.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_down_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_down_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_down_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_down_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_side.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_side_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_side_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_side_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_side_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_up.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_up_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_up_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_up_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_boy_up_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_down.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_down_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_down_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_down_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_down_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_side.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_side_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_side_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_side_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_side_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_up.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_up_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_up_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_up_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_girl_up_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_down.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_down_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_down_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_down_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_down_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_side.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_side_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_side_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_side_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_side_3.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_up.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_up_0.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_up_1.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_up_2.png"
+}
+images {
+  image: "/assets/images/npc_kid_small_up_3.png"
+}
+images {
+  image: "/assets/images/npc_lina_down.png"
+}
+images {
+  image: "/assets/images/npc_lina_side.png"
+}
+images {
+  image: "/assets/images/npc_lina_up.png"
+}
+images {
+  image: "/assets/images/npc_man1_down.png"
+}
+images {
+  image: "/assets/images/npc_man1_down_0.png"
+}
+images {
+  image: "/assets/images/npc_man1_down_1.png"
+}
+images {
+  image: "/assets/images/npc_man1_down_2.png"
+}
+images {
+  image: "/assets/images/npc_man1_down_3.png"
+}
+images {
+  image: "/assets/images/npc_man1_side.png"
+}
+images {
+  image: "/assets/images/npc_man1_side_0.png"
+}
+images {
+  image: "/assets/images/npc_man1_side_1.png"
+}
+images {
+  image: "/assets/images/npc_man1_side_2.png"
+}
+images {
+  image: "/assets/images/npc_man1_side_3.png"
+}
+images {
+  image: "/assets/images/npc_man1_up.png"
+}
+images {
+  image: "/assets/images/npc_man1_up_0.png"
+}
+images {
+  image: "/assets/images/npc_man1_up_1.png"
+}
+images {
+  image: "/assets/images/npc_man1_up_2.png"
+}
+images {
+  image: "/assets/images/npc_man1_up_3.png"
+}
+images {
+  image: "/assets/images/npc_man2_down.png"
+}
+images {
+  image: "/assets/images/npc_man2_down_0.png"
+}
+images {
+  image: "/assets/images/npc_man2_down_1.png"
+}
+images {
+  image: "/assets/images/npc_man2_down_2.png"
+}
+images {
+  image: "/assets/images/npc_man2_down_3.png"
+}
+images {
+  image: "/assets/images/npc_man2_side.png"
+}
+images {
+  image: "/assets/images/npc_man2_side_0.png"
+}
+images {
+  image: "/assets/images/npc_man2_side_1.png"
+}
+images {
+  image: "/assets/images/npc_man2_side_2.png"
+}
+images {
+  image: "/assets/images/npc_man2_side_3.png"
+}
+images {
+  image: "/assets/images/npc_man2_up.png"
+}
+images {
+  image: "/assets/images/npc_man2_up_0.png"
+}
+images {
+  image: "/assets/images/npc_man2_up_1.png"
+}
+images {
+  image: "/assets/images/npc_man2_up_2.png"
+}
+images {
+  image: "/assets/images/npc_man2_up_3.png"
+}
+images {
+  image: "/assets/images/npc_man3_down.png"
+}
+images {
+  image: "/assets/images/npc_man3_down_0.png"
+}
+images {
+  image: "/assets/images/npc_man3_down_1.png"
+}
+images {
+  image: "/assets/images/npc_man3_down_2.png"
+}
+images {
+  image: "/assets/images/npc_man3_down_3.png"
+}
+images {
+  image: "/assets/images/npc_man3_side.png"
+}
+images {
+  image: "/assets/images/npc_man3_side_0.png"
+}
+images {
+  image: "/assets/images/npc_man3_side_1.png"
+}
+images {
+  image: "/assets/images/npc_man3_side_2.png"
+}
+images {
+  image: "/assets/images/npc_man3_side_3.png"
+}
+images {
+  image: "/assets/images/npc_man3_up.png"
+}
+images {
+  image: "/assets/images/npc_man3_up_0.png"
+}
+images {
+  image: "/assets/images/npc_man3_up_1.png"
+}
+images {
+  image: "/assets/images/npc_man3_up_2.png"
+}
+images {
+  image: "/assets/images/npc_man3_up_3.png"
+}
+images {
+  image: "/assets/images/npc_meas_down.png"
+}
+images {
+  image: "/assets/images/npc_meas_side.png"
+}
+images {
+  image: "/assets/images/npc_meas_up.png"
+}
+images {
+  image: "/assets/images/npc_monk_down.png"
+}
+images {
+  image: "/assets/images/npc_monk_side.png"
+}
+images {
+  image: "/assets/images/npc_monk_up.png"
+}
+images {
+  image: "/assets/images/npc_nimol_down.png"
+}
+images {
+  image: "/assets/images/npc_nimol_side.png"
+}
+images {
+  image: "/assets/images/npc_nimol_up.png"
+}
+images {
+  image: "/assets/images/npc_pou_rith_down.png"
+}
+images {
+  image: "/assets/images/npc_pou_rith_side.png"
+}
+images {
+  image: "/assets/images/npc_pou_rith_up.png"
+}
+images {
+  image: "/assets/images/npc_srey_down.png"
+}
+images {
+  image: "/assets/images/npc_srey_side.png"
+}
+images {
+  image: "/assets/images/npc_srey_up.png"
+}
+images {
+  image: "/assets/images/npc_sreypov_down.png"
+}
+images {
+  image: "/assets/images/npc_sreypov_side.png"
+}
+images {
+  image: "/assets/images/npc_sreypov_up.png"
+}
+images {
+  image: "/assets/images/npc_vendor_f_down.png"
+}
+images {
+  image: "/assets/images/npc_vendor_f_side.png"
+}
+images {
+  image: "/assets/images/npc_vendor_f_up.png"
+}
+images {
+  image: "/assets/images/npc_vendor_m_down.png"
+}
+images {
+  image: "/assets/images/npc_vendor_m_side.png"
+}
+images {
+  image: "/assets/images/npc_vendor_m_up.png"
+}
+images {
+  image: "/assets/images/npc_vuth_down.png"
+}
+images {
+  image: "/assets/images/npc_vuth_side.png"
+}
+images {
+  image: "/assets/images/npc_vuth_up.png"
+}
+images {
+  image: "/assets/images/npc_woman1_down.png"
+}
+images {
+  image: "/assets/images/npc_woman1_down_0.png"
+}
+images {
+  image: "/assets/images/npc_woman1_down_1.png"
+}
+images {
+  image: "/assets/images/npc_woman1_down_2.png"
+}
+images {
+  image: "/assets/images/npc_woman1_down_3.png"
+}
+images {
+  image: "/assets/images/npc_woman1_side.png"
+}
+images {
+  image: "/assets/images/npc_woman1_side_0.png"
+}
+images {
+  image: "/assets/images/npc_woman1_side_1.png"
+}
+images {
+  image: "/assets/images/npc_woman1_side_2.png"
+}
+images {
+  image: "/assets/images/npc_woman1_side_3.png"
+}
+images {
+  image: "/assets/images/npc_woman1_up.png"
+}
+images {
+  image: "/assets/images/npc_woman1_up_0.png"
+}
+images {
+  image: "/assets/images/npc_woman1_up_1.png"
+}
+images {
+  image: "/assets/images/npc_woman1_up_2.png"
+}
+images {
+  image: "/assets/images/npc_woman1_up_3.png"
+}
+images {
+  image: "/assets/images/npc_woman2_down.png"
+}
+images {
+  image: "/assets/images/npc_woman2_down_0.png"
+}
+images {
+  image: "/assets/images/npc_woman2_down_1.png"
+}
+images {
+  image: "/assets/images/npc_woman2_down_2.png"
+}
+images {
+  image: "/assets/images/npc_woman2_down_3.png"
+}
+images {
+  image: "/assets/images/npc_woman2_side.png"
+}
+images {
+  image: "/assets/images/npc_woman2_side_0.png"
+}
+images {
+  image: "/assets/images/npc_woman2_side_1.png"
+}
+images {
+  image: "/assets/images/npc_woman2_side_2.png"
+}
+images {
+  image: "/assets/images/npc_woman2_side_3.png"
+}
+images {
+  image: "/assets/images/npc_woman2_up.png"
+}
+images {
+  image: "/assets/images/npc_woman2_up_0.png"
+}
+images {
+  image: "/assets/images/npc_woman2_up_1.png"
+}
+images {
+  image: "/assets/images/npc_woman2_up_2.png"
+}
+images {
+  image: "/assets/images/npc_woman2_up_3.png"
+}
+images {
+  image: "/assets/images/npc_woman3_down.png"
+}
+images {
+  image: "/assets/images/npc_woman3_down_0.png"
+}
+images {
+  image: "/assets/images/npc_woman3_down_1.png"
+}
+images {
+  image: "/assets/images/npc_woman3_down_2.png"
+}
+images {
+  image: "/assets/images/npc_woman3_down_3.png"
+}
+images {
+  image: "/assets/images/npc_woman3_side.png"
+}
+images {
+  image: "/assets/images/npc_woman3_side_0.png"
+}
+images {
+  image: "/assets/images/npc_woman3_side_1.png"
+}
+images {
+  image: "/assets/images/npc_woman3_side_2.png"
+}
+images {
+  image: "/assets/images/npc_woman3_side_3.png"
+}
+images {
+  image: "/assets/images/npc_woman3_up.png"
+}
+images {
+  image: "/assets/images/npc_woman3_up_0.png"
+}
+images {
+  image: "/assets/images/npc_woman3_up_1.png"
+}
+images {
+  image: "/assets/images/npc_woman3_up_2.png"
+}
+images {
+  image: "/assets/images/npc_woman3_up_3.png"
+}
+images {
+  image: "/assets/images/npc_yeay_sok_down.png"
+}
+images {
+  image: "/assets/images/npc_yeay_sok_side.png"
+}
+images {
+  image: "/assets/images/npc_yeay_sok_up.png"
+}
+images {
+  image: "/assets/images/obj_bamboo.png"
+}
+images {
+  image: "/assets/images/obj_boulder.png"
+}
+images {
+  image: "/assets/images/obj_bush.png"
+}
+images {
+  image: "/assets/images/obj_clay.png"
+}
+images {
+  image: "/assets/images/obj_copper_rock.png"
+}
+images {
+  image: "/assets/images/obj_fence.png"
+}
+images {
+  image: "/assets/images/obj_flowers.png"
+}
+images {
+  image: "/assets/images/obj_gold_rock.png"
+}
+images {
+  image: "/assets/images/obj_jar.png"
+}
+images {
+  image: "/assets/images/obj_kiln.png"
+}
+images {
+  image: "/assets/images/obj_log.png"
+}
+images {
+  image: "/assets/images/obj_mushroom.png"
+}
+images {
+  image: "/assets/images/obj_palm.png"
+}
+images {
+  image: "/assets/images/obj_palm_tapped.png"
+}
+images {
+  image: "/assets/images/obj_pebble.png"
+}
+images {
+  image: "/assets/images/obj_rock.png"
+}
+images {
+  image: "/assets/images/obj_sapling.png"
+}
+images {
+  image: "/assets/images/obj_scarecrow.png"
+}
+images {
+  image: "/assets/images/obj_sprinkler.png"
+}
+images {
+  image: "/assets/images/obj_stump.png"
+}
+images {
+  image: "/assets/images/obj_teak.png"
+}
+images {
+  image: "/assets/images/obj_trap.png"
+}
+images {
+  image: "/assets/images/obj_trap_full.png"
+}
+images {
+  image: "/assets/images/obj_tree.png"
+}
+images {
+  image: "/assets/images/obj_twig.png"
+}
+images {
+  image: "/assets/images/obj_weeds.png"
+}
+images {
+  image: "/assets/images/obj_workbench.png"
+}
+images {
+  image: "/assets/images/pants_1_down_0.png"
+}
+images {
+  image: "/assets/images/pants_1_down_1.png"
+}
+images {
+  image: "/assets/images/pants_1_down_2.png"
+}
+images {
+  image: "/assets/images/pants_1_down_3.png"
+}
+images {
+  image: "/assets/images/pants_1_side_0.png"
+}
+images {
+  image: "/assets/images/pants_1_side_1.png"
+}
+images {
+  image: "/assets/images/pants_1_side_2.png"
+}
+images {
+  image: "/assets/images/pants_1_side_3.png"
+}
+images {
+  image: "/assets/images/pants_1_up_0.png"
+}
+images {
+  image: "/assets/images/pants_1_up_1.png"
+}
+images {
+  image: "/assets/images/pants_1_up_2.png"
+}
+images {
+  image: "/assets/images/pants_1_up_3.png"
+}
+images {
+  image: "/assets/images/pants_2_down_0.png"
+}
+images {
+  image: "/assets/images/pants_2_down_1.png"
+}
+images {
+  image: "/assets/images/pants_2_down_2.png"
+}
+images {
+  image: "/assets/images/pants_2_down_3.png"
+}
+images {
+  image: "/assets/images/pants_2_side_0.png"
+}
+images {
+  image: "/assets/images/pants_2_side_1.png"
+}
+images {
+  image: "/assets/images/pants_2_side_2.png"
+}
+images {
+  image: "/assets/images/pants_2_side_3.png"
+}
+images {
+  image: "/assets/images/pants_2_up_0.png"
+}
+images {
+  image: "/assets/images/pants_2_up_1.png"
+}
+images {
+  image: "/assets/images/pants_2_up_2.png"
+}
+images {
+  image: "/assets/images/pants_2_up_3.png"
+}
+images {
+  image: "/assets/images/pants_3_down_0.png"
+}
+images {
+  image: "/assets/images/pants_3_down_1.png"
+}
+images {
+  image: "/assets/images/pants_3_down_2.png"
+}
+images {
+  image: "/assets/images/pants_3_down_3.png"
+}
+images {
+  image: "/assets/images/pants_3_side_0.png"
+}
+images {
+  image: "/assets/images/pants_3_side_1.png"
+}
+images {
+  image: "/assets/images/pants_3_side_2.png"
+}
+images {
+  image: "/assets/images/pants_3_side_3.png"
+}
+images {
+  image: "/assets/images/pants_3_up_0.png"
+}
+images {
+  image: "/assets/images/pants_3_up_1.png"
+}
+images {
+  image: "/assets/images/pants_3_up_2.png"
+}
+images {
+  image: "/assets/images/pants_3_up_3.png"
+}
+images {
+  image: "/assets/images/pig_0.png"
+}
+images {
+  image: "/assets/images/pig_1.png"
+}
+images {
+  image: "/assets/images/pig_2.png"
+}
+images {
+  image: "/assets/images/pig_3.png"
+}
+images {
+  image: "/assets/images/rabbit_brown_0.png"
+}
+images {
+  image: "/assets/images/rabbit_brown_1.png"
+}
+images {
+  image: "/assets/images/rabbit_brown_2.png"
+}
+images {
+  image: "/assets/images/rabbit_brown_3.png"
+}
+images {
+  image: "/assets/images/rabbit_white_0.png"
+}
+images {
+  image: "/assets/images/rabbit_white_1.png"
+}
+images {
+  image: "/assets/images/rabbit_white_2.png"
+}
+images {
+  image: "/assets/images/rabbit_white_3.png"
+}
+images {
+  image: "/assets/images/select_arrow.png"
+}
+images {
+  image: "/assets/images/shadow_1_down_0.png"
+}
+images {
+  image: "/assets/images/shadow_1_down_1.png"
+}
+images {
+  image: "/assets/images/shadow_1_down_2.png"
+}
+images {
+  image: "/assets/images/shadow_1_down_3.png"
+}
+images {
+  image: "/assets/images/shadow_1_side_0.png"
+}
+images {
+  image: "/assets/images/shadow_1_side_1.png"
+}
+images {
+  image: "/assets/images/shadow_1_side_2.png"
+}
+images {
+  image: "/assets/images/shadow_1_side_3.png"
+}
+images {
+  image: "/assets/images/shadow_1_up_0.png"
+}
+images {
+  image: "/assets/images/shadow_1_up_1.png"
+}
+images {
+  image: "/assets/images/shadow_1_up_2.png"
+}
+images {
+  image: "/assets/images/shadow_1_up_3.png"
+}
+images {
+  image: "/assets/images/sleeves_1_down_0.png"
+}
+images {
+  image: "/assets/images/sleeves_1_down_1.png"
+}
+images {
+  image: "/assets/images/sleeves_1_down_2.png"
+}
+images {
+  image: "/assets/images/sleeves_1_down_3.png"
+}
+images {
+  image: "/assets/images/sleeves_1_side_0.png"
+}
+images {
+  image: "/assets/images/sleeves_1_side_1.png"
+}
+images {
+  image: "/assets/images/sleeves_1_side_2.png"
+}
+images {
+  image: "/assets/images/sleeves_1_side_3.png"
+}
+images {
+  image: "/assets/images/sleeves_1_up_0.png"
+}
+images {
+  image: "/assets/images/sleeves_1_up_1.png"
+}
+images {
+  image: "/assets/images/sleeves_1_up_2.png"
+}
+images {
+  image: "/assets/images/sleeves_1_up_3.png"
+}
+images {
+  image: "/assets/images/sleeves_2_down_0.png"
+}
+images {
+  image: "/assets/images/sleeves_2_down_1.png"
+}
+images {
+  image: "/assets/images/sleeves_2_down_2.png"
+}
+images {
+  image: "/assets/images/sleeves_2_down_3.png"
+}
+images {
+  image: "/assets/images/sleeves_2_side_0.png"
+}
+images {
+  image: "/assets/images/sleeves_2_side_1.png"
+}
+images {
+  image: "/assets/images/sleeves_2_side_2.png"
+}
+images {
+  image: "/assets/images/sleeves_2_side_3.png"
+}
+images {
+  image: "/assets/images/sleeves_2_up_0.png"
+}
+images {
+  image: "/assets/images/sleeves_2_up_1.png"
+}
+images {
+  image: "/assets/images/sleeves_2_up_2.png"
+}
+images {
+  image: "/assets/images/sleeves_2_up_3.png"
+}
+images {
+  image: "/assets/images/sleeves_3_down_0.png"
+}
+images {
+  image: "/assets/images/sleeves_3_down_1.png"
+}
+images {
+  image: "/assets/images/sleeves_3_down_2.png"
+}
+images {
+  image: "/assets/images/sleeves_3_down_3.png"
+}
+images {
+  image: "/assets/images/sleeves_3_side_0.png"
+}
+images {
+  image: "/assets/images/sleeves_3_side_1.png"
+}
+images {
+  image: "/assets/images/sleeves_3_side_2.png"
+}
+images {
+  image: "/assets/images/sleeves_3_side_3.png"
+}
+images {
+  image: "/assets/images/sleeves_3_up_0.png"
+}
+images {
+  image: "/assets/images/sleeves_3_up_1.png"
+}
+images {
+  image: "/assets/images/sleeves_3_up_2.png"
+}
+images {
+  image: "/assets/images/sleeves_3_up_3.png"
+}
+images {
+  image: "/assets/images/sleeves_4_down_0.png"
+}
+images {
+  image: "/assets/images/sleeves_4_down_1.png"
+}
+images {
+  image: "/assets/images/sleeves_4_down_2.png"
+}
+images {
+  image: "/assets/images/sleeves_4_down_3.png"
+}
+images {
+  image: "/assets/images/sleeves_4_side_0.png"
+}
+images {
+  image: "/assets/images/sleeves_4_side_1.png"
+}
+images {
+  image: "/assets/images/sleeves_4_side_2.png"
+}
+images {
+  image: "/assets/images/sleeves_4_side_3.png"
+}
+images {
+  image: "/assets/images/sleeves_4_up_0.png"
+}
+images {
+  image: "/assets/images/sleeves_4_up_1.png"
+}
+images {
+  image: "/assets/images/sleeves_4_up_2.png"
+}
+images {
+  image: "/assets/images/sleeves_4_up_3.png"
+}
+images {
+  image: "/assets/images/soil.png"
+}
+images {
+  image: "/assets/images/soil_wet.png"
+}
+images {
+  image: "/assets/images/torso_1_down_0.png"
+}
+images {
+  image: "/assets/images/torso_1_down_1.png"
+}
+images {
+  image: "/assets/images/torso_1_down_2.png"
+}
+images {
+  image: "/assets/images/torso_1_down_3.png"
+}
+images {
+  image: "/assets/images/torso_1_side_0.png"
+}
+images {
+  image: "/assets/images/torso_1_side_1.png"
+}
+images {
+  image: "/assets/images/torso_1_side_2.png"
+}
+images {
+  image: "/assets/images/torso_1_side_3.png"
+}
+images {
+  image: "/assets/images/torso_1_up_0.png"
+}
+images {
+  image: "/assets/images/torso_1_up_1.png"
+}
+images {
+  image: "/assets/images/torso_1_up_2.png"
+}
+images {
+  image: "/assets/images/torso_1_up_3.png"
+}
+images {
+  image: "/assets/images/torso_2_down_0.png"
+}
+images {
+  image: "/assets/images/torso_2_down_1.png"
+}
+images {
+  image: "/assets/images/torso_2_down_2.png"
+}
+images {
+  image: "/assets/images/torso_2_down_3.png"
+}
+images {
+  image: "/assets/images/torso_2_side_0.png"
+}
+images {
+  image: "/assets/images/torso_2_side_1.png"
+}
+images {
+  image: "/assets/images/torso_2_side_2.png"
+}
+images {
+  image: "/assets/images/torso_2_side_3.png"
+}
+images {
+  image: "/assets/images/torso_2_up_0.png"
+}
+images {
+  image: "/assets/images/torso_2_up_1.png"
+}
+images {
+  image: "/assets/images/torso_2_up_2.png"
+}
+images {
+  image: "/assets/images/torso_2_up_3.png"
+}
+images {
+  image: "/assets/images/torso_3_down_0.png"
+}
+images {
+  image: "/assets/images/torso_3_down_1.png"
+}
+images {
+  image: "/assets/images/torso_3_down_2.png"
+}
+images {
+  image: "/assets/images/torso_3_down_3.png"
+}
+images {
+  image: "/assets/images/torso_3_side_0.png"
+}
+images {
+  image: "/assets/images/torso_3_side_1.png"
+}
+images {
+  image: "/assets/images/torso_3_side_2.png"
+}
+images {
+  image: "/assets/images/torso_3_side_3.png"
+}
+images {
+  image: "/assets/images/torso_3_up_0.png"
+}
+images {
+  image: "/assets/images/torso_3_up_1.png"
+}
+images {
+  image: "/assets/images/torso_3_up_2.png"
+}
+images {
+  image: "/assets/images/torso_3_up_3.png"
+}
+images {
+  image: "/assets/images/torso_4_down_0.png"
+}
+images {
+  image: "/assets/images/torso_4_down_1.png"
+}
+images {
+  image: "/assets/images/torso_4_down_2.png"
+}
+images {
+  image: "/assets/images/torso_4_down_3.png"
+}
+images {
+  image: "/assets/images/torso_4_side_0.png"
+}
+images {
+  image: "/assets/images/torso_4_side_1.png"
+}
+images {
+  image: "/assets/images/torso_4_side_2.png"
+}
+images {
+  image: "/assets/images/torso_4_side_3.png"
+}
+images {
+  image: "/assets/images/torso_4_up_0.png"
+}
+images {
+  image: "/assets/images/torso_4_up_1.png"
+}
+images {
+  image: "/assets/images/torso_4_up_2.png"
+}
+images {
+  image: "/assets/images/torso_4_up_3.png"
+}
+animations {
+  id: "shadow_1_walk_down"
+  images {
+    image: "/assets/images/shadow_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "shadow_1_walk_up"
+  images {
+    image: "/assets/images/shadow_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "shadow_1_walk_side"
+  images {
+    image: "/assets/images/shadow_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/shadow_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "legs_1_walk_down"
+  images {
+    image: "/assets/images/legs_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/legs_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/legs_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/legs_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "legs_1_walk_up"
+  images {
+    image: "/assets/images/legs_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/legs_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/legs_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/legs_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "legs_1_walk_side"
+  images {
+    image: "/assets/images/legs_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/legs_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/legs_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/legs_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_1_walk_down"
+  images {
+    image: "/assets/images/pants_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/pants_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/pants_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/pants_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_1_walk_up"
+  images {
+    image: "/assets/images/pants_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/pants_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/pants_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/pants_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_1_walk_side"
+  images {
+    image: "/assets/images/pants_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/pants_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/pants_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/pants_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_2_walk_down"
+  images {
+    image: "/assets/images/pants_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/pants_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/pants_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/pants_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_2_walk_up"
+  images {
+    image: "/assets/images/pants_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/pants_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/pants_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/pants_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_2_walk_side"
+  images {
+    image: "/assets/images/pants_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/pants_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/pants_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/pants_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_3_walk_down"
+  images {
+    image: "/assets/images/pants_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/pants_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/pants_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/pants_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_3_walk_up"
+  images {
+    image: "/assets/images/pants_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/pants_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/pants_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/pants_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pants_3_walk_side"
+  images {
+    image: "/assets/images/pants_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/pants_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/pants_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/pants_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "boots_1_walk_down"
+  images {
+    image: "/assets/images/boots_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/boots_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/boots_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/boots_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "boots_1_walk_up"
+  images {
+    image: "/assets/images/boots_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/boots_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/boots_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/boots_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "boots_1_walk_side"
+  images {
+    image: "/assets/images/boots_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/boots_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/boots_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/boots_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "boots_2_walk_down"
+  images {
+    image: "/assets/images/boots_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/boots_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/boots_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/boots_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "boots_2_walk_up"
+  images {
+    image: "/assets/images/boots_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/boots_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/boots_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/boots_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "boots_2_walk_side"
+  images {
+    image: "/assets/images/boots_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/boots_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/boots_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/boots_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_1_walk_down"
+  images {
+    image: "/assets/images/torso_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/torso_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/torso_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/torso_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_1_walk_up"
+  images {
+    image: "/assets/images/torso_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/torso_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/torso_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/torso_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_1_walk_side"
+  images {
+    image: "/assets/images/torso_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/torso_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/torso_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/torso_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_2_walk_down"
+  images {
+    image: "/assets/images/torso_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/torso_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/torso_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/torso_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_2_walk_up"
+  images {
+    image: "/assets/images/torso_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/torso_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/torso_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/torso_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_2_walk_side"
+  images {
+    image: "/assets/images/torso_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/torso_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/torso_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/torso_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_3_walk_down"
+  images {
+    image: "/assets/images/torso_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/torso_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/torso_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/torso_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_3_walk_up"
+  images {
+    image: "/assets/images/torso_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/torso_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/torso_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/torso_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_3_walk_side"
+  images {
+    image: "/assets/images/torso_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/torso_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/torso_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/torso_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_4_walk_down"
+  images {
+    image: "/assets/images/torso_4_down_1.png"
+  }
+  images {
+    image: "/assets/images/torso_4_down_0.png"
+  }
+  images {
+    image: "/assets/images/torso_4_down_3.png"
+  }
+  images {
+    image: "/assets/images/torso_4_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_4_walk_up"
+  images {
+    image: "/assets/images/torso_4_up_1.png"
+  }
+  images {
+    image: "/assets/images/torso_4_up_0.png"
+  }
+  images {
+    image: "/assets/images/torso_4_up_3.png"
+  }
+  images {
+    image: "/assets/images/torso_4_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "torso_4_walk_side"
+  images {
+    image: "/assets/images/torso_4_side_1.png"
+  }
+  images {
+    image: "/assets/images/torso_4_side_0.png"
+  }
+  images {
+    image: "/assets/images/torso_4_side_3.png"
+  }
+  images {
+    image: "/assets/images/torso_4_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "arms_1_walk_down"
+  images {
+    image: "/assets/images/arms_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/arms_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/arms_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/arms_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "arms_1_walk_up"
+  images {
+    image: "/assets/images/arms_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/arms_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/arms_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/arms_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "arms_1_walk_side"
+  images {
+    image: "/assets/images/arms_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/arms_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/arms_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/arms_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_1_walk_down"
+  images {
+    image: "/assets/images/sleeves_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_1_walk_up"
+  images {
+    image: "/assets/images/sleeves_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_1_walk_side"
+  images {
+    image: "/assets/images/sleeves_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_2_walk_down"
+  images {
+    image: "/assets/images/sleeves_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_2_walk_up"
+  images {
+    image: "/assets/images/sleeves_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_2_walk_side"
+  images {
+    image: "/assets/images/sleeves_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_3_walk_down"
+  images {
+    image: "/assets/images/sleeves_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_3_walk_up"
+  images {
+    image: "/assets/images/sleeves_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_3_walk_side"
+  images {
+    image: "/assets/images/sleeves_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_4_walk_down"
+  images {
+    image: "/assets/images/sleeves_4_down_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_down_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_down_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_4_walk_up"
+  images {
+    image: "/assets/images/sleeves_4_up_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_up_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_up_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "sleeves_4_walk_side"
+  images {
+    image: "/assets/images/sleeves_4_side_1.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_side_0.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_side_3.png"
+  }
+  images {
+    image: "/assets/images/sleeves_4_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_1_walk_down"
+  images {
+    image: "/assets/images/head_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/head_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/head_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/head_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_1_walk_up"
+  images {
+    image: "/assets/images/head_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/head_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/head_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/head_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_1_walk_side"
+  images {
+    image: "/assets/images/head_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/head_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/head_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/head_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_2_walk_down"
+  images {
+    image: "/assets/images/head_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/head_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/head_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/head_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_2_walk_up"
+  images {
+    image: "/assets/images/head_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/head_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/head_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/head_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_2_walk_side"
+  images {
+    image: "/assets/images/head_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/head_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/head_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/head_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_3_walk_down"
+  images {
+    image: "/assets/images/head_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/head_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/head_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/head_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_3_walk_up"
+  images {
+    image: "/assets/images/head_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/head_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/head_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/head_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "head_3_walk_side"
+  images {
+    image: "/assets/images/head_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/head_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/head_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/head_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_1_walk_down"
+  images {
+    image: "/assets/images/eyes_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_1_walk_up"
+  images {
+    image: "/assets/images/eyes_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_1_walk_side"
+  images {
+    image: "/assets/images/eyes_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_2_walk_down"
+  images {
+    image: "/assets/images/eyes_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_2_walk_up"
+  images {
+    image: "/assets/images/eyes_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_2_walk_side"
+  images {
+    image: "/assets/images/eyes_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_3_walk_down"
+  images {
+    image: "/assets/images/eyes_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_3_walk_up"
+  images {
+    image: "/assets/images/eyes_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "eyes_3_walk_side"
+  images {
+    image: "/assets/images/eyes_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/eyes_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_1_walk_down"
+  images {
+    image: "/assets/images/hair_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/hair_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/hair_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/hair_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_1_walk_up"
+  images {
+    image: "/assets/images/hair_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/hair_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/hair_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/hair_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_1_walk_side"
+  images {
+    image: "/assets/images/hair_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/hair_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/hair_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/hair_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_2_walk_down"
+  images {
+    image: "/assets/images/hair_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/hair_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/hair_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/hair_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_2_walk_up"
+  images {
+    image: "/assets/images/hair_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/hair_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/hair_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/hair_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_2_walk_side"
+  images {
+    image: "/assets/images/hair_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/hair_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/hair_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/hair_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_3_walk_down"
+  images {
+    image: "/assets/images/hair_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/hair_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/hair_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/hair_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_3_walk_up"
+  images {
+    image: "/assets/images/hair_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/hair_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/hair_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/hair_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_3_walk_side"
+  images {
+    image: "/assets/images/hair_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/hair_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/hair_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/hair_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_4_walk_down"
+  images {
+    image: "/assets/images/hair_4_down_1.png"
+  }
+  images {
+    image: "/assets/images/hair_4_down_0.png"
+  }
+  images {
+    image: "/assets/images/hair_4_down_3.png"
+  }
+  images {
+    image: "/assets/images/hair_4_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_4_walk_up"
+  images {
+    image: "/assets/images/hair_4_up_1.png"
+  }
+  images {
+    image: "/assets/images/hair_4_up_0.png"
+  }
+  images {
+    image: "/assets/images/hair_4_up_3.png"
+  }
+  images {
+    image: "/assets/images/hair_4_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_4_walk_side"
+  images {
+    image: "/assets/images/hair_4_side_1.png"
+  }
+  images {
+    image: "/assets/images/hair_4_side_0.png"
+  }
+  images {
+    image: "/assets/images/hair_4_side_3.png"
+  }
+  images {
+    image: "/assets/images/hair_4_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_5_walk_down"
+  images {
+    image: "/assets/images/hair_5_down_1.png"
+  }
+  images {
+    image: "/assets/images/hair_5_down_0.png"
+  }
+  images {
+    image: "/assets/images/hair_5_down_3.png"
+  }
+  images {
+    image: "/assets/images/hair_5_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_5_walk_up"
+  images {
+    image: "/assets/images/hair_5_up_1.png"
+  }
+  images {
+    image: "/assets/images/hair_5_up_0.png"
+  }
+  images {
+    image: "/assets/images/hair_5_up_3.png"
+  }
+  images {
+    image: "/assets/images/hair_5_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hair_5_walk_side"
+  images {
+    image: "/assets/images/hair_5_side_1.png"
+  }
+  images {
+    image: "/assets/images/hair_5_side_0.png"
+  }
+  images {
+    image: "/assets/images/hair_5_side_3.png"
+  }
+  images {
+    image: "/assets/images/hair_5_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_1_walk_down"
+  images {
+    image: "/assets/images/acc_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/acc_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/acc_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/acc_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_1_walk_up"
+  images {
+    image: "/assets/images/acc_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/acc_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/acc_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/acc_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_1_walk_side"
+  images {
+    image: "/assets/images/acc_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/acc_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/acc_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/acc_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_2_walk_down"
+  images {
+    image: "/assets/images/acc_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/acc_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/acc_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/acc_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_2_walk_up"
+  images {
+    image: "/assets/images/acc_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/acc_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/acc_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/acc_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_2_walk_side"
+  images {
+    image: "/assets/images/acc_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/acc_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/acc_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/acc_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_3_walk_down"
+  images {
+    image: "/assets/images/acc_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/acc_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/acc_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/acc_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_3_walk_up"
+  images {
+    image: "/assets/images/acc_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/acc_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/acc_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/acc_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_3_walk_side"
+  images {
+    image: "/assets/images/acc_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/acc_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/acc_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/acc_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_4_walk_down"
+  images {
+    image: "/assets/images/acc_4_down_1.png"
+  }
+  images {
+    image: "/assets/images/acc_4_down_0.png"
+  }
+  images {
+    image: "/assets/images/acc_4_down_3.png"
+  }
+  images {
+    image: "/assets/images/acc_4_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_4_walk_up"
+  images {
+    image: "/assets/images/acc_4_up_1.png"
+  }
+  images {
+    image: "/assets/images/acc_4_up_0.png"
+  }
+  images {
+    image: "/assets/images/acc_4_up_3.png"
+  }
+  images {
+    image: "/assets/images/acc_4_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_4_walk_side"
+  images {
+    image: "/assets/images/acc_4_side_1.png"
+  }
+  images {
+    image: "/assets/images/acc_4_side_0.png"
+  }
+  images {
+    image: "/assets/images/acc_4_side_3.png"
+  }
+  images {
+    image: "/assets/images/acc_4_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_5_walk_down"
+  images {
+    image: "/assets/images/acc_5_down_1.png"
+  }
+  images {
+    image: "/assets/images/acc_5_down_0.png"
+  }
+  images {
+    image: "/assets/images/acc_5_down_3.png"
+  }
+  images {
+    image: "/assets/images/acc_5_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_5_walk_up"
+  images {
+    image: "/assets/images/acc_5_up_1.png"
+  }
+  images {
+    image: "/assets/images/acc_5_up_0.png"
+  }
+  images {
+    image: "/assets/images/acc_5_up_3.png"
+  }
+  images {
+    image: "/assets/images/acc_5_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "acc_5_walk_side"
+  images {
+    image: "/assets/images/acc_5_side_1.png"
+  }
+  images {
+    image: "/assets/images/acc_5_side_0.png"
+  }
+  images {
+    image: "/assets/images/acc_5_side_3.png"
+  }
+  images {
+    image: "/assets/images/acc_5_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_1_walk_down"
+  images {
+    image: "/assets/images/hat_1_down_1.png"
+  }
+  images {
+    image: "/assets/images/hat_1_down_0.png"
+  }
+  images {
+    image: "/assets/images/hat_1_down_3.png"
+  }
+  images {
+    image: "/assets/images/hat_1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_1_walk_up"
+  images {
+    image: "/assets/images/hat_1_up_1.png"
+  }
+  images {
+    image: "/assets/images/hat_1_up_0.png"
+  }
+  images {
+    image: "/assets/images/hat_1_up_3.png"
+  }
+  images {
+    image: "/assets/images/hat_1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_1_walk_side"
+  images {
+    image: "/assets/images/hat_1_side_1.png"
+  }
+  images {
+    image: "/assets/images/hat_1_side_0.png"
+  }
+  images {
+    image: "/assets/images/hat_1_side_3.png"
+  }
+  images {
+    image: "/assets/images/hat_1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_2_walk_down"
+  images {
+    image: "/assets/images/hat_2_down_1.png"
+  }
+  images {
+    image: "/assets/images/hat_2_down_0.png"
+  }
+  images {
+    image: "/assets/images/hat_2_down_3.png"
+  }
+  images {
+    image: "/assets/images/hat_2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_2_walk_up"
+  images {
+    image: "/assets/images/hat_2_up_1.png"
+  }
+  images {
+    image: "/assets/images/hat_2_up_0.png"
+  }
+  images {
+    image: "/assets/images/hat_2_up_3.png"
+  }
+  images {
+    image: "/assets/images/hat_2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_2_walk_side"
+  images {
+    image: "/assets/images/hat_2_side_1.png"
+  }
+  images {
+    image: "/assets/images/hat_2_side_0.png"
+  }
+  images {
+    image: "/assets/images/hat_2_side_3.png"
+  }
+  images {
+    image: "/assets/images/hat_2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_3_walk_down"
+  images {
+    image: "/assets/images/hat_3_down_1.png"
+  }
+  images {
+    image: "/assets/images/hat_3_down_0.png"
+  }
+  images {
+    image: "/assets/images/hat_3_down_3.png"
+  }
+  images {
+    image: "/assets/images/hat_3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_3_walk_up"
+  images {
+    image: "/assets/images/hat_3_up_1.png"
+  }
+  images {
+    image: "/assets/images/hat_3_up_0.png"
+  }
+  images {
+    image: "/assets/images/hat_3_up_3.png"
+  }
+  images {
+    image: "/assets/images/hat_3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "hat_3_walk_side"
+  images {
+    image: "/assets/images/hat_3_side_1.png"
+  }
+  images {
+    image: "/assets/images/hat_3_side_0.png"
+  }
+  images {
+    image: "/assets/images/hat_3_side_3.png"
+  }
+  images {
+    image: "/assets/images/hat_3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "bobber"
+  images {
+    image: "/assets/images/bobber_0.png"
+  }
+  images {
+    image: "/assets/images/bobber_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 3
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "bobber_bite"
+  images {
+    image: "/assets/images/bobber_bite_0.png"
+  }
+  images {
+    image: "/assets/images/bobber_bite_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "dog_brown_walk"
+  images {
+    image: "/assets/images/dog_brown_1.png"
+  }
+  images {
+    image: "/assets/images/dog_brown_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "dog_black_walk"
+  images {
+    image: "/assets/images/dog_black_1.png"
+  }
+  images {
+    image: "/assets/images/dog_black_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "dog_cream_walk"
+  images {
+    image: "/assets/images/dog_cream_1.png"
+  }
+  images {
+    image: "/assets/images/dog_cream_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "cat_orange_walk"
+  images {
+    image: "/assets/images/cat_orange_1.png"
+  }
+  images {
+    image: "/assets/images/cat_orange_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "cat_grey_walk"
+  images {
+    image: "/assets/images/cat_grey_1.png"
+  }
+  images {
+    image: "/assets/images/cat_grey_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "cat_black_walk"
+  images {
+    image: "/assets/images/cat_black_1.png"
+  }
+  images {
+    image: "/assets/images/cat_black_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "rabbit_white_walk"
+  images {
+    image: "/assets/images/rabbit_white_1.png"
+  }
+  images {
+    image: "/assets/images/rabbit_white_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 5
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "rabbit_brown_walk"
+  images {
+    image: "/assets/images/rabbit_brown_1.png"
+  }
+  images {
+    image: "/assets/images/rabbit_brown_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 5
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "chicken_walk"
+  images {
+    image: "/assets/images/chicken_1.png"
+  }
+  images {
+    image: "/assets/images/chicken_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "duck_walk"
+  images {
+    image: "/assets/images/duck_1.png"
+  }
+  images {
+    image: "/assets/images/duck_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "bird_walk"
+  images {
+    image: "/assets/images/bird_0.png"
+  }
+  images {
+    image: "/assets/images/bird_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 5
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "bird_fly"
+  images {
+    image: "/assets/images/bird_2.png"
+  }
+  images {
+    image: "/assets/images/bird_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 12
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "buffalo_walk"
+  images {
+    image: "/assets/images/buffalo_1.png"
+  }
+  images {
+    image: "/assets/images/buffalo_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "cow_walk"
+  images {
+    image: "/assets/images/cow_1.png"
+  }
+  images {
+    image: "/assets/images/cow_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "pig_walk"
+  images {
+    image: "/assets/images/pig_1.png"
+  }
+  images {
+    image: "/assets/images/pig_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "goat_walk"
+  images {
+    image: "/assets/images/goat_1.png"
+  }
+  images {
+    image: "/assets/images/goat_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man1_walk_down"
+  images {
+    image: "/assets/images/npc_man1_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man1_walk_up"
+  images {
+    image: "/assets/images/npc_man1_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man1_walk_side"
+  images {
+    image: "/assets/images/npc_man1_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man2_walk_down"
+  images {
+    image: "/assets/images/npc_man2_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man2_walk_up"
+  images {
+    image: "/assets/images/npc_man2_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man2_walk_side"
+  images {
+    image: "/assets/images/npc_man2_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man3_walk_down"
+  images {
+    image: "/assets/images/npc_man3_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man3_walk_up"
+  images {
+    image: "/assets/images/npc_man3_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_man3_walk_side"
+  images {
+    image: "/assets/images/npc_man3_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_man3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman1_walk_down"
+  images {
+    image: "/assets/images/npc_woman1_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman1_walk_up"
+  images {
+    image: "/assets/images/npc_woman1_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman1_walk_side"
+  images {
+    image: "/assets/images/npc_woman1_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman1_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman2_walk_down"
+  images {
+    image: "/assets/images/npc_woman2_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman2_walk_up"
+  images {
+    image: "/assets/images/npc_woman2_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman2_walk_side"
+  images {
+    image: "/assets/images/npc_woman2_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman2_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman3_walk_down"
+  images {
+    image: "/assets/images/npc_woman3_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman3_walk_up"
+  images {
+    image: "/assets/images/npc_woman3_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_woman3_walk_side"
+  images {
+    image: "/assets/images/npc_woman3_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_woman3_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_grandma_walk_down"
+  images {
+    image: "/assets/images/npc_grandma_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_grandma_walk_up"
+  images {
+    image: "/assets/images/npc_grandma_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_grandma_walk_side"
+  images {
+    image: "/assets/images/npc_grandma_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_grandma_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_boy_walk_down"
+  images {
+    image: "/assets/images/npc_kid_boy_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_boy_walk_up"
+  images {
+    image: "/assets/images/npc_kid_boy_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_boy_walk_side"
+  images {
+    image: "/assets/images/npc_kid_boy_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_boy_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_girl_walk_down"
+  images {
+    image: "/assets/images/npc_kid_girl_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_girl_walk_up"
+  images {
+    image: "/assets/images/npc_kid_girl_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_girl_walk_side"
+  images {
+    image: "/assets/images/npc_kid_girl_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_girl_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_small_walk_down"
+  images {
+    image: "/assets/images/npc_kid_small_down_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_down_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_down_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_down_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_small_walk_up"
+  images {
+    image: "/assets/images/npc_kid_small_up_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_up_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_up_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_up_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+animations {
+  id: "npc_kid_small_walk_side"
+  images {
+    image: "/assets/images/npc_kid_small_side_1.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_side_0.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_side_3.png"
+  }
+  images {
+    image: "/assets/images/npc_kid_small_side_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 7
+  flip_horizontal: 0
+  flip_vertical: 0
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

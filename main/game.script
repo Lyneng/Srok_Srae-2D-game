@@ -1,0 +1,1857 @@
+-- Srok Srae: the game brain. Player, zones, farming, objects, items, time, weather and festivals.
+local data = require "main.data"
+local zones = require "main.zones"
+local S = require "main.state"
+local items = require "main.items"
+local inv = require "main.inventory"
+local objects = require "main.objects"
+local shop = require "main.shop"
+local recipes = require "main.recipes"
+local character = require "main.character"
+local fishing = require "main.fishing"
+local quests = require "main.quests"
+local animals = require "main.animals"
+local needs = require "main.needs"
+local livestock = require "main.livestock"
+local vendors = require "main.vendors"
+local story = require "main.story"
+
+local TILE = 16
+local SPEED = 74
+local SPRINT = 1.65                 -- v0.10: hold SHIFT to run (costs energy, makes you hungry and thirsty faster)
+local MINUTE_SECONDS = 0.7          -- real seconds per game minute
+local DAY_START, DAY_END = 6 * 60, 26 * 60
+local CAMERA_ZOOM = 3               -- must match main/camera.go
+local HELPER_LAYERS = { "collision", "water", "farm", "objects" }
+
+local PLAYER, CAMERA, CURSOR, HUD, BOBBER = "/player", "/camera", "/cursor", "/game#hud", "/bobber"
+local SELECTOR, HEART = "/selector", "/heart"
+
+local A = {}
+for _, n in ipairs({ "up", "down", "left", "right", "use", "click", "interact", "eat", "back", "inventory",
+	"craft", "map", "hot_prev", "hot_next", "quests", "sprint" }) do A[n] = hash(n) end
+local MSG = {}
+for _, n in ipairs({ "new_game", "load_game", "save_game", "quit_to_title", "refresh_look" }) do MSG[n] = hash(n) end
+local HOT = {}
+for i = 1, 10 do HOT[hash("hot" .. i)] = i end
+local DIR = { up = { 0, 1 }, down = { 0, -1 }, left = { -1, 0 }, right = { 1, 0 } }
+local MOVE = { [hash("up")] = "up", [hash("down")] = "down", [hash("left")] = "left", [hash("right")] = "right" }
+
+-- ================================================================ helpers
+local function key(x, y) return x .. "," .. y end
+local function tile_pos(tx, ty, z) return vmath.vector3(tx * TILE + TILE / 2, ty * TILE + TILE / 2, z or 0) end
+local function to_tile(x, y) return math.floor(x / TILE), math.floor(y / TILE) end
+local function depth(y) return 0.6 - y / 10000 end   -- y-sorting: lower on screen = drawn in front
+local function toast(text) msg.post(HUD, "toast", { text = text }) end
+local function zone() return zones.list[S.zone] end
+
+local function sprite_url(id)
+	local u = msg.url()
+	u.path = id
+	u.fragment = hash("sprite")
+	return u
+end
+local function play(id, anim) msg.post(sprite_url(id), "play_animation", { id = hash(anim) }) end
+
+-- ================================================================ player look (7 layered sprites)
+local function layer_url(layer) return msg.url(nil, PLAYER, layer) end
+
+-- Tint each layer and hide the hair/hat layers the look doesn't use.
+local function apply_look(self)
+	local look = S.player
+	for _, layer in ipairs(character.LAYERS) do
+		local url = layer_url(layer)
+		local st = character.layer_style(look, layer)
+		if st then
+			local c = character.layer_tint(look, layer)
+			msg.post(url, "enable")
+			go.set(url, "tint", vmath.vector4(c[1], c[2], c[3], 1))
+		else
+			msg.post(url, "disable")
+		end
+	end
+	self.anim = nil   -- force the animation to restart on every layer
+end
+
+-- suffix is "walk_<dir>" while moving or "<dir>_0" when standing still.
+local function play_player(self, suffix, flip)
+	if suffix ~= self.anim then
+		self.anim = suffix
+		for _, layer in ipairs(character.LAYERS) do
+			local st = character.layer_style(S.player, layer)
+			if st then sprite.play_flipbook(layer_url(layer), hash(layer .. "_" .. st .. "_" .. suffix)) end
+		end
+	end
+	if flip ~= self.flip then
+		self.flip = flip
+		for _, layer in ipairs(character.LAYERS) do sprite.set_hflip(layer_url(layer), flip) end
+	end
+end
+
+-- ================================================================ zone grids (read from the tilemaps)
+local grids = {}
+
+local function read_zone(zid)
+	local url = msg.url(zones.list[zid].go .. "#ground")
+	local x0, y0, w, h = tilemap.get_bounds(url)
+	local g = { cols = w, rows = h, collision = {}, water = {}, farm = {}, markers = {} }
+	for _, layer in ipairs(HELPER_LAYERS) do
+		for y = y0, y0 + h - 1 do
+			for x = x0, x0 + w - 1 do
+				local v = tilemap.get_tile(url, layer, x, y)
+				if v and v ~= 0 then
+					local k = key(x - x0, y - y0)
+					if layer == "objects" then
+						local kind = zones.markers[math.floor(v / 2)]
+						if kind then g.markers[k] = kind end
+					else
+						g[layer][k] = true
+					end
+				end
+			end
+		end
+		tilemap.set_visible(url, layer, false)
+	end
+	grids[zid] = g
+end
+
+local npc_tiles = {}   -- ["x,y"] = npc id, for the current zone
+local function grid() return grids[S.zone] end
+local function objs() S.objects[S.zone] = S.objects[S.zone] or {}; return S.objects[S.zone] end
+
+local function in_bounds(tx, ty)
+	local g = grid()
+	return tx >= 0 and ty >= 0 and tx < g.cols and ty < g.rows
+end
+
+local function walkable(tx, ty)
+	if not in_bounds(tx, ty) then return false end
+	local k = key(tx, ty)
+	local g = grid()
+	if g.collision[k] or g.water[k] then return false end
+	local o = objs()[k]
+	if o and objects.types[o.type].block then return false end
+	if npc_tiles and npc_tiles[k] then return false end
+	return true
+end
+
+local function init_objects(zid)
+	if S.objects[zid] then return end
+	local t = {}
+	for k, kind in pairs(grids[zid].markers) do
+		t[k] = { type = kind, hp = objects.types[kind].hp }
+	end
+	S.objects[zid] = t
+end
+
+-- ================================================================ visuals: objects
+local function obj_pos(tx, ty, o)
+	local h = objects.height(o)
+	return vmath.vector3(tx * TILE + TILE / 2, ty * TILE + h / 2, depth(ty * TILE + 6))
+end
+
+local function show_object(self, k)
+	local o = objs()[k]
+	local id = self.ovis[k]
+	if not o then
+		if id then go.delete(id); self.ovis[k] = nil end
+		return
+	end
+	local def = objects.types[o.type]
+	local tx, ty = k:match("(-?%d+),(-?%d+)")
+	tx, ty = tonumber(tx), tonumber(ty)
+	if not id then
+		id = factory.create("#objfactory", obj_pos(tx, ty, o))
+		self.ovis[k] = id
+	else   -- same tile, maybe a new type (a chopped tree turns into a shorter stump): re-place it
+		go.cancel_animations(id, "position.x")
+		go.set_position(obj_pos(tx, ty, o), id)
+	end
+	play(id, objects.anim(o))
+end
+
+local function clear_objects(self)
+	for k, id in pairs(self.ovis) do go.delete(id) end
+	self.ovis = {}
+end
+
+local function show_all_objects(self)
+	for k, _ in pairs(objs()) do show_object(self, k) end
+end
+
+local function shake(self, k)
+	local id = self.ovis[k]
+	if not id then return end
+	local p = go.get_position(id)
+	go.animate(id, "position.x", go.PLAYBACK_ONCE_PINGPONG, p.x + 1.5, go.EASING_LINEAR, 0.08)
+end
+
+-- ================================================================ visuals: farm plots
+local function crop_anim(crop)
+	if crop.dead then return "crop_dead" end
+	local c = data.crops[crop.id]
+	if crop.age >= c.grow then return "crop_" .. crop.id .. "_ripe" end
+	if crop.age == 0 then return "crop_seed" end
+	if crop.age < c.grow * 0.4 then return "crop_sprout" end
+	return "crop_" .. crop.id .. "_young"
+end
+
+local function is_ripe(crop)
+	return crop and not crop.dead and crop.age >= data.crops[crop.id].grow
+end
+
+local function refresh_plot(self, k)
+	local p = S.plots[k]
+	local v = self.vis[k]
+	if not p or S.zone ~= "farm" then
+		if v then
+			go.delete(v.plot)
+			if v.crop then go.delete(v.crop) end
+			self.vis[k] = nil
+		end
+		return
+	end
+	if not v then
+		v = { plot = factory.create("#plotfactory", tile_pos(p.x, p.y, 0.1)) }
+		self.vis[k] = v
+	end
+	play(v.plot, p.wet and "soil_wet" or "soil")
+	if p.crop then
+		if not v.crop then v.crop = factory.create("#cropfactory", tile_pos(p.x, p.y, 0.2)) end
+		play(v.crop, crop_anim(p.crop))
+	elseif v.crop then
+		go.delete(v.crop)
+		v.crop = nil
+	end
+end
+
+local function refresh_all_plots(self)
+	for k, _ in pairs(self.vis) do
+		if not S.plots[k] or S.zone ~= "farm" then refresh_plot(self, k) end
+	end
+	if S.zone == "farm" then
+		for k, _ in pairs(S.plots) do refresh_plot(self, k) end
+	end
+end
+
+local function water_all()
+	for _, p in pairs(S.plots) do p.wet = true end
+end
+
+-- ================================================================ NPCs
+local function clear_npcs(self)
+	for _, n in pairs(self.npcs or {}) do go.delete(n.go) end
+	self.npcs, npc_tiles = {}, {}
+end
+
+local function npc_face(n, dir)
+	local d = (dir == "left" or dir == "right") and "side" or dir
+	sprite.play_flipbook(msg.url(nil, n.go, "sprite"), hash("npc_" .. n.id .. "_" .. d))
+	sprite.set_hflip(msg.url(nil, n.go, "sprite"), dir == "left")
+end
+
+local function spawn_npcs(self)
+	clear_npcs(self)
+	for _, def in ipairs(zone().npcs or {}) do
+		local k = key(def.x, def.y)
+		local pos = vmath.vector3(def.x * TILE + TILE / 2, def.y * TILE + 2, depth(def.y * TILE + 6))
+		local id = factory.create("#npcfactory", pos)
+		local n = { id = def.id, go = id, marker = false }
+		self.npcs[k] = n
+		npc_tiles[k] = def.id
+		npc_face(n, "down")
+		msg.post(msg.url(nil, id, "marker"), "disable")
+	end
+	self.marker_t = 0
+end
+
+-- Show "!" / "?" above NPCs.
+local function update_markers(self, dt)
+	self.marker_t = (self.marker_t or 0) - dt
+	if self.marker_t > 0 then return end
+	self.marker_t = 0.25
+	for _, n in pairs(self.npcs or {}) do
+		local m = quests.marker(n.id) or false
+		if m ~= n.marker then
+			n.marker = m
+			local url = msg.url(nil, n.go, "marker")
+			if m then
+				msg.post(url, "enable")
+				sprite.play_flipbook(url, hash(m == "turnin" and "mark_turnin" or "mark_quest"))
+			else
+				msg.post(url, "disable")
+			end
+		end
+	end
+end
+
+local function talk_to(self, k)
+	local n = self.npcs[k]
+	local opposite = { up = "down", down = "up", left = "right", right = "left" }
+	npc_face(n, opposite[self.dir])
+	S.dialog = quests.talk(n.id)
+	S.dialog.fresh = true
+	S.menu = "dialogue"
+	self.held = {}
+end
+
+
+-- ================================================================ v0.10 wandering villagers
+local VILLAGER_LINES = {
+	"Sok sabay te? Lovely weather for the rice, isn't it?",
+	"Have you eaten rice yet? Bong Srey's kitchen makes the best bai sach chrouk.",
+	"My cousin sells crabs in Kep. Go east along the river from the Tonle Sap!",
+	"The Village Chief is looking for help. He pays in gold!",
+	"I heard there's gold in the old stones of Angkor Wat, past the forest.",
+	"Achar Sok at the wat always needs a hand on festival days.",
+	"Hold SHIFT to run! But you'll get thirsty faster.",
+	"Kafe Srok Srae's iced coffee keeps me going all day.",
+	"Pou Chea in Phsar sells hens. Fresh eggs every morning!",
+	"Have you seen the new clothes shop in Phsar? Silk from Takeo!",
+	"Feeling weak? Eat and drink, and your health will come back.",
+	"My grandmother says to plant a mango tree for every grandchild.",
+}
+local KID_LINES = {
+	"Tag! You're it! Hee hee!",
+	"Do you have any num krok? I love num krok!",
+	"I'm going to be a farmer like you when I grow up!",
+	"Lina's puppies are SO cute. Have you seen them?",
+	"Teacher says Angkor Wat is a thousand years old!",
+	"Let's fly kites at Bon Om Touk!",
+}
+local KIDS = { kid_boy = true, kid_girl = true, kid_small = true }
+local walker_tiles = {}
+
+local function clear_walkers(self)
+	for _, w in ipairs(self.walkers or {}) do go.delete(w.go) end
+	self.walkers, walker_tiles = {}, {}
+end
+
+local function walker_play(w, anim, flip)
+	if w.anim ~= anim then w.anim = anim; sprite.play_flipbook(msg.url(nil, w.go, "sprite"), hash(anim)) end
+	if w.flip ~= flip then w.flip = flip; sprite.set_hflip(msg.url(nil, w.go, "sprite"), flip) end
+end
+
+local function walker_dir_anim(w, moving)
+	local d = (w.dir == "left" or w.dir == "right") and "side" or w.dir
+	walker_play(w, moving and ("npc_" .. w.id .. "_walk_" .. d) or ("npc_" .. w.id .. "_" .. d), w.dir == "left")
+end
+
+local function free_for_walker(tx, ty)
+	local k = key(tx, ty)
+	return in_bounds(tx, ty) and walkable(tx, ty) and not zone().interact[k] and not grid().farm[k] and not walker_tiles[k]
+end
+
+local function spawn_walkers(self)
+	clear_walkers(self)
+	local list = zone().walkers or {}
+	local g = grid()
+	for _, id in ipairs(list) do
+		for _ = 1, 200 do
+			local tx, ty = math.random(1, g.cols - 2), math.random(1, g.rows - 2)
+			if free_for_walker(tx, ty) and math.abs(tx * TILE - self.pos.x) + math.abs(ty * TILE - self.pos.y) > 48 then
+				local pos = vmath.vector3(tx * TILE + TILE / 2, ty * TILE + 2, depth(ty * TILE + 6))
+				local w = { id = id, go = factory.create("#npcfactory", pos), pos = pos, tx = tx, ty = ty, dir = "down",
+					t = math.random() * 3, state = "idle" }
+				msg.post(msg.url(nil, w.go, "marker"), "disable")
+				walker_tiles[key(tx, ty)] = true
+				walker_dir_anim(w, false)
+				table.insert(self.walkers, w)
+				break
+			end
+		end
+	end
+end
+
+local function update_walkers(self, dt)
+	local ptx, pty = to_tile(self.pos.x, self.pos.y)
+	for _, w in ipairs(self.walkers or {}) do
+		if w.state == "talk" then
+			w.t = w.t - dt
+			if w.t <= 0 then w.state = "idle"; w.t = 1 + math.random() * 2 end
+		elseif w.state == "walk" then
+			local speed = KIDS[w.id] and 30 or 22
+			local tx, ty = w.goal.x * TILE + TILE / 2, w.goal.y * TILE + 2
+			local dx, dy = tx - w.pos.x, ty - w.pos.y
+			local dist = math.sqrt(dx * dx + dy * dy)
+			if dist < 0.6 then
+				w.pos.x, w.pos.y = tx, ty
+				w.steps = w.steps - 1
+				local d = DIR[w.dir]
+				local nx, ny = w.goal.x + d[1], w.goal.y + d[2]
+				if w.steps > 0 and free_for_walker(nx, ny) and not (nx == ptx and ny == pty) then
+					walker_tiles[key(w.tx, w.ty)] = nil
+					w.tx, w.ty = nx, ny
+					walker_tiles[key(nx, ny)] = true
+					w.goal = { x = nx, y = ny }
+				else
+					w.state, w.t = "idle", 1.5 + math.random() * 4
+					walker_dir_anim(w, false)
+				end
+			else
+				local step = math.min(dist, speed * dt)
+				w.pos.x, w.pos.y = w.pos.x + dx / dist * step, w.pos.y + dy / dist * step
+			end
+		else
+			w.t = w.t - dt
+			if w.t <= 0 then
+				local names = { "up", "down", "left", "right" }
+				w.dir = names[math.random(4)]
+				local d = DIR[w.dir]
+				local nx, ny = w.tx + d[1], w.ty + d[2]
+				if free_for_walker(nx, ny) and not (nx == ptx and ny == pty) then
+					walker_tiles[key(w.tx, w.ty)] = nil
+					w.tx, w.ty = nx, ny
+					walker_tiles[key(nx, ny)] = true
+					w.goal = { x = nx, y = ny }
+					w.state, w.steps = "walk", math.random(2, 6)
+					walker_dir_anim(w, true)
+				else
+					w.t = 0.6 + math.random()
+					walker_dir_anim(w, false)
+				end
+			end
+		end
+		w.pos.z = depth(w.pos.y)
+		go.set_position(w.pos, w.go)
+	end
+end
+
+local function talk_walker(self, w)
+	local opposite = { up = "down", down = "up", left = "right", right = "left" }
+	w.dir = opposite[self.dir]
+	w.state, w.t = "talk", 4
+	if w.goal then w.pos.x, w.pos.y = w.tx * TILE + TILE / 2, w.ty * TILE + 2 end
+	walker_dir_anim(w, false)
+	local lines = KIDS[w.id] and KID_LINES or VILLAGER_LINES
+	S.dialog = { npc = w.id, pages = { { w.id, "happy", quests.copy_pages({ { w.id, "happy", lines[math.random(#lines)] } })[1][3] } } }
+	S.dialog.fresh = true
+	S.menu = "dialogue"
+	self.held = {}
+end
+
+-- ================================================================ v0.10 farm animals walking in their pens
+local PENS = { coop = { 39, 5, 44, 12 }, barn = { 45, 5, 51, 12 } }   -- tile rects (game coords) in front of the coop / cow house
+
+local function facing_tile(self)
+	local tx, ty = to_tile(self.pos.x, self.pos.y)
+	local d = DIR[self.dir]
+	return tx + d[1], ty + d[2]
+end
+
+-- ================================================================ animals (wild critters + your pets)
+-- a = { skin, kind, def, go, pos, state, t, target, flip, anim, wild_key | pet (index into S.pets), follow }
+local function animal_anim(a, anim)
+	if a.anim ~= anim then
+		a.anim = anim
+		sprite.play_flipbook(msg.url(nil, a.go, "sprite"), hash(anim))
+	end
+end
+
+local function animal_flip(a, left)
+	if a.flip ~= left then
+		a.flip = left
+		sprite.set_hflip(msg.url(nil, a.go, "sprite"), left)
+	end
+end
+
+local function animal_ok(a, tx, ty)
+	if not in_bounds(tx, ty) then return false end
+	if a.pen and (tx < a.pen[1] or tx > a.pen[3] or ty < a.pen[2] or ty > a.pen[4]) then return false end
+	local k = key(tx, ty)
+	if a.def.water then return grid().water[k] and not objs()[k] end
+	return walkable(tx, ty) and not zone().interact[k]
+end
+
+local function place_animal(self, a)
+	a.pos.z = depth(a.pos.y)
+	go.set_position(a.pos, a.go)
+end
+
+local function clear_animals(self)
+	for _, a in ipairs(self.animals or {}) do go.delete(a.go) end
+	self.animals = {}
+end
+
+local function new_animal(self, skin, tx, ty)
+	local a = { skin = skin, kind = animals.kind_of(skin), def = animals.def(skin),
+		pos = vmath.vector3(tx * TILE + TILE / 2, ty * TILE + 3, 0), state = "idle", t = math.random() * 3 }
+	a.go = factory.create("#animalfactory", a.pos)
+	animal_anim(a, skin .. "_0")
+	animal_flip(a, math.random() < 0.5)
+	place_animal(self, a)
+	table.insert(self.animals, a)
+	return a
+end
+
+-- A random free tile for an animal, away from the player.
+local function random_spot(self, a, min_dist)
+	local g = grid()
+	local ptx, pty = to_tile(self.pos.x, self.pos.y)
+	for _ = 1, 200 do
+		local tx, ty = math.random(1, g.cols - 2), math.random(1, g.rows - 2)
+		if animal_ok(a, tx, ty) and math.abs(tx - ptx) + math.abs(ty - pty) >= (min_dist or 4) then return tx, ty end
+	end
+end
+
+local spawn_pets
+local function spawn_animals(self)
+	clear_animals(self)
+	for i, e in ipairs(animals.WILD[S.zone] or {}) do
+		for n = 1, e[2] do
+			local probe = { def = animals.def(e[1]) }
+			local tx, ty = random_spot(self, probe, 4)
+			if tx then
+				local a = new_animal(self, e[1], tx, ty)
+				a.wild_key = S.zone .. ":" .. i .. ":" .. n
+			end
+		end
+	end
+	if S.zone == "farm" then   -- your farm animals, in front of their buildings
+		for i, l in ipairs(S.livestock or {}) do
+			local k = livestock.KINDS[l.kind]
+			local probe = { def = animals.def(k.skin), pen = PENS[k.home] }
+			for _ = 1, 40 do
+				local tx = math.random(probe.pen[1], probe.pen[3])
+				local ty = math.random(probe.pen[2], probe.pen[4])
+				if animal_ok(probe, tx, ty) then
+					local a = new_animal(self, k.skin, tx, ty)
+					a.pen, a.stock = probe.pen, i
+					break
+				end
+			end
+		end
+	end
+	self.trail = {}
+	spawn_pets(self)
+end
+
+-- Your pets: the walker follows you everywhere, the rest wait on the farm.
+spawn_pets = function(self)
+	for i = #self.animals, 1, -1 do
+		local a = self.animals[i]
+		if a.pet then go.delete(a.go); table.remove(self.animals, i) end
+	end
+	local walker = animals.follower()
+	for i, p in ipairs(S.pets or {}) do
+		if i == walker then
+			local tx, ty = to_tile(self.pos.x, self.pos.y)
+			local a = new_animal(self, p.skin, tx, ty)
+			a.pos.x, a.pos.y = self.pos.x - 10, self.pos.y
+			a.pet, a.follow = i, true
+			place_animal(self, a)
+		elseif S.zone == "farm" then
+			local tx, ty = random_spot(self, { def = animals.def(p.skin) }, 2)
+			if tx then new_animal(self, p.skin, tx, ty).pet = i end
+		end
+	end
+	self.pet_sig = #(S.pets or {}) .. ":" .. tostring(S.pet_follow)
+end
+
+local function move_toward(a, tx, ty, speed, dt)
+	local dx, dy = tx - a.pos.x, ty - a.pos.y
+	local dist = math.sqrt(dx * dx + dy * dy)
+	if dist < 0.5 then return true end
+	local step = math.min(dist, speed * dt)
+	a.pos.x, a.pos.y = a.pos.x + dx / dist * step, a.pos.y + dy / dist * step
+	if math.abs(dx) > 0.3 then animal_flip(a, dx < 0) end
+	return step >= dist
+end
+
+local function update_follower(self, a, dt)
+	local tr = self.trail
+	local dx, dy = self.pos.x - a.pos.x, self.pos.y - a.pos.y
+	if dx * dx + dy * dy > 140 * 140 then   -- left far behind: catch up
+		a.pos.x, a.pos.y = self.pos.x - 8, self.pos.y
+		self.trail = {}
+		return
+	end
+	if a.state == "happy" then return end
+	if #tr > 6 then
+		if move_toward(a, tr[1].x, tr[1].y, SPEED * 1.25, dt) then table.remove(tr, 1) end
+		animal_anim(a, a.skin .. "_walk")
+		a.t = 0
+	else
+		a.t = a.t + dt
+		animal_anim(a, a.t > 4 and (a.skin .. "_3") or (a.skin .. "_0"))   -- sits down while you stand still
+		if math.abs(dx) > 2 then animal_flip(a, dx < 0) end
+	end
+end
+
+local function update_animal(self, a, dt)
+	if a.follow then update_follower(self, a, dt); return end
+	local dx, dy = self.pos.x - a.pos.x, self.pos.y - a.pos.y
+	if a.def.flies and a.state ~= "fly" and a.state ~= "gone" and dx * dx + dy * dy < 34 * 34 then
+		a.state, a.t = "fly", 1.6
+		a.vx = (dx > 0) and -60 or 60
+		animal_flip(a, a.vx < 0)
+		animal_anim(a, "bird_fly")
+	end
+	a.t = a.t - dt
+	if a.state == "fly" then
+		a.pos.x, a.pos.y = a.pos.x + a.vx * dt, a.pos.y + 55 * dt
+		if a.t <= 0 then
+			a.state, a.t = "gone", 8 + math.random() * 10
+			msg.post(a.go, "disable")
+		end
+	elseif a.state == "gone" then
+		if a.t <= 0 then
+			local tx, ty = random_spot(self, a, 6)
+			if tx then
+				a.pos = vmath.vector3(tx * TILE + TILE / 2, ty * TILE + 3, 0)
+				a.state, a.t, a.anim = "idle", 2, nil
+				animal_anim(a, a.skin .. "_0")
+				msg.post(a.go, "enable")
+			else
+				a.t = 3
+			end
+		end
+	elseif a.state == "happy" then
+		if a.t <= 0 then a.state, a.t = "idle", 1 + math.random() * 2; animal_anim(a, a.skin .. "_0") end
+	elseif a.state == "walk" then
+		local ptx, pty = to_tile(self.pos.x, self.pos.y)
+		local ntx, nty = to_tile(a.target.x, a.target.y)
+		if ptx == ntx and pty == nty then
+			a.state, a.t = "idle", 1
+			animal_anim(a, a.skin .. "_0")
+		elseif move_toward(a, a.target.x, a.target.y, a.def.speed, dt) then
+			a.steps = a.steps - 1
+			local cx, cy = to_tile(a.pos.x, a.pos.y)
+			if a.steps > 0 and animal_ok(a, cx + a.dir[1], cy + a.dir[2]) then
+				a.target = vmath.vector3((cx + a.dir[1]) * TILE + TILE / 2, (cy + a.dir[2]) * TILE + 3, 0)
+			else
+				a.state, a.t = "idle", 1.5 + math.random() * 3
+				animal_anim(a, (a.kind == "chicken" or a.kind == "bird") and math.random() < 0.5 and (a.skin .. "_3") or (a.skin .. "_0"))
+			end
+		end
+	elseif a.t <= 0 then   -- idle: wander a few tiles in a random direction
+		local dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+		local d = dirs[math.random(4)]
+		local cx, cy = to_tile(a.pos.x, a.pos.y)
+		if animal_ok(a, cx + d[1], cy + d[2]) then
+			a.state, a.dir, a.steps = "walk", d, math.random(1, 3)
+			a.target = vmath.vector3((cx + d[1]) * TILE + TILE / 2, (cy + d[2]) * TILE + 3, 0)
+			animal_anim(a, a.skin .. "_walk")
+		else
+			a.t = 0.5 + math.random()
+		end
+	end
+	place_animal(self, a)
+end
+
+local function update_animals(self, dt)
+	-- breadcrumbs for the pet that follows you
+	local tr = self.trail
+	local last = tr[#tr]
+	if not last or math.abs(last.x - self.pos.x) + math.abs(last.y - self.pos.y) > 3 then
+		table.insert(tr, vmath.vector3(self.pos.x, self.pos.y, 0))
+		if #tr > 40 then table.remove(tr, 1) end
+	end
+	for _, a in ipairs(self.animals) do
+		update_animal(self, a, dt)
+		if a.follow then place_animal(self, a) end
+	end
+	if self.heart_t then
+		self.heart_t = self.heart_t - dt
+		if self.heart_t <= 0 then self.heart_t = nil; msg.post(HEART, "disable") end
+	end
+end
+
+local function pet_animal(self, a)
+	local msg_text, first
+	if a.pet then msg_text, first = animals.pet_own(a.pet)
+	elseif a.stock and S.livestock[a.stock] then
+		local l = S.livestock[a.stock]
+		first = not l.petted
+		l.petted = true
+		msg_text = "You pet " .. l.name .. " the " .. livestock.KINDS[l.kind].name:lower() .. ". " .. a.def.react
+	else msg_text, first = animals.pet_wild(a.skin, a.wild_key or "") end
+	if first then quests.event("pet", a.kind, 1) end
+	toast(msg_text)
+	a.state, a.t = "happy", 1.4
+	animal_anim(a, a.skin .. "_3")
+	animal_flip(a, self.pos.x < a.pos.x)
+	local hp = vmath.vector3(a.pos.x, a.pos.y + (a.def.big and 26 or 20), 0.95)
+	go.cancel_animations(HEART, "position.y")
+	go.set_position(hp, HEART)
+	msg.post(HEART, "enable")
+	go.animate(HEART, "position.y", go.PLAYBACK_ONCE_FORWARD, hp.y + 12, go.EASING_OUTQUAD, 0.9)
+	self.heart_t = 0.9
+end
+
+-- ================================================================ selection: what E would use, with an arrow over it
+local SPOT_LABELS = { bed = "Sleep", bin = "Shipping basket", shop = "Yeay Sok's market", petshop = "Lina's Pet Corner",
+	wat = "Visit the wat", dock = "Boat race dock", spirit = "Light incense",
+	coop = "Chicken coop", barn = "Cow house", chief_house = "Village Chief's house" }
+
+local function spot_label(kind)
+	if not kind then return nil end
+	local v = kind:match("^v:(.+)$")
+	if v then return vendors.list[v] and vendors.list[v].title end
+	if kind == "coop" or kind == "barn" then
+		local box = (S.livestock_box or {})[kind] or {}
+		for _, n in pairs(box) do if n > 0 then return SPOT_LABELS[kind] .. ": collect" end end
+	end
+	return SPOT_LABELS[kind]
+end
+
+local function holding_tool(t)
+	local it = items.get(inv.selected())
+	return it.tool == t
+end
+
+local function find_target(self)
+	local tx, ty = facing_tile(self)
+	local k = key(tx, ty)
+	local d = DIR[self.dir]
+	local px, py = self.pos.x + d[1] * 12, self.pos.y + d[2] * 12   -- a point just in front of you
+	-- NPCs: the facing tile, or close to the point in front
+	local best, bestd
+	for nk, n in pairs(self.npcs or {}) do
+		local p = go.get_position(n.go)
+		local dd = (p.x - px) ^ 2 + (p.y + 4 - py) ^ 2
+		if nk == k or dd < 13 * 13 then
+			if not bestd or nk == k or dd < bestd then best, bestd = nk, (nk == k) and -1 or dd end
+		end
+	end
+	-- wandering villagers
+	local wbest, wd
+	for _, w in ipairs(self.walkers or {}) do
+		local dd = (w.pos.x - px) ^ 2 + (w.pos.y + 4 - py) ^ 2
+		if (w.tx == tx and w.ty == ty) or dd < 12 * 12 then
+			if not wd or dd < wd then wbest, wd = w, dd end
+		end
+	end
+	if wbest and not best then
+		return { type = "walker", w = wbest, label = "Talk to " .. story.npcs[wbest.id].name, x = wbest.pos.x, y = wbest.pos.y + (KIDS[wbest.id] and 24 or 30) }
+	end
+	if best then
+		local n = self.npcs[best]
+		local p = go.get_position(n.go)
+		return { type = "npc", k = best, label = "Talk to " .. quests.npc_name(n.id), x = p.x, y = p.y + (n.marker and 46 or 30) }
+	end
+	-- animals near the point in front of you
+	local pick, pickd
+	for _, a in ipairs(self.animals or {}) do
+		if a.state ~= "fly" and a.state ~= "gone" and not a.def.flies then
+			local dd = (a.pos.x - px) ^ 2 + (a.pos.y + 4 - py) ^ 2
+			if dd < 14 * 14 and (not pickd or dd < pickd) then pick, pickd = a, dd end
+		end
+	end
+	if pick then
+		local name = pick.pet and S.pets[pick.pet].name or ("the " .. pick.def.name)
+		if pick.stock and S.livestock[pick.stock] then name = S.livestock[pick.stock].name end
+		return { type = "animal", a = pick, label = "Pet " .. name, x = pick.pos.x, y = pick.pos.y + (pick.def.big and 24 or 18) }
+	end
+	local o = objs()[k]
+	if o and objects.types[o.type].forage then
+		local d = objects.types[o.type].drops[1]
+		return { type = "spot", label = "Pick " .. items.get(d[1]).name, x = tx * TILE + TILE / 2, y = ty * TILE + 22 }
+	end
+	if o and objects.types[o.type].station then
+		local nm = objects.types[o.type].station == "kiln" and "Clay kiln" or "Workbench"
+		return { type = "spot", label = nm, x = tx * TILE + TILE / 2, y = ty * TILE + 30 }
+	end
+	if o and objects.types[o.type].fruit then
+		local def = objects.types[o.type]
+		local f = data.fruit_trees[def.fruit]
+		if o.ripe then return { type = "spot", label = "Pick " .. f.name, x = tx * TILE + TILE / 2, y = ty * TILE + objects.height(o) + 4 } end
+		local left = (o.age or 0) < f.grow and (f.grow - (o.age or 0)) or nil
+		return { type = "spot", label = f.name .. " tree" .. (left and ("  (fruit in " .. left .. "d)") or "  (fruit soon)"),
+			x = tx * TILE + TILE / 2, y = ty * TILE + objects.height(o) + 4 }
+	end
+	local kind = zone().interact[k]
+	local lbl = spot_label(kind)
+	if lbl then
+		return { type = "spot", label = lbl, x = tx * TILE + TILE / 2, y = ty * TILE + 26 }
+	end
+	if grid().water[k] and not holding_tool("rod") and not holding_tool("can") then
+		if S.zone == "farm" and S.pond_fish then
+			return { type = "spot", label = S.pond_fish.days >= livestock.FRY_DAYS and "Net your fish" or "Fish pond", x = tx * TILE + TILE / 2, y = ty * TILE + 22 }
+		end
+		if (S.thirst or 100) < 95 then return { type = "spot", label = "Drink water", x = tx * TILE + TILE / 2, y = ty * TILE + 22 } end
+	end
+end
+
+local function update_selector(self, dt)
+	self.sel_t = (self.sel_t or 0) + dt
+	local t = (not S.menu) and find_target(self) or nil
+	self.target = t
+	S.target = t and { label = t.label, x = t.x, y = t.y } or nil
+	if t then
+		if not self.sel_on then self.sel_on = true; msg.post(SELECTOR, "enable") end
+		go.set_position(vmath.vector3(math.floor(t.x + 0.5), math.floor(t.y + math.sin(self.sel_t * 6) * 1.5 + 0.5), 0.95), SELECTOR)
+	elseif self.sel_on then
+		self.sel_on = false
+		msg.post(SELECTOR, "disable")
+	end
+end
+
+-- ================================================================ zones
+local function update_camera(self, fx, fy)
+	local w, h = window.get_size()
+	local hw, hh = w / (2 * CAMERA_ZOOM), h / (2 * CAMERA_ZOOM)
+	local g = grid()
+	local mw, mh = g.cols * TILE, g.rows * TILE
+	local cx, cy = fx or self.pos.x, fy or self.pos.y
+	if mw <= hw * 2 then cx = mw / 2 else cx = math.max(hw, math.min(mw - hw, cx)) end
+	if mh <= hh * 2 then cy = mh / 2 else cy = math.max(hh, math.min(mh - hh, cy)) end
+	go.set_position(vmath.vector3(math.floor(cx + 0.5), math.floor(cy + 0.5), 0), CAMERA)
+	S.cam_x, S.cam_y = math.floor(cx + 0.5), math.floor(cy + 0.5)
+end
+
+local stop_fishing
+
+local function enter_zone(self, zid, spawn)
+	if S.fishing and stop_fishing then stop_fishing(self) end
+	clear_objects(self)
+	local first_visit = not S.visited[zid]
+	S.zone = zid
+	S.visited[zid] = true
+	if first_visit and zid == "river" and S.screen == "play" then
+		toast("The Tonle Sap! Craft a Bamboo Fishing Rod [C] (3 bamboo, 5 fiber), face the water and press SPACE.")
+	end
+	for _, id in ipairs(zones.order) do
+		msg.post(zones.list[id].go, id == zid and "enable" or "disable")
+	end
+	local sp = spawn or zones.list[zid].spawn
+	self.pos = tile_pos(sp[1], sp[2], 0.5)
+	self.pos.y = self.pos.y - 4
+	go.set_position(self.pos, PLAYER)
+	show_all_objects(self)
+	refresh_all_plots(self)
+	spawn_npcs(self)
+	spawn_animals(self)
+	spawn_walkers(self)
+	update_camera(self)
+	msg.post(HUD, "zone", { name = zone().name, sub = zone().sub })
+end
+
+local function check_exits(self)
+	local tx, ty = to_tile(self.pos.x, self.pos.y)
+	for _, e in ipairs(zone().exits) do
+		if tx >= e.x and tx < e.x + e.w and ty >= e.y and ty < e.y + e.h then
+			msg.post(HUD, "fade")
+			enter_zone(self, e.to, e.spawn)
+			return
+		end
+	end
+end
+
+-- ================================================================ the day cycle
+local PROPHECIES = {
+	{ food = "rice and corn",    text = "a bountiful harvest. Rains will be steady.", rain = 0.70 },
+	{ food = "water",            text = "plenty of rain this year!",                   rain = 0.85 },
+	{ food = "beans and sesame", text = "a fair season with average rains.",           rain = 0.60 },
+	{ food = "grass",            text = "a dry year. Keep your watering can full.",    rain = 0.40 },
+}
+
+local function morning(self, extra)
+	local lines = {}
+	if extra then table.insert(lines, extra) end
+	local season = data.seasons[S.season]
+	if S.day == 1 then table.insert(lines, season.name .. " (" .. season.khmer .. ") has begun, Year " .. S.year .. ".") end
+	local f = data.festival_on(S.season, S.day)
+	if f then
+		if f.id == "new_year" then water_all() end
+		if S.day == f.day then table.insert(lines, f.intro) end
+		if f.id == "royal_ploughing" and not S.done["plough" .. S.year] then
+			S.done["plough" .. S.year] = true
+			local p = PROPHECIES[math.random(#PROPHECIES)]
+			S.rain_chance = p.rain
+			table.insert(lines, "The royal oxen ate " .. p.food .. ". The Bakus predict " .. p.text)
+		end
+		if f.hint then table.insert(lines, f.hint) end
+	end
+	if S.raining then
+		water_all()
+		table.insert(lines, "It's raining - your crops are watered today.")
+	end
+	if S.demand then
+		table.insert(lines, "Market: Yeay Sok pays +50% for " .. items.get(S.demand).name .. " today.")
+	end
+	for _, l in ipairs(lines) do toast(l) end
+end
+
+local function protected(p)
+	for k, o in pairs(S.objects.farm or {}) do
+		local r = objects.types[o.type].scare
+		if r then
+			local x, y = k:match("(-?%d+),(-?%d+)")
+			if math.abs(tonumber(x) - p.x) <= r and math.abs(tonumber(y) - p.y) <= r then return true end
+		end
+	end
+	return false
+end
+
+local function overnight()
+	local notes = {}
+	-- crops grow if watered
+	local growing = 0
+	for _, p in pairs(S.plots) do
+		if p.crop and not p.crop.dead then
+			growing = growing + 1
+			local c = data.crops[p.crop.id]
+			if p.wet and p.crop.age < c.grow then p.crop.age = p.crop.age + 1 end
+		end
+		p.wet = false
+	end
+	-- crows
+	if growing >= 6 then
+		local eaten = 0
+		for _, p in pairs(S.plots) do
+			if p.crop and not p.crop.dead and not protected(p) and math.random() < 0.05 then
+				p.crop = nil
+				eaten = eaten + 1
+			end
+		end
+		if eaten > 0 then table.insert(notes, "Crows ate " .. eaten .. " of your crops! A scarecrow would help.") end
+	end
+	-- objects everywhere
+	for zid, list in pairs(S.objects) do
+		for k, o in pairs(list) do
+			local def = objects.types[o.type]
+			if def.tap and o.tapped then o.juice = math.min(3, (o.juice or 0) + 1) end
+			if def.trap then o.catch = math.min(3, (o.catch or 0) + 1) end
+			if def.fruit then   -- v0.10 fruit trees grow every night and fruit every few days
+				local f = data.fruit_trees[def.fruit]
+				o.age = (o.age or 0) + 1
+				if o.age >= f.grow and not o.ripe then
+					o.fdays = (o.fdays or (f.every - 1)) + 1
+					if o.fdays >= f.every then o.ripe, o.fdays = true, 0 end
+				end
+			end
+		end
+	end
+	-- nature grows back: the forest quickly, flowers and mushrooms everywhere (never on your farm field)
+	for zid, g in pairs(grids) do
+		local list = S.objects[zid]
+		if list then
+			for k, kind in pairs(g.markers) do
+				local def = objects.types[kind]
+				local chance = (zid == "forest") and 0.08 or (def.forage and 0.15 or (def.regrow and 0.04 or 0))
+				if def.forage and zid == "forest" then chance = 0.2 end
+				if zid == "farm" and (g.farm[k] or S.plots[k]) then chance = 0 end
+				if not list[k] and def.respawn and chance > 0 and math.random() < chance then
+					list[k] = { type = kind, hp = def.hp }
+				end
+			end
+		end
+	end
+	for _, n in ipairs(livestock.overnight()) do table.insert(notes, n) end
+	return notes
+end
+
+local function sprinklers()
+	for k, o in pairs(S.objects.farm or {}) do
+		if objects.types[o.type].sprinkler then
+			local x, y = k:match("(-?%d+),(-?%d+)")
+			x, y = tonumber(x), tonumber(y)
+			for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+				local p = S.plots[key(x + d[1], y + d[2])]
+				if p then p.wet = true end
+			end
+		end
+	end
+end
+
+local function new_day(self, passed_out)
+	if S.fishing then stop_fishing(self) end
+	local notes = overnight()
+
+	local total, count = 0, 0
+	for id, n in pairs(S.shipped) do
+		total = total + (items.get(id).sell or 0) * n
+		count = count + n
+	end
+	S.shipped = {}
+	S.money = S.money + total
+
+	S.day = S.day + 1
+	if S.day > data.DAYS_PER_SEASON then
+		S.day = 1
+		S.season = S.season + 1
+		if S.season > #data.seasons then
+			S.season = 1
+			S.year = S.year + 1
+			S.blessed = false
+		end
+		local sid = data.seasons[S.season].id
+		for _, p in pairs(S.plots) do
+			if p.crop and data.crops[p.crop.id].season ~= sid then p.crop.dead = true end
+		end
+		if sid == "cool" then S.rain_chance = nil end
+	end
+
+	local chance = data.seasons[S.season].rain
+	if data.seasons[S.season].id == "rainy" and S.rain_chance then chance = S.rain_chance end
+	S.raining = math.random() < chance
+	shop.roll_demand()
+	sprinklers()
+
+	local extra
+	local collapsed = passed_out == "health"
+	needs.overnight(passed_out)
+	if passed_out then
+		local fine = math.min(math.floor(S.money * 0.1), 10000)
+		S.money = S.money - fine
+		S.energy = math.floor(S.max_energy / 2)
+		extra = collapsed and ("You collapsed from hunger and thirst! The village healer brought you home. (-" .. data.riel(fine) .. ")")
+			or ("You passed out! A neighbour carried you home. (-" .. data.riel(fine) .. ")")
+	else
+		S.energy = S.max_energy
+	end
+	if count > 0 then
+		local pay = "The shipping basket sold " .. count .. " items for " .. data.riel(total) .. "."
+		extra = extra and (extra .. " " .. pay) or pay
+	end
+
+	S.minutes = DAY_START
+	S.menu = nil
+	S.played = (S.played or 0) + 1
+	self.spirit_day = nil
+	enter_zone(self, "farm", nil)
+	morning(self, extra)
+	for _, n in ipairs(notes) do toast(n) end
+	for _, g in ipairs(animals.morning()) do
+		local got = g[3] - inv.add(g[2], g[3])
+		if got > 0 then toast(g[1] .. " brought you a present: " .. got .. " " .. items.get(g[2]).name .. "!") end
+	end
+	if S.save() then toast("Game saved.") end
+end
+
+-- ================================================================ actions
+local function spend(n)
+	if S.energy <= 0 then
+		toast("You're exhausted. Eat something [F] or go to sleep.")
+		return false
+	end
+	S.energy = math.max(0, S.energy - n)
+	return true
+end
+
+local function give(id, n)
+	local left = inv.add(id, n)
+	if left > 0 then toast("Your bag is full! " .. left .. " " .. items.get(id).name .. " lost.") end
+	return n - left
+end
+
+-- quiet = no toast (the sickle sums up its own). Returns crop name and count harvested.
+local function harvest(self, k, p, quiet)
+	local name, got
+	if p.crop.dead then
+		p.crop = nil
+		if not quiet then toast("Cleared the withered plant.") end
+	else
+		local id = p.crop.id
+		local c = data.crops[id]
+		local n = (S.blessed and math.random() < 0.25) and 2 or 1
+		if not inv.has_room_for(id, n) then toast("Your bag is full."); return end
+		give(id, n)
+		if c.regrow then p.crop.age = c.grow - c.regrow else p.crop = nil end
+		if not quiet then toast("Harvested " .. n .. " " .. c.name .. (n > 1 and " - the ancestors smile on you!" or ".")) end
+		name, got = c.name, n
+		quests.event("harvest", id, n)
+	end
+	refresh_plot(self, k)
+	return name, got
+end
+
+local function refill(capacity)
+	S.max_water = capacity or S.max_water
+	S.water = S.max_water
+	toast("Filled the watering can (" .. S.water .. ").")
+end
+
+local function hit_object(self, k, o, it)
+	local list = objs()
+	local def = objects.types[o.type]
+	if def.tap then
+		if (o.juice or 0) > 0 then
+			local n = give("palm_juice", o.juice)
+			o.juice = o.juice - n
+			toast("Collected " .. n .. " palm juice.")
+		elseif not o.tapped then
+			if it.tool == "knife" then
+				o.tapped = true
+				toast("You climb up and hang a bamboo tube. Palm juice drips in overnight.")
+			else
+				toast("Use the Kombet knife to tap this sugar palm.")
+			end
+		else
+			toast("The bamboo tube is still filling. Come back tomorrow.")
+		end
+		show_object(self, k)
+		return
+	end
+	if def.trap and (o.catch or 0) > 0 then
+		local n = give("fish", o.catch)
+		o.catch = o.catch - n
+		toast("Caught " .. n .. " fish!")
+		show_object(self, k)
+		return
+	end
+	if def.water and it.tool == "can" then refill(it.capacity); return end
+	if def.fruit then   -- v0.10 fruit trees: pick the fruit, or chop the tree down with an axe (8 swings)
+		local f = data.fruit_trees[def.fruit]
+		if o.ripe then
+			local n = give(def.fruit, f.n)
+			if n > 0 then
+				o.ripe, o.fdays = false, 0
+				toast("You pick " .. n .. " " .. items.get(def.fruit).name .. "!")
+				quests.event("harvest", def.fruit, n)
+				show_object(self, k)
+			end
+			return
+		end
+		if it.tool ~= "axe" then
+			local left = math.max(0, f.grow - (o.age or 0))
+			toast(left > 0 and ("This " .. f.name:lower() .. " tree will fruit in " .. left .. " days.") or "No fruit yet. Check again tomorrow!")
+			return
+		end
+		if (o.hp or def.hp) == def.hp then toast("Chopping down your " .. f.name:lower() .. " tree... keep swinging to cut it down.") end
+	end
+	if def.item then -- something you placed: pick it back up with any tool
+		if it.type ~= "tool" then toast("Hit it with a tool to pick it up."); return end
+		if give(def.item, 1) == 0 then return end
+		list[k] = nil
+		show_object(self, k)
+		return
+	end
+	if def.tool ~= "any" and it.tool ~= def.tool then
+		local need = { axe = "an axe", pickaxe = "a pickaxe", hoe = "a hoe", knife = "a knife" }
+		toast("You need " .. (need[def.tool] or def.tool) .. ".")
+		return
+	end
+	if not spend(def.tool == "any" and 1 or 2) then return end
+	o.hp = (o.hp or def.hp) - (it.power or 1)
+	if o.hp > 0 then shake(self, k); return end
+	local got = {}
+	for _, d in ipairs(def.drops or {}) do
+		local n = math.random(d[2], d[3])
+		if n > 0 then
+			n = give(d[1], n)
+			if n > 0 then table.insert(got, "+" .. n .. " " .. items.get(d[1]).name) end
+		end
+	end
+	list[k] = nil
+	if def.leaves then   -- a chopped tree leaves its stump
+		list[k] = { type = def.leaves, hp = objects.types[def.leaves].hp }
+		table.insert(got, 1, "Timber!")
+	end
+	show_object(self, k)
+	if #got > 0 then toast(table.concat(got, "   ")) end
+end
+
+local function till(self, tx, ty, reach)
+	if S.zone ~= "farm" then toast("You can only dig in your farm field."); return end
+	local d = DIR[self.dir]
+	local dug = 0
+	for i = 0, (reach or 1) - 1 do
+		local x, y = tx + d[1] * i, ty + d[2] * i
+		local k = key(x, y)
+		if grid().farm[k] and not S.plots[k] and not objs()[k] then
+			if not spend(2) then break end
+			S.plots[k] = { x = x, y = y, wet = S.raining, crop = nil }
+			refresh_plot(self, k)
+			dug = dug + 1
+		end
+	end
+	if dug == 0 and not grid().farm[key(tx, ty)] then toast("You can only dig inside the farm field.") end
+end
+
+local function plant(self, k, id)
+	local p = S.plots[k]
+	local crop_id = items.get(id).crop
+	local c = data.crops[crop_id]
+	if not p then toast("Dig the soil with the hoe first."); return end
+	if p.crop then return end
+	if c.season ~= data.seasons[S.season].id then
+		local name = ""
+		for _, s in ipairs(data.seasons) do if s.id == c.season then name = s.name end end
+		toast(c.name .. " only grows in the " .. name .. ".")
+		return
+	end
+	if not spend(1) then return end
+	inv.take_slot(S.hot, 1)
+	p.crop = { id = crop_id, age = 0 }
+	refresh_plot(self, k)
+	quests.event("plant", crop_id, 1)
+end
+
+-- v0.10: food and drink fill hunger, thirst, energy and health (main/needs.lua)
+local function eat(id)
+	if not needs.wants(id) then toast("You're full. Save it for later!"); return end
+	inv.take_slot(S.hot, 1)
+	toast(needs.consume(id))
+end
+
+local function place(self, tx, ty, id)
+	local otype = items.get(id).place
+	local def = objects.types[otype]
+	local k = key(tx, ty)
+	if def.fruit then
+		if S.zone ~= "farm" then toast("Plant fruit trees on your farm."); return end
+		if grid().farm[k] then toast("Keep the field for crops. Plant trees on the grass around it."); return end
+	end
+	if objs()[k] or S.plots[k] or zone().interact[k] then toast("Something is already there."); return end
+	if def.on_water then
+		if not grid().water[k] then toast("Place the fish trap on water."); return end
+	elseif not walkable(tx, ty) then
+		toast("You can't place that there.")
+		return
+	end
+	local ptx, pty = to_tile(self.pos.x, self.pos.y)
+	if ptx == tx and pty == ty then return end
+	objs()[k] = { type = otype, hp = def.hp, age = def.fruit and 0 or nil }
+	inv.take_slot(S.hot, 1)
+	show_object(self, k)
+	if def.fruit then toast("You plant the " .. data.fruit_trees[def.fruit].name:lower() .. " sapling. It fruits in "
+		.. data.fruit_trees[def.fruit].grow .. " days, then every " .. data.fruit_trees[def.fruit].every .. " days.") end
+end
+
+
+-- ---------------------------------------------------------------- sickle: 3x3 harvest + weeds
+local function sickle(self, tx, ty)
+	if not spend(2) then return end
+	local crops, fiber = {}, 0
+	for dx = -1, 1 do
+		for dy = -1, 1 do
+			local k = key(tx + dx, ty + dy)
+			local p = S.zone == "farm" and S.plots[k]
+			if p and p.crop and (p.crop.dead or is_ripe(p.crop)) then
+				local name, n = harvest(self, k, p, true)
+				if name then crops[name] = (crops[name] or 0) + n end
+			end
+			local o = objs()[k]
+			if o and o.type == "weeds" then
+				fiber = fiber + give("fiber", math.random(1, 2))
+				objs()[k] = nil
+				show_object(self, k)
+			end
+		end
+	end
+	local parts = {}
+	for name, n in pairs(crops) do table.insert(parts, "+" .. n .. " " .. name) end
+	if fiber > 0 then table.insert(parts, "+" .. fiber .. " Fiber") end
+	if #parts > 0 then toast(table.concat(parts, "   ")) end
+end
+
+-- ---------------------------------------------------------------- fishing (Tonle Sap)
+stop_fishing = function(self, text)
+	S.fishing = nil
+	if S.menu == "fishing" then S.menu = nil end
+	self.reel_hold = false
+	msg.post(BOBBER, "disable")
+	if text then toast(text) end
+end
+
+local function cast(self, it)
+	local tx, ty = to_tile(self.pos.x, self.pos.y)
+	local d = DIR[self.dir]
+	local fx, fy = tx + d[1], ty + d[2]
+	if S.zone ~= "river" then
+		if grid().water[key(fx, fy)] then toast("Only tiny fry live here. Take your rod to the Tonle Sap!")
+		else toast("The best fishing is at the Tonle Sap, north of the village.") end
+		return
+	end
+	local target
+	for i = 1, 3 do
+		local x, y = tx + d[1] * i, ty + d[2] * i
+		local k = key(x, y)
+		if grid().water[k] and not objs()[k] then target = { x, y }
+		elseif target then break end
+	end
+	if not target then toast("Face the water to cast your line."); return end
+	if not spend(2) then return end
+	local rod = it.rod or 1
+	local f = data.festival_on(S.season, S.day)
+	S.fishing = {
+		phase = "wait", rod = rod, x = target[1], y = target[2], px = self.pos.x, py = self.pos.y,
+		t = fishing.bite_time(rod, S.raining),
+		fish = fishing.pick(data.seasons[S.season].id, rod, f and f.id == "water_festival"),
+	}
+	go.set_position(tile_pos(target[1], target[2], 0.65), BOBBER)
+	msg.post(BOBBER, "enable")
+	play(BOBBER, "bobber")
+end
+
+-- SPACE / click while the line is out
+local function fishing_press(self)
+	local F = S.fishing
+	if F.phase == "wait" then
+		stop_fishing(self, "You reel in. Nothing was biting yet.")
+	elseif F.phase == "bite" then
+		F.phase = "reel"
+		F.reel = fishing.new_reel(F.fish, F.rod)
+		S.menu = "fishing"
+		self.reel_hold = true
+	end
+end
+
+local function catch_fish(self)
+	local F = S.fishing
+	local f, cm = F.fish, F.reel.cm
+	msg.post(BOBBER, "disable")
+	if not inv.has_room_for(f.id, 1) then stop_fishing(self, "Your bag is full! You let the " .. f.name .. " go."); return end
+	give(f.id, 1)
+	quests.event("catch", f.id, 1)
+	local best = S.fish_log[f.id]
+	F.first = best == nil
+	F.record = best ~= nil and cm > best
+	if F.first or F.record then S.fish_log[f.id] = cm end
+	F.phase, F.t, F.cm = "caught", 2.8, cm
+	toast("You caught a " .. f.name .. "! (" .. cm .. " cm)" .. (F.first and "  New fish!" or (F.record and "  New record!" or "")))
+end
+
+local function update_fishing(self, dt)
+	local F = S.fishing
+	if not F then return end
+	if F.phase == "wait" or F.phase == "bite" then
+		if math.abs(self.pos.x - F.px) > 2 or math.abs(self.pos.y - F.py) > 2 then
+			stop_fishing(self, "You walked off and the line went slack.")
+			return
+		end
+	end
+	if F.phase == "wait" then
+		F.t = F.t - dt
+		if F.t <= 0 then
+			F.phase = "bite"
+			F.t = 1.0 - F.fish.diff / 400
+			play(BOBBER, "bobber_bite")
+		end
+	elseif F.phase == "bite" then
+		F.t = F.t - dt
+		if F.t <= 0 then stop_fishing(self, "Too slow! The fish stole your bait.") end
+	elseif F.phase == "reel" then
+		local res = fishing.update(F.reel, dt, self.reel_hold)
+		if res == "caught" then catch_fish(self)
+		elseif res == "lost" then stop_fishing(self, "The " .. F.fish.name .. " got away!") end
+	elseif F.phase == "caught" then
+		F.t = F.t - dt
+		if F.t <= 0 then stop_fishing(self) end
+	end
+end
+
+local function act(self)
+	local tx, ty = facing_tile(self)
+	local k = key(tx, ty)
+	local id = inv.selected()
+	local it = items.get(id)
+	if not id then it = { type = "hand" } end
+
+	if S.fishing then fishing_press(self); return end
+	if it.tool == "rod" then cast(self, it); return end
+	if it.tool == "sickle" then sickle(self, tx, ty); return end
+	if S.zone == "farm" then
+		local p = S.plots[k]
+		if p and p.crop and (p.crop.dead or is_ripe(p.crop)) then harvest(self, k, p); return end
+	end
+	local o = objs()[k]
+	if o then hit_object(self, k, o, it); return end
+	if not id then return end
+
+	if it.type == "tool" then
+		if it.tool == "hoe" then till(self, tx, ty, it.reach)
+		elseif it.tool == "can" then
+			if grid().water[k] then refill(it.capacity)
+			elseif S.plots[k] then
+				local p = S.plots[k]
+				if p.wet then return end
+				if S.water <= 0 then toast("The can is empty. Refill it at water or a water jar."); return end
+				if not spend(1) then return end
+				S.water = S.water - 1
+				p.wet = true
+				refresh_plot(self, k)
+			end
+		end
+	elseif it.type == "seed" then plant(self, k, id)
+	elseif it.type == "food" then eat(id)
+	elseif it.type == "place" then place(self, tx, ty, id)
+	end
+end
+
+-- ---------------------------------------------------------------- interactions (E)
+local function festival_at_wat(self)
+	local f = data.festival_on(S.season, S.day)
+	local tag = f and (f.id .. S.year) or nil
+	if not f or f.id == "royal_ploughing" or f.id == "water_festival" then
+		toast("The wat is peaceful. A monk smiles and wishes you a good harvest.")
+		return
+	end
+	if S.done[tag] then toast("You have already made merit for " .. f.name .. " this year."); return end
+	if f.id == "new_year" then
+		S.done[tag] = true
+		S.max_energy = S.max_energy + 20
+		S.energy = S.max_energy
+		toast("You build a sand stupa (Phnom Khsach) with the village kids. Max energy +20!")
+	elseif f.id == "visak_bochea" then
+		S.done[tag] = true
+		for _, p in pairs(S.plots) do
+			if p.crop and not p.crop.dead and p.crop.age < data.crops[p.crop.id].grow then p.crop.age = p.crop.age + 1 end
+		end
+		toast("The monks chant a blessing. All your crops grow a day!")
+	elseif f.id == "pchum_ben" then
+		if inv.count("rice") > 0 then
+			inv.remove("rice", 1)
+			toast("You offer bay ben made from your own rice. The ancestors are pleased.")
+		elseif S.money >= 5000 then
+			S.money = S.money - 5000
+			toast("You donate 5,000 riel for the ancestors' offering.")
+		else
+			toast("You need 1 Rice or 5,000 riel to make an offering.")
+			return
+		end
+		S.done[tag] = true
+		S.blessed = true
+		toast("Blessing: harvests may give double for the rest of the year.")
+	elseif f.id == "kathen" then
+		if S.money < 5000 then toast("An offering of 5,000 riel is customary."); return end
+		S.money = S.money - 5000
+		S.done[tag] = true
+		S.max_energy = S.max_energy + 10
+		S.energy = S.max_energy
+		toast("You offer robes to the monks and make merit. Max energy +10!")
+	end
+end
+
+local function boat_race()
+	local f = data.festival_on(S.season, S.day)
+	if not f or f.id ~= "water_festival" then
+		toast("Fishing boats bob on the Tonle. Come back for Bon Om Touk!")
+		return
+	end
+	local tag = "race" .. S.year
+	if S.done[tag] then toast("The boat crews are resting. Enjoy the festival lights!"); return end
+	S.done[tag] = true
+	if math.random() < 0.5 then
+		S.money = S.money + 15000
+		give("ak_ambok", 3)
+		toast("You paddle with the Srok Srae crew... and WIN! +15,000 riel and 3 Ak Ambok.")
+	else
+		give("ak_ambok", 1)
+		toast("Your crew finishes second. The village shares Ak Ambok with you. +1 Ak Ambok.")
+	end
+end
+
+local function ship()
+	local sel = S.inv[S.hot]
+	if sel and items.get(sel.id).sell and items.get(sel.id).type ~= "tool" then
+		S.shipped[sel.id] = (S.shipped[sel.id] or 0) + sel.count
+		toast("Shipped " .. sel.count .. " " .. items.get(sel.id).name .. ". Paid tomorrow morning.")
+		S.inv[S.hot] = nil
+		return
+	end
+	local n = 0
+	for i = 1, inv.SIZE do
+		local s = S.inv[i]
+		if s and (items.get(s.id).type == "crop" or items.get(s.id).type == "fish") then
+			S.shipped[s.id] = (S.shipped[s.id] or 0) + s.count
+			n = n + s.count
+			S.inv[i] = nil
+		end
+	end
+	if n > 0 then toast("Shipped " .. n .. " crops and fish. You'll be paid in the morning.")
+	else toast("Shipping basket: select an item to sell it, or press E to ship all crops and fish.") end
+end
+
+local function open_vendor(id)
+	S.menu, S.vendor, S.vendor_tab = "vendor", id, 1
+end
+
+local function interact(self)
+	local tx, ty = facing_tile(self)
+	local k = key(tx, ty)
+	local t = find_target(self)
+	if t and t.type == "npc" then talk_to(self, t.k); return end
+	if t and t.type == "walker" then talk_walker(self, t.w); return end
+	if t and t.type == "animal" then pet_animal(self, t.a); return end
+	local o = objs()[k]
+	if o and objects.types[o.type].station then
+		S.menu = "craft"
+		S.craft_station = objects.types[o.type].station
+		S.craft_tab = recipes.default_tab(S.craft_station)
+		S.craft_sel = 1
+		return
+	end
+	local kind = zone().interact[k]
+	local vid = kind and kind:match("^v:(.+)$")
+	if vid then open_vendor(vid); return end
+	if o and objects.types[o.type].fruit then act(self); return end
+	if kind == "coop" or kind == "barn" then toast(livestock.use_home(kind)); return end
+	if kind == "chief_house" then toast("Mekhum Sarin's house. The chief is usually out front, keeping an eye on the village."); return end
+	if not kind and not o and grid().water[k] then
+		if S.zone == "farm" then
+			local m = livestock.use_pond()
+			if m then toast(m); return end
+		end
+		toast(needs.drink_water())
+		return
+	end
+	if kind == "bed" then
+		toast("You climb the stairs and sleep...")
+		new_day(self, false)
+	elseif kind == "bin" then ship()
+	elseif kind == "shop" then S.menu = "shop"; S.shop_tab = "buy"
+	elseif kind == "petshop" then S.menu = "petshop"; S.pet_tab = "buy"
+	elseif kind == "wat" then festival_at_wat(self)
+	elseif kind == "dock" then boat_race()
+	elseif kind == "spirit" then
+		if self.spirit_day then
+			toast("Incense still smoulders at the Neak Ta spirit house.")
+		else
+			self.spirit_day = true
+			S.energy = math.min(S.max_energy, S.energy + 10)
+			toast("You light incense at the Neak Ta spirit house. You feel calm. (+10 energy)")
+		end
+	elseif o then
+		act(self)
+	end
+end
+
+local function blocked_at(x, y)
+	local hw, hh = 5, 3
+	for _, c in ipairs({ { x - hw, y - hh }, { x + hw, y - hh }, { x - hw, y + hh }, { x + hw, y + hh } }) do
+		if not walkable(to_tile(c[1], c[2])) then return true end
+	end
+	return false
+end
+
+local go_to_title
+
+-- ================================================================ screens: title / new game / load / save
+local function init_all_objects()
+	for _, zid in ipairs(zones.order) do init_objects(zid) end
+end
+
+local function show_player(self, on)
+	msg.post(PLAYER, on and "enable" or "disable")
+	msg.post(CURSOR, on and "enable" or "disable")
+	self.held = {}
+	if on then
+		apply_look(self)
+		self.look_frames = 2   -- re-apply after the enable message lands (it re-enables every layer)
+	end
+end
+
+-- The farm becomes a slowly panning backdrop behind the title menu.
+go_to_title = function(self)
+	if S.fishing then stop_fishing(self) end
+	S.screen = "title"
+	S.menu = nil
+	S.slot = nil
+	S.new_game()
+	init_all_objects()
+	enter_zone(self, "farm", nil)
+	show_player(self, false)
+end
+
+local function start_new_game(self, slot, look)
+	S.new_game()
+	S.player = character.sanitize(look)
+	S.slot = slot
+	S.props = 11
+	S.raining = math.random() < data.seasons[S.season].rain
+	shop.roll_demand()
+	init_all_objects()
+	self.time_acc, self.spirit_day, self.dir = 0, nil, "down"
+	S.screen = "play"
+	enter_zone(self, "farm", nil)
+	show_player(self, true)
+	quests.new_game()
+	quests.start("intro")
+	-- arrive next to Grandpa, facing him
+	for k, n in pairs(self.npcs) do
+		if n.id == "grandpa" then
+			local x, y = k:match("(-?%d+),(-?%d+)")
+			self.pos = tile_pos(tonumber(x) - 1, tonumber(y), 0.5)
+			self.pos.y = self.pos.y - 4
+			self.dir = "right"
+			go.set_position(self.pos, PLAYER)
+			update_camera(self)
+			talk_to(self, k)
+		end
+	end
+	S.save()
+	toast("WASD move | SHIFT run | SPACE/click use | E talk & interact | F eat & drink | 1-0 hotbar | I bag | C craft | Q quests | M map | ESC menu")
+end
+
+local function load_game(self, slot)
+	if not S.load(slot) then toast("That save could not be loaded."); return end
+	if not S.demand then shop.roll_demand() end
+	if not S.quests then quests.skip_story() end
+	init_all_objects()
+	if (S.props or 0) < 8 then   -- saves from before v0.8: add the new forage spots and gold rocks
+		for zid, g in pairs(grids) do
+			local list = S.objects[zid]
+			for k, kind in pairs(g.markers) do
+				if objects.types[kind].forage or kind == "gold_rock" then
+					if not list[k] and not S.plots[k] then list[k] = { type = kind, hp = objects.types[kind].hp } end
+				end
+			end
+		end
+	end
+	if (S.props or 0) < 9 then   -- saves from before v0.9: add the new trees, stumps, logs, boulders...
+		local NEW = { teak = true, sapling = true, stump = true, log = true, bush = true, boulder = true, twig = true, pebble = true }
+		for zid, g in pairs(grids) do
+			local list = S.objects[zid]
+			for k, kind in pairs(g.markers) do
+				if NEW[kind] and not list[k] and not (zid == "farm" and (g.farm[k] or S.plots[k])) then
+					list[k] = { type = kind, hp = objects.types[kind].hp }
+				end
+			end
+		end
+	end
+	if (S.props or 0) < 10 then   -- saves from before v0.10: the maps grew. Fill the new land with trees, rocks and flowers.
+		for zid, g in pairs(grids) do
+			local list = S.objects[zid]
+			local old = zones.list[zid].old
+			for k, kind in pairs(g.markers) do
+				local x, y = k:match("(-?%d+),(-?%d+)")
+				x, y = tonumber(x), tonumber(y)
+				if old and (x >= old[1] or y >= old[2]) and not list[k] and not (zid == "farm" and (g.farm[k] or S.plots[k])) then
+					list[k] = { type = kind, hp = objects.types[kind].hp }
+				end
+			end
+		end
+		livestock.fix()
+		toast("Srok Srae has grown! Explore the bigger maps, Phsar town, Kep beach and Angkor Wat.")
+	end
+	if (S.props or 0) < 11 then   -- saves from before v0.11: Angkor Wat was rebuilt, so rock/tree spots there are new
+		local g = grids.ruins
+		if g then
+			S.objects.ruins = {}
+			for k, kind in pairs(g.markers) do S.objects.ruins[k] = { type = kind, hp = objects.types[kind].hp } end
+		end
+		S.player.acc = S.player.acc or 1
+		if S.zone == "ruins" then S.zone = "forest"; S.px, S.py = nil, nil end
+	end
+	S.props = 11
+	self.time_acc, self.spirit_day, self.dir = 0, nil, "down"
+	S.screen = "play"
+	enter_zone(self, S.zone or "farm", nil)
+	if S.px and S.px > 0 and S.py > 0 and not blocked_at(S.px, S.py) then
+		self.pos = vmath.vector3(S.px, S.py, depth(S.py))
+		go.set_position(self.pos, PLAYER)
+		update_camera(self)
+	end
+	show_player(self, true)
+	toast("Welcome back, " .. S.player.name .. "! " .. data.seasons[S.season].name .. ", day " .. S.day .. ".")
+end
+
+function on_message(self, message_id, message)
+	if message_id == MSG.new_game then start_new_game(self, message.slot, message.look)
+	elseif message_id == MSG.load_game then load_game(self, message.slot)
+	elseif message_id == MSG.save_game then
+		if S.save() then toast("Game saved to slot " .. S.slot .. ".") else toast("Could not save the game!") end
+	elseif message_id == MSG.quit_to_title then go_to_title(self)
+	elseif message_id == MSG.refresh_look then apply_look(self)
+	end
+end
+
+-- ================================================================ lifecycle
+function init(self)
+	math.randomseed(os.time())
+	msg.post(".", "acquire_input_focus")
+	msg.post(CAMERA .. "#camera", "acquire_camera_focus")
+	self.vis, self.ovis, self.held, self.npcs = {}, {}, {}, {}
+	self.time_acc = 0
+	self.dir = "down"
+
+	self.title_t = 0
+	msg.post(BOBBER, "disable")
+	msg.post(SELECTOR, "disable")
+	msg.post(HEART, "disable")
+	self.animals, self.trail, self.walkers = {}, {}, {}
+	for _, zid in ipairs(zones.order) do read_zone(zid) end
+	go_to_title(self)
+end
+
+local function update_player(self, dt)
+	local h = self.held
+	local mx = (h.right and 1 or 0) - (h.left and 1 or 0)
+	local my = (h.up and 1 or 0) - (h.down and 1 or 0)
+	if S.menu then mx, my = 0, 0 end
+	if mx ~= 0 or my ~= 0 then
+		if mx ~= 0 and my ~= 0 then mx, my = mx * 0.7071, my * 0.7071 end
+		local run = self.held.sprint and S.energy > 5 and (S.health or 100) > 10
+		S.sprinting = run and true or false
+		if run then
+			self.sprint_acc = (self.sprint_acc or 0) + dt
+			if self.sprint_acc >= 2.5 then self.sprint_acc = 0; S.energy = math.max(0, S.energy - 1) end
+		end
+		local weak = (S.health or 100) < 20 and 0.8 or 1
+		local step = SPEED * (S.energy <= 0 and 0.6 or 1) * (run and SPRINT or 1) * weak * dt
+		local nx = self.pos.x + mx * step
+		if not blocked_at(nx, self.pos.y) then self.pos.x = nx end
+		local ny = self.pos.y + my * step
+		if not blocked_at(self.pos.x, ny) then self.pos.y = ny end
+		if math.abs(mx) > math.abs(my) then self.dir = mx > 0 and "right" or "left"
+		else self.dir = my > 0 and "up" or "down" end
+	end
+	if mx == 0 and my == 0 then S.sprinting = false end
+	self.pos.z = depth(self.pos.y)
+	go.set_position(self.pos, PLAYER)
+	local dname = (self.dir == "left" or self.dir == "right") and "side" or self.dir
+	play_player(self, (mx ~= 0 or my ~= 0) and ("walk_" .. dname) or (dname .. "_0"), self.dir == "left")
+	if mx ~= 0 or my ~= 0 then check_exits(self) end
+	if self.walk_fps ~= (S.sprinting and 1.6 or 1) then   -- legs move faster when running
+		self.walk_fps = S.sprinting and 1.6 or 1
+		for _, layer in ipairs(character.LAYERS) do go.set(layer_url(layer), "playback_rate", self.walk_fps) end
+	end
+end
+
+local function update_title(self, dt)
+	self.title_t = self.title_t + dt
+	local g = grid()
+	local mw, mh = g.cols * TILE, g.rows * TILE
+	update_camera(self, mw / 2 + math.sin(self.title_t * 0.08) * mw * 0.35, mh * 0.45 + math.cos(self.title_t * 0.05) * mh * 0.15)
+end
+
+function update(self, dt)
+	if S.screen ~= "play" then
+		update_title(self, dt)
+		update_animals(self, dt)
+		if self.sel_on then self.sel_on = false; msg.post(SELECTOR, "disable") end
+		S.target = nil
+		return
+	end
+	if self.look_frames and self.look_frames > 0 then
+		self.look_frames = self.look_frames - 1
+		apply_look(self)
+	end
+	update_player(self, dt)
+	if not S.menu or S.menu == "fishing" then update_fishing(self, dt) end
+	update_markers(self, dt)
+	if not S.menu or S.menu == "fishing" then update_walkers(self, dt) end
+	if not S.menu or S.menu == "fishing" then update_animals(self, dt) end
+	if self.pet_sig ~= #(S.pets or {}) .. ":" .. tostring(S.pet_follow) then spawn_pets(self) end
+	update_selector(self, dt)
+	local fx, fy = facing_tile(self)
+	go.set_position(tile_pos(fx, fy, 0.7), CURSOR)
+	update_camera(self)
+	S.px, S.py = self.pos.x, self.pos.y
+	S.zone_w, S.zone_h = grid().cols * TILE, grid().rows * TILE
+
+	if not S.menu then
+		self.time_acc = self.time_acc + dt
+		while self.time_acc >= MINUTE_SECONDS do
+			self.time_acc = self.time_acc - MINUTE_SECONDS
+			S.minutes = S.minutes + 1
+			local warn, collapsed = needs.tick(S.sprinting)
+			for _, w in ipairs(warn) do toast(w) end
+			if collapsed then new_day(self, "health"); return end
+		end
+		if S.minutes >= DAY_END then new_day(self, true) end
+	end
+end
+
+local function toggle(menu)
+	if S.menu == menu then S.menu = nil else S.menu = menu end
+end
+
+function on_input(self, action_id, action)
+	if not action_id then return end
+	if S.screen ~= "play" or S.menu == "pause" then self.held = {}; return end
+	if action_id == A.sprint then
+		if action.pressed then self.held.sprint = true elseif action.released then self.held.sprint = false end
+		return
+	end
+	local dirname = MOVE[action_id]
+	if dirname then
+		if action.pressed then self.held[dirname] = true end
+		if action.released then self.held[dirname] = false end
+	end
+	if S.menu == "dialogue" then return end   -- the HUD runs conversations
+	-- reeling: hold SPACE or the left mouse button
+	if S.menu == "fishing" then
+		if action_id == A.use or action_id == A.click then
+			if action.pressed then
+				if S.fishing and S.fishing.phase == "caught" then stop_fishing(self) else self.reel_hold = true end
+			elseif action.released then
+				self.reel_hold = false
+			end
+		elseif action_id == A.back and action.pressed then
+			stop_fishing(self, "You let the line go.")
+		end
+		return
+	end
+	if not action.pressed then return end
+
+	-- menus
+	-- ESC (back) is handled by the HUD: it closes menus and opens the pause menu
+	if action_id == A.inventory then toggle("inventory"); return end
+	if action_id == A.map then toggle("map"); return end
+	if action_id == A.quests then toggle("quests"); return end
+	if action_id == A.craft then
+		if S.menu == "craft" then S.menu = nil
+		else S.menu = "craft"; S.craft_station = nil; S.craft_tab = S.craft_tab or "tools"; S.craft_sel = 1 end
+		return
+	end
+	if S.menu then
+		local side = (action_id == A.left and -1) or (action_id == A.right and 1) or nil
+		if action_id == A.interact then S.menu = nil
+		elseif S.menu == "petshop" and side then
+			S.pet_tab = S.pet_tab == "buy" and "mine" or "buy"
+		elseif S.menu == "petshop" and HOT[action_id] then
+			local _, m
+			if S.pet_tab == "mine" then _, m = animals.set_follow(HOT[action_id]) else _, m = animals.buy(HOT[action_id]) end
+			if m then toast(m) end
+		elseif S.menu == "vendor" and side then
+			local v = vendors.list[S.vendor]
+			if v and v.tabs then S.vendor_tab = ((S.vendor_tab or 1) - 1 + side) % #v.tabs + 1 end
+		elseif S.menu == "vendor" and HOT[action_id] then
+			local _, m, look = vendors.buy(S.vendor, HOT[action_id], S.vendor_tab)
+			if m then toast(m) end
+			if look then apply_look(self) end
+		elseif S.menu == "shop" and side then
+			S.shop_tab = S.shop_tab == "buy" and "sell" or "buy"
+		elseif S.menu == "shop" and HOT[action_id] and S.shop_tab ~= "sell" then
+			local ok, m = shop.buy(HOT[action_id])
+			if m then toast(m) end
+		elseif S.menu == "craft" and side then
+			local idx = 1
+			for i, t in ipairs(recipes.TABS) do if t.id == S.craft_tab then idx = i end end
+			S.craft_tab = recipes.TABS[(idx - 1 + side) % #recipes.TABS + 1].id
+			S.craft_sel = 1
+		elseif S.menu == "craft" and (action_id == A.up or action_id == A.down) then
+			local n = #recipes.in_tab(S.craft_tab)
+			S.craft_sel = ((S.craft_sel or 1) - 1 + (action_id == A.down and 1 or -1)) % n + 1
+		elseif S.menu == "craft" and action_id == A.use then
+			local r = recipes.in_tab(S.craft_tab)[S.craft_sel or 1]
+			if r then local _, m = inv.craft(r, S.craft_station); toast(m) end
+		end
+		return
+	end
+
+	-- hotbar
+	if HOT[action_id] then S.hot = HOT[action_id]; return end
+	if action_id == A.hot_next then S.hot = S.hot % 10 + 1; return end
+	if action_id == A.hot_prev then S.hot = (S.hot + 8) % 10 + 1; return end
+
+	if action_id == A.use or action_id == A.click then act(self)
+	elseif action_id == A.interact then interact(self)
+	elseif action_id == A.eat then
+		local sel = S.inv[S.hot]
+		if sel and items.get(sel.id).type == "food" then eat(sel.id); return end
+		-- otherwise: the food that helps most right now (drinks when thirsty, meals when hungry)
+		local best, bscore
+		for i = 1, inv.SIZE do
+			local s = S.inv[i]
+			if s and items.get(s.id).type == "food" then
+				local e = needs.effects(s.id)
+				local score = e.hunger * (100 - (S.hunger or 100)) + e.thirst * (100 - (S.thirst or 100))
+					+ e.energy * (S.max_energy - S.energy) * 0.5 + e.health * (100 - (S.health or 100))
+				if not bscore or score > bscore then best, bscore = i, score end
+			end
+		end
+		if best then
+			local old = S.hot
+			S.hot = best
+			eat(S.inv[best].id)
+			S.hot = old
+			return
+		end
+		toast("You have nothing to eat. Try Bong Srey's kitchen or the cafe in the village.")
+	end
+end

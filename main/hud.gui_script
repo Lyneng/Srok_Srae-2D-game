@@ -1,0 +1,1781 @@
+-- HUD + menus + front-end screens (title, save slots, character creator, pause).
+-- Art comes from main/ui.atlas (texture "ui"), main/game.atlas ("game", for the character preview)
+-- and main/worldmap.atlas ("worldmap").
+-- Layout constants are at the top of each build_* function; tweak positions there.
+local data = require "main.data"
+local S = require "main.state"
+local items = require "main.items"
+local inv = require "main.inventory"
+local recipes = require "main.recipes"
+local shop = require "main.shop"
+local zones = require "main.zones"
+local character = require "main.character"
+local fishing = require "main.fishing"
+local quests = require "main.quests"
+local story = require "main.story"
+local animals = require "main.animals"
+local vendors = require "main.vendors"
+local objects = require "main.objects"
+
+local W, H = 1280, 720
+local INK = vmath.vector4(0.27, 0.16, 0.08, 1)
+local INK_SOFT = vmath.vector4(0.45, 0.32, 0.2, 1)
+local CREAM = vmath.vector4(1, 0.96, 0.86, 1)
+local GOLD = vmath.vector4(1, 0.84, 0.35, 1)
+local RED = vmath.vector4(0.75, 0.15, 0.12, 1)
+local GREEN = vmath.vector4(0.2, 0.55, 0.2, 1)
+local CLEAR = vmath.vector4(0, 0, 0, 0)
+local OUTLINE = vmath.vector4(0.1, 0.06, 0.03, 1)
+local CLICK = hash("click")
+local GAME = "/game#game"
+local K = {}
+for _, n in ipairs({ "up", "down", "left", "right", "use", "confirm", "back", "pause", "text", "backspace", "inventory",
+	"hot_prev", "hot_next", "interact", "click" }) do K[n] = hash(n) end
+local ZOOM = 3   -- must match main/camera.go
+
+-- world position -> HUD position. The HUD is laid out for 1280x720 and stretched to the window, while the
+-- camera shows ZOOM screen pixels per world unit, so a resized window needs this correction.
+local function world_to_gui(wx, wy)
+	local ww, wh = window.get_size()
+	local kx, ky = (ww or W) / W, (wh or H) / H
+	if kx <= 0 then kx = 1 end
+	if ky <= 0 then ky = 1 end
+	return (wx - (S.cam_x or 0)) * ZOOM / kx + W / 2, (wy - (S.cam_y or 0)) * ZOOM / ky + H / 2
+end
+
+-- Root-level nodes made while COLLECT is set belong to the gameplay HUD and are hidden outside play.
+local COLLECT = nil
+local function collect(n, parent)
+	if COLLECT and not parent then table.insert(COLLECT, n) end
+end
+
+-- ---------------------------------------------------------------- node helpers
+local function v3(x, y) return vmath.vector3(x, y, 0) end
+
+-- The cosy pixel font (assets/fonts/cosy.font) is cached at 2x; FONT_SCALE brings it to the old text sizes.
+local FONT_SCALE = 0.62
+
+local function text(parent, x, y, str, opts)
+	opts = opts or {}
+	local n = gui.new_text_node(v3(x, y), str or "")
+	gui.set_font(n, "default")
+	gui.set_pivot(n, opts.pivot or gui.PIVOT_W)
+	local s = (opts.scale or 1) * FONT_SCALE
+	gui.set_scale(n, vmath.vector3(s, s, 1))
+	gui.set_color(n, opts.color or INK)
+	if opts.outline then
+		gui.set_outline(n, opts.outline)
+	else
+		gui.set_outline(n, CLEAR)
+	end
+	gui.set_shadow(n, CLEAR)
+	if opts.width then
+		gui.set_line_break(n, true)
+		gui.set_size(n, v3(opts.width / s, 200))
+	end
+	gui.set_inherit_alpha(n, false)
+	if parent then gui.set_parent(n, parent) end
+	collect(n, parent)
+	return n
+end
+
+local function img(parent, x, y, w, h, anim, opts)
+	opts = opts or {}
+	local n = gui.new_box_node(v3(x, y), v3(w, h))
+	gui.set_pivot(n, opts.pivot or gui.PIVOT_CENTER)
+	if anim then
+		gui.set_texture(n, opts.texture or "ui")
+		gui.play_flipbook(n, anim)
+	end
+	if opts.slice then gui.set_slice9(n, opts.slice) end
+	if opts.color then gui.set_color(n, opts.color) end
+	gui.set_inherit_alpha(n, false)
+	if parent then gui.set_parent(n, parent) end
+	collect(n, parent)
+	return n
+end
+
+local function panel(parent, x, y, w, h, pivot, dark)
+	return img(parent, x, y, w, h, dark and "panel_dark" or "panel", { pivot = pivot, slice = vmath.vector4(24, 24, 24, 24) })
+end
+
+local function set_icon(self, node, anim)
+	local want = anim or false   -- false = "no icon"; nil in the cache means "unknown", so empty slots get hidden too
+	if self.icons[node] ~= want then
+		self.icons[node] = want
+		if anim then
+			gui.play_flipbook(node, anim)
+			gui.set_enabled(node, true)
+		else
+			gui.set_enabled(node, false)
+		end
+	end
+end
+
+local function fmt_time(m)
+	local h = math.floor(m / 60) % 24
+	local mm = math.floor((m % 60) / 10) * 10
+	local h12 = h % 12
+	if h12 == 0 then h12 = 12 end
+	return string.format("%d:%02d %s", h12, mm, h < 12 and "AM" or "PM")
+end
+
+local function next_festival()
+	for ahead = 0, data.DAYS_PER_SEASON * #data.seasons do
+		local d = S.day + ahead
+		local s = S.season
+		while d > data.DAYS_PER_SEASON do d = d - data.DAYS_PER_SEASON; s = s % #data.seasons + 1 end
+		for _, f in ipairs(data.festivals) do
+			if f.season == s and f.day == d then return f, ahead end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- build
+local function build_overlays(self)
+	self.night = img(nil, W / 2, H / 2, W, H, nil, { color = vmath.vector4(0.05, 0.05, 0.2, 0) })
+	self.rain = {}
+	for i = 1, 80 do
+		local d = img(nil, math.random(0, W), math.random(0, H), 2, 18, nil, { color = vmath.vector4(0.7, 0.8, 1, 0.45) })
+		gui.set_rotation(d, vmath.vector3(0, 0, -12))
+		table.insert(self.rain, d)
+	end
+end
+
+local function build_clock(self)
+	local p = panel(nil, W - 12, H - 12, 270, 140, gui.PIVOT_NE)
+	self.season_icon = img(p, -228, -46, 48, 48, "ui_season_hot")
+	self.date = text(p, -196, -36, "", { scale = 1.1 })
+	self.year = text(p, -196, -60, "", { color = INK_SOFT, scale = 0.9 })
+	self.weather = img(p, -228, -100, 40, 40, "ui_sun")
+	self.time = text(p, -196, -100, "", { scale = 1.5 })
+	local m = panel(nil, W - 12, H - 158, 270, 92, gui.PIVOT_NE)
+	img(m, -232, -30, 32, 32, "ui_coin")
+	self.money = text(m, -24, -30, "", { pivot = gui.PIVOT_E, scale = 1.3 })
+	img(m, -232, -64, 30, 30, "icon_gold_chi")
+	self.gold = text(m, -24, -64, "", { pivot = gui.PIVOT_E, color = vmath.vector4(0.62, 0.42, 0.05, 1), scale = 1.1 })
+end
+
+-- Four bars, bottom right: health, hunger, thirst, energy (v0.10).
+local BARS = {
+	{ key = "health", icon = "ui_heart", col = vmath.vector4(0.88, 0.25, 0.3, 1) },
+	{ key = "hunger", icon = "ui_hunger", col = vmath.vector4(0.95, 0.6, 0.2, 1) },
+	{ key = "thirst", icon = "ui_thirst", col = vmath.vector4(0.3, 0.65, 0.95, 1) },
+	{ key = "energy", max = "max_energy", icon = "ui_energy", col = vmath.vector4(0.4, 0.8, 0.3, 1) },
+}
+local function build_energy(self)
+	self.bars = {}
+	self.energy_h = 150
+	for i, b in ipairs(BARS) do
+		local x = W - 34 - (#BARS - i) * 40
+		local frame = img(nil, x, 24, 34, 166, "bar_frame", { pivot = gui.PIVOT_S, slice = vmath.vector4(6, 6, 6, 6) })
+		local fill = img(nil, x, 32, 20, self.energy_h, "white", { pivot = gui.PIVOT_S, color = b.col })
+		img(nil, x, 210, 30, 30, b.icon)
+		self.bars[i] = { def = b, fill = fill, frame = frame }
+	end
+	self.energy_fill = self.bars[4].fill
+end
+
+local function build_hotbar(self)
+	self.hot = {}
+	local x0 = W / 2 - 5 * 68 + 34
+	local bar = panel(nil, W / 2, 14, 10 * 68 + 28, 88, gui.PIVOT_S, true)
+	for i = 1, 10 do
+		local x = x0 + (i - 1) * 68
+		local slot = img(nil, x, 58, 64, 64, "slot")
+		local icon = img(nil, x, 58, 48, 48, "icon_hoe")
+		local count = text(nil, x + 28, 34, "", { pivot = gui.PIVOT_SE, color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1), scale = 0.9 })
+		text(nil, x - 26, 82, tostring(i % 10), { color = INK_SOFT, scale = 0.7 })
+		self.hot[i] = { slot = slot, icon = icon, count = count }
+		self.icons[icon] = "icon_hoe"
+	end
+	self.hot_name = text(nil, W / 2, 124, "", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1), scale = 1.1 })
+	self.last_hot, self.hot_name_t = nil, 0
+end
+
+local function build_banner(self)
+	self.banner = img(nil, W / 2, H - 40, 520, 48, "banner", { slice = vmath.vector4(24, 0, 24, 0) })
+	self.banner_text = text(self.banner, 0, 7, "", { pivot = gui.PIVOT_CENTER, color = GOLD, outline = vmath.vector4(0.3, 0.05, 0.05, 1), scale = 1.0 })
+	self.banner_sub = text(self.banner, 0, -11, "", { pivot = gui.PIVOT_CENTER, color = CREAM, scale = 0.75 })
+end
+
+local function build_zone_title(self)
+	self.zone_title = text(nil, 28, H - 40, "", { color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1), scale = 2.0 })
+	self.zone_sub = text(nil, 30, H - 76, "", { color = GOLD, outline = vmath.vector4(0.1, 0.06, 0.03, 1), scale = 1.1 })
+	gui.set_color(self.zone_title, vmath.vector4(1, 0.96, 0.86, 0))
+	gui.set_color(self.zone_sub, vmath.vector4(1, 0.84, 0.35, 0))
+end
+
+local function build_toasts(self)
+	self.toast_nodes = {}
+	for i = 1, 4 do
+		local bg = panel(nil, 16, 132 + (i - 1) * 50, 600, 44, gui.PIVOT_SW, true)
+		local t = text(bg, 18, 22, "", { color = CREAM, scale = 0.85 })
+		gui.set_enabled(bg, false)
+		self.toast_nodes[i] = { bg = bg, text = t }
+	end
+	self.toasts, self.queue = {}, {}
+end
+
+local function build_inventory(self)
+	local root = panel(nil, W / 2, H / 2 + 30, 760, 340, gui.PIVOT_CENTER)
+	text(root, -350, 140, "Bag", { scale = 1.4 })
+	text(root, 350, 140, "click a slot, then another to swap   |   I / ESC to close", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.75 })
+	self.inv_slots = {}
+	for i = 1, inv.SIZE do
+		local row = math.floor((i - 1) / 10)
+		local col = (i - 1) % 10
+		local x, y = -315 + col * 70, 80 - row * 74
+		local slot = img(root, x, y, 64, 64, "slot")
+		local icon = img(root, x, y, 48, 48, "icon_hoe")
+		local count = text(root, x + 28, y - 24, "", { pivot = gui.PIVOT_SE, color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1), scale = 0.9 })
+		self.icons[icon] = "icon_hoe"
+		self.inv_slots[i] = { slot = slot, icon = icon, count = count }
+	end
+	self.inv_name = text(root, -350, -120, "", { scale = 1.1 })
+	self.inv_desc = text(root, -350, -146, "", { color = INK_SOFT, scale = 0.85, width = 700 })
+	self.inv_root = root
+	self.pick = nil
+end
+
+-- empty node used to group children so a whole set can be shown/hidden at once
+local function group(parent, x, y)
+	local n = img(parent, x or 0, y or 0, 1, 1, nil, { color = vmath.vector4(1, 1, 1, 1) })
+	gui.set_size(n, v3(0, 0))
+	return n
+end
+
+local function tab_button(parent, x, y, w, label)
+	local n = img(parent, x, y, w, 36, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+	local t = text(n, 0, 0, label, { pivot = gui.PIVOT_CENTER, color = GOLD })
+	return { node = n, text = t }
+end
+
+local function set_tab_look(tb, on)
+	gui.set_color(tb.node, vmath.vector4(1, 1, 1, on and 1 or 0.55))
+	gui.set_color(tb.text, on and GOLD or vmath.vector4(1, 0.96, 0.86, 0.7))
+end
+
+local CRAFT_ROWS = 9
+local function build_craft(self)
+	local root = panel(nil, W / 2, H / 2 + 20, 840, 440, gui.PIVOT_CENTER)
+	self.craft_title = text(root, -400, 190, "Crafting", { scale = 1.4 })
+	text(root, 400, 190, "LEFT/RIGHT tab   UP/DOWN pick   SPACE craft", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.72 })
+	self.craft_tabs = {}
+	for i, t in ipairs(recipes.TABS) do
+		self.craft_tabs[i] = tab_button(root, -350 + (i - 1) * 120, 148, 112, t.name)
+		self.craft_tabs[i].id = t.id
+	end
+	self.craft_rows = {}
+	for i = 1, CRAFT_ROWS do
+		local y = 104 - (i - 1) * 36
+		local hl = img(root, -230, y, 360, 34, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0) })
+		local icon = img(root, -390, y, 28, 28, "icon_wood")
+		local t = text(root, -366, y, "", {})
+		local lock = text(root, -56, y, "", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.7 })
+		self.icons[icon] = "icon_wood"
+		self.craft_rows[i] = { hl = hl, icon = icon, text = t, lock = lock }
+	end
+	self.craft_icon = img(root, 110, 130, 64, 64, "icon_wood")
+	self.icons[self.craft_icon] = "icon_wood"
+	self.craft_name = text(root, 160, 140, "", { scale = 1.2 })
+	self.craft_station_t = text(root, 160, 114, "", { color = INK_SOFT, scale = 0.8 })
+	self.craft_desc = text(root, 80, 70, "", { color = INK_SOFT, scale = 0.85, width = 320 })
+	self.craft_needs = {}
+	for i = 1, 4 do
+		local y = 10 - (i - 1) * 34
+		local icon = img(root, 96, y, 28, 28, "icon_wood")
+		self.icons[icon] = "icon_wood"
+		self.craft_needs[i] = { icon = icon, text = text(root, 120, y, "", {}) }
+	end
+	self.craft_btn = img(root, 240, -170, 200, 54, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+	self.craft_btn_t = text(self.craft_btn, 0, 0, "Craft", { pivot = gui.PIVOT_CENTER, color = GOLD, scale = 1.2 })
+	self.craft_root = root
+end
+
+local SELL_ROWS = 7
+local SHOP_ROWS = 9
+local function build_shop(self)
+	local root = panel(nil, W / 2, H / 2 + 6, 780, 600, gui.PIVOT_CENTER)
+	text(root, -360, 266, "Yeay Sok's Market Stall", { scale = 1.4 })
+	self.shop_hint = text(root, 360, 266, "", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.72 })
+	self.shop_tabs = { buy = tab_button(root, -310, 220, 120, "Buy"), sell = tab_button(root, -180, 220, 120, "Sell") }
+	self.shop_demand = text(root, 360, 220, "", { pivot = gui.PIVOT_E, color = GREEN, scale = 0.85 })
+	-- buy rows
+	self.shop_buy = group(root)
+	self.shop_rows = {}
+	for i = 1, SHOP_ROWS do
+		local y = 170 - (i - 1) * 46
+		local hl = img(self.shop_buy, 0, y, 700, 42, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0.0) })
+		local icon = img(self.shop_buy, -320, y, 36, 36, "icon_wood")
+		local name = text(self.shop_buy, -290, y + 8, "", {})
+		local desc = text(self.shop_buy, -290, y - 12, "", { color = INK_SOFT, scale = 0.75 })
+		local price = text(self.shop_buy, 330, y, "", { pivot = gui.PIVOT_E, scale = 1.1 })
+		self.icons[icon] = "icon_wood"
+		self.shop_rows[i] = { hl = hl, icon = icon, name = name, desc = desc, price = price }
+	end
+	-- sell rows
+	self.shop_sell = group(root)
+	self.sell_rows = {}
+	for i = 1, SELL_ROWS do
+		local y = 170 - (i - 1) * 50
+		local hl = img(self.shop_sell, 0, y, 700, 44, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0.0) })
+		local icon = img(self.shop_sell, -320, y, 36, 36, "icon_wood")
+		local name = text(self.shop_sell, -290, y + 8, "", {})
+		local each = text(self.shop_sell, -290, y - 12, "", { color = INK_SOFT, scale = 0.75 })
+		local one = img(self.shop_sell, 150, y, 96, 38, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+		text(one, 0, 0, "Sell 1", { pivot = gui.PIVOT_CENTER, color = GOLD, scale = 0.85 })
+		local all = img(self.shop_sell, 270, y, 120, 38, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+		local all_t = text(all, 0, 0, "Sell all", { pivot = gui.PIVOT_CENTER, color = GOLD, scale = 0.85 })
+		self.icons[icon] = "icon_wood"
+		self.sell_rows[i] = { hl = hl, icon = icon, name = name, each = each, one = one, all = all, all_t = all_t }
+	end
+	self.sell_empty = text(self.shop_sell, 0, 40, "Nothing in your bag that Yeay Sok buys.\nGrow crops, catch fish or tap palms!",
+		{ pivot = gui.PIVOT_CENTER, color = INK_SOFT })
+	self.sell_more = text(self.shop_sell, 0, -206, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.75 })
+	self.sell_harvest = img(self.shop_sell, -200, -256, 280, 44, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+	text(self.sell_harvest, 0, 0, "Sell all crops & fish", { pivot = gui.PIVOT_CENTER, color = GOLD, scale = 0.9 })
+	self.shop_money = text(root, 360, -256, "", { pivot = gui.PIVOT_E, scale = 1.1 })
+	self.sell_scroll = 0
+	self.shop_root = root
+end
+
+
+-- ---------------------------------------------------------------- Lina's Pet Corner
+local PET_ROWS = 8
+local function build_petshop(self)
+	local root = panel(nil, W / 2, H / 2 + 10, 800, 560, gui.PIVOT_CENTER)
+	text(root, -370, 246, "Lina's Pet Corner", { scale = 1.4 })
+	self.pet_hint = text(root, 370, 246, "", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.72 })
+	self.pet_tabs = { buy = tab_button(root, -320, 200, 120, "Adopt"), mine = tab_button(root, -190, 200, 140, "My pets") }
+	self.pet_status = text(root, 370, 200, "", { pivot = gui.PIVOT_E, color = GREEN, scale = 0.85 })
+	-- adopt rows
+	self.pet_buy = group(root)
+	self.pet_rows = {}
+	for i = 1, PET_ROWS do
+		local y = 150 - (i - 1) * 46
+		local hl = img(self.pet_buy, 0, y, 720, 42, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0) })
+		local pic = img(self.pet_buy, -330, y + 2, 36, 36, nil)
+		gui.set_texture(pic, "game")
+		local name = text(self.pet_buy, -296, y + 8, "", {})
+		local desc = text(self.pet_buy, -296, y - 12, "", { color = INK_SOFT, scale = 0.72 })
+		local price = text(self.pet_buy, 340, y, "", { pivot = gui.PIVOT_E, scale = 1.1 })
+		self.pet_rows[i] = { hl = hl, pic = pic, name = name, desc = desc, price = price }
+	end
+	-- my pets rows
+	self.pet_mine = group(root)
+	self.mine_rows = {}
+	for i = 1, animals.MAX_PETS do
+		local y = 150 - (i - 1) * 58
+		local hl = img(self.pet_mine, 0, y, 720, 52, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0) })
+		local pic = img(self.pet_mine, -330, y + 2, 44, 44, nil)
+		gui.set_texture(pic, "game")
+		local name = text(self.pet_mine, -290, y + 10, "", { scale = 1.05 })
+		local kind = text(self.pet_mine, -290, y - 13, "", { color = INK_SOFT, scale = 0.72 })
+		local hearts = {}
+		for h = 1, animals.MAX_LOVE do
+			hearts[h] = img(self.pet_mine, -20 + (h - 1) * 22, y, 20, 18, "heart", { texture = "game" })
+		end
+		local btn = img(self.pet_mine, 280, y, 150, 40, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+		local btn_t = text(btn, 0, 0, "", { pivot = gui.PIVOT_CENTER, color = GOLD, scale = 0.85 })
+		self.mine_rows[i] = { hl = hl, pic = pic, name = name, kind = kind, hearts = hearts, btn = btn, btn_t = btn_t }
+	end
+	self.mine_empty = text(self.pet_mine, 0, 40, "You don't have any pets yet.\nAdopt one and it will follow you around!",
+		{ pivot = gui.PIVOT_CENTER, color = INK_SOFT })
+	self.pet_money = text(root, 370, -248, "", { pivot = gui.PIVOT_E, scale = 1.1 })
+	self.pet_tip = text(root, -370, -248, "Pet your animals every day. At 5 hearts they bring you gifts!", { color = INK_SOFT, scale = 0.75 })
+	self.petshop_root = root
+end
+
+-- ---------------------------------------------------------------- v0.10 shared shop menu (main/vendors.lua)
+local VENDOR_ROWS = 10
+local function build_vendor(self)
+	local root = panel(nil, W / 2, H / 2 + 6, 840, 610, gui.PIVOT_CENTER)
+	self.v_face = img(root, -370, 252, 64, 64, "portrait_yeay_sok_neutral")
+	self.icons[self.v_face] = "portrait_yeay_sok_neutral"
+	self.v_title = text(root, -326, 262, "", { scale = 1.4 })
+	self.v_sub = text(root, -326, 232, "", { color = INK_SOFT, scale = 0.8 })
+	self.v_hint = text(root, 390, 262, "", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.72 })
+	self.v_tabs = { tab_button(root, 190, 222, 110, "Buy"), tab_button(root, 310, 222, 110, "Sell") }
+	self.v_rows = {}
+	for i = 1, VENDOR_ROWS do
+		local y = 178 - (i - 1) * 42
+		local hl = img(root, 0, y, 780, 40, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0) })
+		local icon = img(root, -366, y, 34, 34, "icon_wood")
+		self.icons[icon] = "icon_wood"
+		local name = text(root, -336, y + 8, "", {})
+		local desc = text(root, -336, y - 11, "", { color = INK_SOFT, scale = 0.68 })
+		local price = text(root, 380, y, "", { pivot = gui.PIVOT_E, scale = 1.05 })
+		self.v_rows[i] = { hl = hl, icon = icon, name = name, desc = desc, price = price }
+	end
+	self.v_empty = text(root, 0, 60, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT })
+	self.v_tip = text(root, -390, -270, "", { color = INK_SOFT, scale = 0.72, width = 470 })
+	self.v_money = text(root, 390, -260, "", { pivot = gui.PIVOT_E, scale = 1.0 })
+	self.v_gold = text(root, 390, -284, "", { pivot = gui.PIVOT_E, color = vmath.vector4(0.7, 0.5, 0.05, 1), scale = 0.85 })
+	self.vendor_root = root
+end
+
+local function update_vendor(self)
+	local v = vendors.list[S.vendor]
+	if not v then return end
+	local tab = S.vendor_tab or 1
+	gui.set_text(self.v_title, v.title)
+	gui.set_text(self.v_sub, v.sub or "")
+	set_icon(self, self.v_face, "portrait_" .. (v.keeper or "yeay_sok") .. "_happy")
+	for i, tb in ipairs(self.v_tabs) do
+		gui.set_enabled(tb.node, v.tabs ~= nil)
+		if v.tabs then set_tab_look(tb, i == tab) end
+	end
+	gui.set_text(self.v_hint, "1-0 buy" .. (v.tabs and "  |  LEFT/RIGHT tab" or "") .. "  |  E / ESC leave")
+	local rows = vendors.rows(S.vendor, tab)
+	self.v_view = rows
+	for i = 1, VENDOR_ROWS do
+		local row, r = self.v_rows[i], rows[i]
+		for _, n in ipairs({ row.hl, row.icon, row.name, row.desc, row.price }) do gui.set_enabled(n, r ~= nil) end
+		if r then
+			if self.icons[row.icon] ~= r.icon then
+				self.icons[row.icon] = r.icon
+				gui.set_texture(row.icon, r.tex or "ui")
+				gui.play_flipbook(row.icon, r.icon)
+			end
+			gui.set_color(row.icon, r.tint and vmath.vector4(r.tint[1], r.tint[2], r.tint[3], 1) or vmath.vector4(1, 1, 1, 1))
+			gui.set_size(row.icon, r.tex == "game" and v3(40, 34) or v3(34, 34))
+			gui.set_text(row.name, "[" .. (i % 10) .. "]  " .. r.label)
+			gui.set_text(row.desc, r.desc or "")
+			gui.set_text(row.price, vendors.price_text(r))
+			gui.set_color(row.price, r.sell and GREEN or (vendors.affordable(r) and INK or RED))
+			local hover = gui.pick_node(row.hl, self.mx, self.my)
+			gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, (r.wearing and 0.22 or 0) + (hover and 0.3 or 0)))
+		end
+	end
+	gui.set_text(self.v_empty, #rows == 0 and (tab == 2 and "You have no farm animals to sell." or "Nothing for sale today.") or "")
+	gui.set_text(self.v_tip, vendors.tip(S.vendor))
+	gui.set_text(self.v_money, "You have " .. data.riel(S.money))
+	gui.set_text(self.v_gold, vendors.gold(S.gold or 0))
+end
+
+-- days-left labels over crops and fruit trees near you on the farm
+local TIMERS = 70
+local function build_timers(self)
+	self.timers = {}
+	for i = 1, TIMERS do
+		local t = text(nil, 0, 0, "", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 0.95 })
+		gui.set_enabled(t, false)
+		self.timers[i] = { node = t, on = false, str = "" }
+	end
+end
+
+local T_READY = vmath.vector4(0.55, 1, 0.45, 1)
+local T_DRY = vmath.vector4(1, 0.72, 0.4, 1)
+local T_WET = vmath.vector4(0.75, 0.9, 1, 1)
+local function update_timers(self)
+	local n = 0
+	local function put(wx, wy, str, col)
+		if n >= TIMERS then return end
+		local sx, sy = world_to_gui(wx, wy)
+		if sx < -20 or sx > W + 20 or sy < -20 or sy > H + 20 then return end
+		n = n + 1
+		local tm = self.timers[n]
+		if not tm.on then tm.on = true; gui.set_enabled(tm.node, true) end
+		if tm.str ~= str then tm.str = str; gui.set_text(tm.node, str) end
+		gui.set_position(tm.node, v3(math.floor(sx), math.floor(sy)))
+		gui.set_color(tm.node, col)
+	end
+	if S.zone == "farm" and (S.menu == nil or S.menu == "fishing") then
+		local R = 16 * 5.5
+		for _, p in pairs(S.plots) do
+			local wx, wy = p.x * 16 + 8, p.y * 16 + 8
+			if p.crop and math.abs(wx - (S.px or 0)) < R and math.abs(wy - (S.py or 0)) < R then
+				local c = data.crops[p.crop.id]
+				if p.crop.dead then put(wx, wy + 14, "withered", T_DRY)
+				elseif p.crop.age >= c.grow then put(wx, wy + 16, "Ready!", T_READY)
+				else
+					local left = c.grow - p.crop.age
+					put(wx, wy + 14, left .. "d" .. (p.wet and "" or " dry"), p.wet and T_WET or T_DRY)
+				end
+			end
+		end
+		for k, o in pairs((S.objects or {}).farm or {}) do
+			local def = objects.types[o.type]
+			if def and def.fruit then
+				local x, y = k:match("(-?%d+),(-?%d+)")
+				local wx, wy = tonumber(x) * 16 + 8, tonumber(y) * 16
+				if math.abs(wx - (S.px or 0)) < R and math.abs(wy - (S.py or 0)) < R then
+					local f = data.fruit_trees[def.fruit]
+					local h = objects.height(o)
+					if o.ripe then put(wx, wy + h + 6, "Ripe!", T_READY)
+					else
+						local left = (o.age or 0) < f.grow and (f.grow - (o.age or 0)) or (f.every - (o.fdays or 0))
+						put(wx, wy + h + 6, math.max(1, left) .. "d", T_WET)
+					end
+				end
+			end
+		end
+	end
+	for i = n + 1, TIMERS do
+		local tm = self.timers[i]
+		if tm.on then tm.on = false; gui.set_enabled(tm.node, false) end
+	end
+end
+
+-- floating "E  Talk to ..." label over whatever the selection arrow points at
+local function build_prompt(self)
+	self.prompt_bg = img(nil, 0, 0, 200, 30, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+	gui.set_color(self.prompt_bg, vmath.vector4(1, 1, 1, 0.85))
+	self.prompt_key = img(self.prompt_bg, 0, 0, 24, 22, "slot")
+	text(self.prompt_key, 0, 0, "E", { pivot = gui.PIVOT_CENTER, color = INK, scale = 0.8 })
+	self.prompt_text = text(self.prompt_bg, 0, 0, "", { color = CREAM, scale = 0.8 })
+	gui.set_enabled(self.prompt_bg, false)
+end
+
+local function update_prompt(self)
+	local t = S.target
+	local show = t ~= nil and S.menu == nil
+	gui.set_enabled(self.prompt_bg, show)
+	if not show then return end
+	local w = #t.label * 7.2 + 54
+	local sx, sy = world_to_gui(t.x, t.y)
+	sy = sy + 44
+	sx = math.max(w / 2 + 8, math.min(W - w / 2 - 8, sx))
+	gui.set_position(self.prompt_bg, v3(math.floor(sx), math.floor(math.min(H - 24, sy))))
+	gui.set_size(self.prompt_bg, v3(w, 30))
+	gui.set_position(self.prompt_key, v3(-w / 2 + 18, 0))
+	gui.set_position(self.prompt_text, v3(-w / 2 + 36, 0))
+	if self.prompt_label ~= t.label then self.prompt_label = t.label; gui.set_text(self.prompt_text, t.label) end
+end
+
+local function update_petshop(self)
+	local mine = S.pet_tab == "mine"
+	set_tab_look(self.pet_tabs.buy, not mine)
+	set_tab_look(self.pet_tabs.mine, mine)
+	gui.set_enabled(self.pet_buy, not mine)
+	gui.set_enabled(self.pet_mine, mine)
+	gui.set_text(self.pet_hint, mine and "1-6 choose who walks with you   |   LEFT/RIGHT tab   |   E / ESC leave"
+		or "1-8 adopt   |   LEFT/RIGHT tab   |   E / ESC leave")
+	local f = animals.follower()
+	gui.set_text(self.pet_status, f and ("Walking with you: " .. S.pets[f].name) or "")
+	gui.set_text(self.pet_money, "You have " .. data.riel(S.money))
+	if not mine then
+		local full = #(S.pets or {}) >= animals.MAX_PETS
+		for i = 1, PET_ROWS do
+			local row, e = self.pet_rows[i], animals.SHOP[i]
+			for _, n in ipairs({ row.hl, row.pic, row.name, row.desc, row.price }) do gui.set_enabled(n, e ~= nil) end
+			if e then
+				local k = animals.KINDS[e.kind]
+				set_icon(self, row.pic, e.skin .. "_0")
+				gui.set_text(row.name, "[" .. i .. "]  " .. e.label .. "  (" .. k.khmer .. ")")
+				gui.set_text(row.desc, full and "Your farm is full of pets." or ("A " .. k.name .. " to walk with you and keep you company."))
+				gui.set_text(row.price, data.riel(e.price))
+				gui.set_color(row.price, (S.money >= e.price and not full) and INK or RED)
+				local hover = gui.pick_node(row.hl, self.mx, self.my)
+				gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, hover and 0.35 or 0))
+			end
+		end
+		return
+	end
+	local list = S.pets or {}
+	gui.set_enabled(self.mine_empty, #list == 0)
+	for i = 1, animals.MAX_PETS do
+		local row, p = self.mine_rows[i], list[i]
+		for _, n in ipairs({ row.hl, row.pic, row.name, row.kind, row.btn }) do gui.set_enabled(n, p ~= nil) end
+		for h = 1, animals.MAX_LOVE do
+			gui.set_enabled(row.hearts[h], p ~= nil)
+			if p then gui.set_color(row.hearts[h], vmath.vector4(1, 1, 1, h <= (p.love or 0) and 1 or 0.22)) end
+		end
+		if p then
+			local k = animals.KINDS[p.kind]
+			set_icon(self, row.pic, p.skin .. (i == f and "_walk" or "_0"))
+			gui.set_text(row.name, "[" .. i .. "]  " .. p.name)
+			gui.set_text(row.kind, k.name:gsub("^%l", string.upper) .. " (" .. k.khmer .. ")" .. (p.petted and "   - petted today" or "   - wants a pat!"))
+			gui.set_text(row.btn_t, i == f and "Walking  (send home)" or "Walk with me")
+			gui.set_color(row.btn, vmath.vector4(1, 1, 1, i == f and 0.6 or 1))
+			local hover = gui.pick_node(row.hl, self.mx, self.my)
+			gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, (i == f and 0.25 or 0) + (hover and 0.15 or 0)))
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- fishing mini-game
+local REEL_H = 380
+local function build_fishing(self)
+	self.fish_bang = text(nil, W / 2, H / 2, "!", { pivot = gui.PIVOT_CENTER, color = GOLD, outline = vmath.vector4(0.4, 0.05, 0.05, 1), scale = 3 })
+	local root = group(nil, W / 2 + 250, H / 2 + 10)
+	panel(root, 0, 0, 130, 460, gui.PIVOT_CENTER, true)
+	img(root, -16, 0, 56, REEL_H, "white", { color = vmath.vector4(0.18, 0.42, 0.62, 1) })
+	for k = 1, 6 do img(root, -16, -REEL_H / 2 + k * 54, 56, 2, "white", { color = vmath.vector4(0.4, 0.66, 0.84, 0.5) }) end
+	self.reel_zone = img(root, -16, -REEL_H / 2, 56, 80, "white", { pivot = gui.PIVOT_S, color = vmath.vector4(0.45, 0.85, 0.35, 0.6) })
+	self.reel_fish = img(root, -16, 0, 40, 40, "icon_fish")
+	self.icons[self.reel_fish] = "icon_fish"
+	img(root, 34, 0, 18, REEL_H, "white", { color = vmath.vector4(0.12, 0.08, 0.05, 1) })
+	self.reel_prog = img(root, 34, -REEL_H / 2, 12, REEL_H, "white", { pivot = gui.PIVOT_S, color = GREEN })
+	self.reel_label = text(root, 0, 250, "Something's on the line!", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 1.0 })
+	text(root, 0, -252, "Hold SPACE / mouse to raise the bar", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 0.8 })
+	self.reel_root = root
+	-- catch popup
+	local pop = panel(nil, W / 2, H / 2 + 150, 520, 120, gui.PIVOT_CENTER)
+	self.catch_icon = img(pop, -200, 0, 72, 72, "icon_fish")
+	self.icons[self.catch_icon] = "icon_fish"
+	self.catch_name = text(pop, -150, 22, "", { scale = 1.2 })
+	self.catch_size = text(pop, -150, -6, "", { color = INK_SOFT })
+	self.catch_note = text(pop, -150, -32, "", { color = GREEN, scale = 0.9 })
+	self.catch_root = pop
+end
+
+local function build_map(self)
+	local root = img(nil, W / 2, H / 2, zones.MAP_W, zones.MAP_H, "worldmap", { texture = "worldmap" })
+	self.map_fog, self.map_labels = {}, {}
+	for _, zid in ipairs(zones.order) do
+		local r = zones.list[zid].map
+		local cx, cy = r.x + r.w / 2 - zones.MAP_W / 2, r.y + r.h / 2 - zones.MAP_H / 2
+		self.map_fog[zid] = img(root, cx, cy, r.w + 8, r.h + 8, "white", { color = vmath.vector4(0.85, 0.78, 0.6, 0.92) })
+		local label = text(root, cx, r.y + r.h - zones.MAP_H / 2 + 14, zones.list[zid].name .. " (" .. zones.list[zid].sub .. ")",
+			{ pivot = gui.PIVOT_S, color = INK, scale = 1.0 })
+		self.map_labels[zid] = label
+	end
+	self.marker = img(root, 0, 0, 22, 22, "ui_marker")
+	gui.animate(self.marker, "scale", vmath.vector3(1.35, 1.35, 1), gui.EASING_INOUTSINE, 0.5, 0, nil, gui.PLAYBACK_LOOP_PINGPONG)
+	self.map_footer = text(root, 0, -zones.MAP_H / 2 - 22, "", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1) })
+	self.map_hover = text(root, 0, zones.MAP_H / 2 + 22, "", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1) })
+	self.map_root = root
+end
+
+-- ================================================================ story: dialogue box, quest tracker, quest log
+local DLG_Y = 216
+local function build_dialogue(self)
+	local root = panel(nil, W / 2, DLG_Y, 1060, 200, gui.PIVOT_CENTER)
+	local frame = img(root, -430, 0, 168, 168, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+	self.dlg_portrait = img(frame, 0, 0, 144, 144, "portrait_grandpa_neutral")
+	self.dlg_doll_root = group(frame, 0, 0)
+	self.dlg_doll = nil   -- built lazily (needs build_doll, defined below)
+	local plate = img(root, -430, 112, 210, 40, "panel_dark", { slice = vmath.vector4(24, 24, 24, 24) })
+	self.dlg_name = text(plate, 0, 0, "", { pivot = gui.PIVOT_CENTER, color = GOLD, scale = 1.0 })
+	self.dlg_title = text(root, -330, 112, "", { color = CREAM, outline = vmath.vector4(0.1, 0.06, 0.03, 1), scale = 0.8 })
+	self.dlg_text = text(root, -320, 78, "", { pivot = gui.PIVOT_NW, scale = 1.1, width = 820 })
+	self.dlg_more = text(root, 500, -76, ">>", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 1.0 })
+	self.dlg_choices = {}
+	for i = 1, 3 do
+		local y = -12 - (i - 1) * 32
+		local hl = img(root, 80, y, 760, 30, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0) })
+		local t = text(root, -300, y, "", { scale = 1.0 })
+		self.dlg_choices[i] = { hl = hl, text = t }
+	end
+	self.dlg_root = root
+	self.dlg_frame = frame
+end
+
+local function build_tracker(self)
+	local root = panel(nil, 16, H - 104, 420, 74, gui.PIVOT_NW, true)
+	self.trk_title = text(root, 16, -22, "", { color = GOLD, scale = 0.95 })
+	self.trk_goal = text(root, 16, -50, "", { color = CREAM, scale = 0.8 })
+	self.trk_root = root
+end
+
+local function build_questlog(self)
+	local root = panel(nil, W / 2, H / 2 + 20, 860, 500, gui.PIVOT_CENTER)
+	text(root, -400, 220, "Quests", { scale = 1.4 })
+	self.ql_count = text(root, 400, 220, "", { pivot = gui.PIVOT_E, color = INK_SOFT, scale = 0.8 })
+	self.ql_rows = {}
+	for i = 1, 5 do
+		local y = 170 - (i - 1) * 86
+		local face = img(root, -370, y - 20, 56, 56, "portrait_grandpa_neutral")
+		local title = text(root, -330, y, "", { scale = 1.05 })
+		local desc = text(root, -330, y - 22, "", { color = INK_SOFT, scale = 0.75 })
+		local goal = text(root, -330, y - 46, "", { scale = 0.85 })
+		self.ql_rows[i] = { face = face, title = title, desc = desc, goal = goal }
+	end
+	self.ql_empty = text(root, 0, 0, "No quests right now. Look for a ! above someone's head.", { pivot = gui.PIVOT_CENTER, color = INK_SOFT })
+	text(root, 0, -226, "Q / ESC to close", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.75 })
+	self.ql_root = root
+end
+
+-- ================================================================ front-end screens
+local DIRS = { { "down", false }, { "side", false }, { "up", false }, { "side", true } }
+
+local function screen_root()
+	return img(nil, W / 2, H / 2, W, H, nil, { color = vmath.vector4(0.04, 0.03, 0.02, 0.35) })
+end
+
+-- A clickable button. nofocus = skipped by keyboard navigation.
+local function button(self, screen, parent, x, y, w, h, label, fn, opts)
+	opts = opts or {}
+	local n = img(parent, x, y, w, h, "button", { slice = vmath.vector4(24, 12, 24, 12) })
+	local t = text(n, 0, 2, label, { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = opts.scale or 1.1 })
+	local b = { node = n, text = t, fn = fn, nofocus = opts.nofocus, hidden = false, wood = true }
+	table.insert(self.btns[screen], b)
+	return b
+end
+
+-- Layered character preview (same layers and anims as the in-game player).
+local function build_doll(parent, x, y, scale)
+	local d = { nodes = {}, key = nil }
+	for _, layer in ipairs(character.LAYERS) do
+		d.nodes[layer] = img(parent, x, y, 16 * scale, 24 * scale, layer .. "_1_down_0", { texture = "game" })
+	end
+	return d
+end
+
+local function update_doll(d, look, suffix, flip)
+	local key = suffix .. tostring(flip)
+	for _, row in ipairs(character.rows) do key = key .. "," .. look[row.key] end
+	key = key .. "," .. tostring(look.acc)
+	if key == d.key then return end
+	d.key = key
+	for _, layer in ipairs(character.LAYERS) do
+		local n = d.nodes[layer]
+		local st = character.layer_style(look, layer)
+		gui.set_enabled(n, st ~= nil)
+		if st then
+			gui.play_flipbook(n, layer .. "_" .. st .. "_" .. suffix)
+			local c = character.layer_tint(look, layer)
+			gui.set_color(n, vmath.vector4(c[1], c[2], c[3], 1))
+			gui.set_scale(n, vmath.vector3(flip and -1 or 1, 1, 1))
+		end
+	end
+end
+
+local function slot_summary(t)
+	local season = data.seasons[t.season] or data.seasons[1]
+	return season.name .. ", Day " .. t.day .. ", Year " .. t.year
+end
+
+-- ---------------------------------------------------------------- title
+local function build_title(self)
+	local root = screen_root()
+	self.btns.title = {}
+	self.logo = img(root, 0, 175, 480, 216, "logo")
+	gui.animate(self.logo, "position.y", 183, gui.EASING_INOUTSINE, 2.2, 0, nil, gui.PLAYBACK_LOOP_PINGPONG)
+	text(root, 0, 48, "A Khmer farming story", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 1.2 })
+	-- Cambodian flags waving on poles either side of the logo
+	self.flags = {}
+	for i, fx in ipairs({ -330, 330 }) do
+		img(root, fx, 150, 12, 144, "flagpole")
+		local fl = img(root, fx + (i == 1 and 52 or -52), 196, 96, 64, "flag_0")
+		if i == 2 then gui.set_scale(fl, vmath.vector3(-1, 1, 1)) end
+		table.insert(self.flags, fl)
+	end
+	self.btn_continue = button(self, "title", root, 0, -20, 320, 56, "Continue", function(self)
+		local last = S.last_slot()
+		if last then msg.post(GAME, "load_game", { slot = last }) end
+	end)
+	button(self, "title", root, 0, -88, 320, 56, "New Game", function(self)
+		S.slot_mode = "new"; S.screen = "slots"
+	end)
+	button(self, "title", root, 0, -156, 320, 56, "Load Game", function(self)
+		S.slot_mode = "load"; S.screen = "slots"
+	end)
+	button(self, "title", root, 0, -224, 320, 56, "Quit", function(self) sys.exit(0) end)
+	text(root, 0, -330, "v0.14.1 |   mouse, or arrow keys + ENTER", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 0.75 })
+	self.continue_info = text(root, 0, -20 - 40, "", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 0.7 })
+	gui.set_enabled(self.continue_info, false)
+	self.screens.title = root
+end
+
+-- ---------------------------------------------------------------- save slots
+local function refresh_slots(self)
+	self.confirm = nil
+	for i, c in ipairs(self.slot_cards) do
+		local t = S.peek(i)
+		c.save = t
+		gui.set_enabled(c.doll_root, t ~= nil)
+		if t then
+			local look = character.sanitize(t.player)
+			update_doll(c.doll, look, "down_0", false)
+			gui.set_text(c.name, look.name)
+			gui.set_text(c.date, slot_summary(t))
+			gui.set_text(c.money, data.riel(t.money or 0))
+			gui.set_text(c.played, (t.played or 0) .. " days on the farm")
+			gui.set_text(c.status, S.slot_mode == "new" and "Click to overwrite" or "Click to play")
+		else
+			gui.set_text(c.name, "Empty slot")
+			gui.set_text(c.date, "")
+			gui.set_text(c.money, "")
+			gui.set_text(c.played, "")
+			gui.set_text(c.status, S.slot_mode == "new" and "Click to start a new farm" or "")
+		end
+		gui.set_color(c.status, INK_SOFT)
+		c.del.hidden = (t == nil)
+		gui.set_text(c.del.text, "Delete farm")
+	end
+	gui.set_text(self.slots_title, S.slot_mode == "new" and "Choose a slot for your new farm" or "Load a farm")
+end
+
+local function build_slots(self)
+	local root = screen_root()
+	self.btns.slots = {}
+	self.slots_title = text(root, 0, 290, "", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 1.7 })
+	self.slot_cards = {}
+	for i = 1, S.SLOTS do
+		local x = (i - 2) * 400
+		local c = {}
+		c.btn = button(self, "slots", root, x, 30, 360, 380, "", function(self)
+			if S.slot_mode == "load" then
+				if c.save then msg.post(GAME, "load_game", { slot = i }) end
+			else
+				if c.save and not (self.confirm and self.confirm.kind == "overwrite" and self.confirm.slot == i) then
+					refresh_slots(self)
+					self.confirm = { kind = "overwrite", slot = i }
+					gui.set_text(c.status, "Overwrite this farm? Click again")
+					gui.set_color(c.status, RED)
+					return
+				end
+				self.create_slot = i
+				self.look = character.default()
+				self.creator_row = 0
+				S.screen = "create"
+			end
+		end)
+		gui.play_flipbook(c.btn.node, "panel")
+		c.btn.wood = false
+		local card = c.btn.node
+		text(card, -160, 166, "Slot " .. i, { color = INK_SOFT, scale = 0.9 })
+		c.doll_root = img(card, 0, 70, 1, 1, nil, { color = vmath.vector4(1, 1, 1, 1) })
+		gui.set_size(c.doll_root, v3(0, 0))
+		c.doll = build_doll(c.doll_root, 0, 0, 6)
+		c.name = text(card, 0, -40, "", { pivot = gui.PIVOT_CENTER, scale = 1.4 })
+		c.date = text(card, 0, -74, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.9 })
+		c.money = text(card, 0, -100, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.9 })
+		c.played = text(card, 0, -124, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.8 })
+		c.status = text(card, 0, -160, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.85 })
+		c.del = button(self, "slots", root, x, -205, 200, 46, "Delete farm", function(self)
+			if self.confirm and self.confirm.kind == "delete" and self.confirm.slot == i then
+				local name = c.save and character.sanitize(c.save.player).name or "farm"
+				S.delete(i)
+				refresh_slots(self)
+				gui.set_text(c.status, name .. "'s farm was deleted.")
+				gui.set_color(c.status, RED)
+				return
+			end
+			refresh_slots(self)
+			self.confirm = { kind = "delete", slot = i }
+			gui.set_text(c.del.text, "Sure? Click again")
+			gui.set_text(c.status, "Delete forever? This can't be undone")
+			gui.set_color(c.status, RED)
+		end, { scale = 0.85 })
+		c.del.danger = true
+		self.slot_cards[i] = c
+	end
+	button(self, "slots", root, 0, -300, 220, 52, "Back", function(self) S.screen = "title" end)
+	self.screens.slots = root
+end
+
+-- ---------------------------------------------------------------- character creator
+local function change_row(self, row_i, delta)
+	local row = character.rows[row_i]
+	if not row then return end
+	local n = #row.list
+	self.look[row.key] = (self.look[row.key] - 1 + delta) % n + 1
+end
+
+local function start_farming(self)
+	local look = character.sanitize(self.look)
+	look.name = (self.look.name or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if look.name == "" then look.name = character.default().name end
+	msg.post(GAME, "new_game", { slot = self.create_slot or 1, look = look })
+end
+
+local function build_create(self)
+	local root = screen_root()
+	self.btns.create = {}
+	text(root, 0, 312, "Create your farmer", { pivot = gui.PIVOT_CENTER, color = CREAM, outline = OUTLINE, scale = 1.7 })
+	-- preview
+	panel(root, -330, 10, 380, 520)
+	self.create_doll = build_doll(root, -330, 50, 10)
+	self.create_name = text(root, -330, -112, "", { pivot = gui.PIVOT_CENTER, scale = 1.5 })
+	button(self, "create", root, -420, -180, 56, 48, "<", function(self) self.turn = (self.turn - 2) % 4 + 1; self.turn_t = 0 end, { nofocus = true })
+	button(self, "create", root, -240, -180, 56, 48, ">", function(self) self.turn = self.turn % 4 + 1; self.turn_t = 0 end, { nofocus = true })
+	self.walk_btn = button(self, "create", root, -330, -180, 110, 48, "Walk", function(self) self.walking = not self.walking end, { nofocus = true, scale = 0.9 })
+	text(root, -330, -230, "Turn and test your look", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.75 })
+	-- options
+	panel(root, 190, 10, 560, 520)
+	self.create_hl = img(root, 190, 0, 530, 32, "white", { color = vmath.vector4(0.85, 0.6, 0.25, 0.35) })
+	text(root, -70, 222, "Name", { scale = 1.0 })
+	self.name_box = button(self, "create", root, 290, 222, 260, 42, "", function(self) self.creator_row = 0 end, { nofocus = true })
+	self.name_text = text(self.name_box.node, -116, 0, "", { color = CREAM, scale = 1.05 })
+	self.create_rows = {}
+	for i, row in ipairs(character.rows) do
+		local y = 170 - (i - 1) * 34
+		text(root, -70, y, row.label, {})
+		button(self, "create", root, 170, y, 40, 30, "<", function(self) self.creator_row = i; change_row(self, i, -1) end, { nofocus = true })
+		button(self, "create", root, 410, y, 40, 30, ">", function(self) self.creator_row = i; change_row(self, i, 1) end, { nofocus = true })
+		local swatch = img(root, 206, y, 18, 18, "white")
+		local value = text(root, 300, y, "", { pivot = gui.PIVOT_CENTER })
+		self.create_rows[i] = { y = y, value = value, swatch = swatch }
+	end
+	text(root, 190, -208, "Type a name, then ENTER", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.72 })
+	text(root, 190, -230, "UP/DOWN pick a row   LEFT/RIGHT change it", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.72 })
+	button(self, "create", root, -330, -300, 200, 52, "Random", function(self) self.look = character.random(self.look.name) end, { nofocus = true })
+	button(self, "create", root, 30, -300, 180, 52, "Back", function(self) S.screen = "slots" end, { nofocus = true })
+	button(self, "create", root, 300, -300, 280, 56, "Start Farming!", function(self) start_farming(self) end, { nofocus = true, scale = 1.2 })
+	self.turn, self.turn_t, self.walking, self.blink = 1, 0, true, 0
+	self.look = character.default()
+	self.creator_row = 0
+	self.screens.create = root
+end
+
+local function update_create(self, dt)
+	local look = self.look
+	self.turn_t = self.turn_t + dt
+	if self.turn_t > 2.2 then self.turn_t = 0; self.turn = self.turn % 4 + 1 end
+	local d = DIRS[self.turn]
+	update_doll(self.create_doll, look, self.walking and ("walk_" .. d[1]) or (d[1] .. "_0"), d[2])
+	gui.set_text(self.walk_btn.text, self.walking and "Stand" or "Walk")
+	gui.set_text(self.create_name, look.name ~= "" and look.name or "...")
+	self.blink = (self.blink + dt) % 1
+	local caret = (self.creator_row == 0 and self.blink < 0.5) and "_" or ""
+	gui.set_text(self.name_text, look.name .. caret)
+	for i, row in ipairs(character.rows) do
+		local r = self.create_rows[i]
+		gui.set_text(r.value, character.option_name(row, look[row.key]))
+		local opt = row.list[look[row.key]]
+		gui.set_enabled(r.swatch, type(opt) == "table")
+		if type(opt) == "table" then gui.set_color(r.swatch, vmath.vector4(opt.col[1], opt.col[2], opt.col[3], 1)) end
+	end
+	local y = self.creator_row == 0 and 222 or self.create_rows[self.creator_row].y
+	gui.set_position(self.create_hl, v3(190, y))
+end
+
+local NAME_OK = "[%w %-'%.]"
+local function create_input(self, action_id, action)
+	if action_id == K.text then
+		if self.creator_row == 0 and action.text then
+			for ch in action.text:gmatch(".") do
+				if ch:match(NAME_OK) and #self.look.name < character.NAME_MAX then self.look.name = self.look.name .. ch end
+			end
+		end
+		return
+	end
+	if not (action.pressed or action.repeated) then return end
+	if action_id == K.backspace and self.creator_row == 0 then
+		self.look.name = self.look.name:sub(1, -2)
+	elseif action_id == K.confirm then
+		if self.creator_row == 0 then self.creator_row = 1 else start_farming(self) end
+	elseif action_id == K.inventory then   -- TAB: next row
+		self.creator_row = (self.creator_row + 1) % (#character.rows + 1)
+	elseif self.creator_row ~= 0 then      -- letters type the name, so arrows only work off the name row
+		if action_id == K.up then self.creator_row = self.creator_row - 1
+		elseif action_id == K.down then self.creator_row = math.min(#character.rows, self.creator_row + 1)
+		elseif action_id == K.left then change_row(self, self.creator_row, -1)
+		elseif action_id == K.right then change_row(self, self.creator_row, 1)
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- pause
+local function build_pause(self)
+	local root = screen_root()
+	self.btns.pause = {}
+	panel(root, 0, 0, 440, 470)
+	text(root, 0, 190, "Paused", { pivot = gui.PIVOT_CENTER, scale = 1.7 })
+	self.pause_info = text(root, 0, 146, "", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.85 })
+	button(self, "pause", root, 0, 80, 320, 56, "Resume", function(self) self.defer = function() S.menu = nil end end)
+	button(self, "pause", root, 0, 12, 320, 56, "Save Game", function(self) msg.post(GAME, "save_game") end)
+	self.btn_quit_title = button(self, "pause", root, 0, -56, 320, 56, "Quit to Title", function(self, b)
+		if self.confirm and self.confirm.kind == "quit" then
+			self.confirm = nil
+			msg.post(GAME, "quit_to_title")
+		else
+			self.confirm = { kind = "quit" }
+			gui.set_text(b.text, "Unsaved progress lost - sure?")
+		end
+	end)
+	button(self, "pause", root, 0, -124, 320, 56, "Quit Game", function(self) sys.exit(0) end)
+	text(root, 0, -196, "The game also saves every night when you sleep.", { pivot = gui.PIVOT_CENTER, color = INK_SOFT, scale = 0.72 })
+	self.screens.pause = root
+end
+
+local function current_screen()
+	if S.screen ~= "play" then return S.screen end
+	if S.menu == "pause" then return "pause" end
+	return nil
+end
+
+local function enter_screen(self, scr)
+	self.confirm = nil
+	self.focus = 1
+	if scr == "title" then
+		local last = S.last_slot()
+		self.btn_continue.hidden = last == nil
+		gui.set_enabled(self.btn_continue.node, last ~= nil)
+		if last then
+			local t = S.peek(last)
+			gui.set_text(self.btn_continue.text, "Continue  (" .. character.sanitize(t.player).name .. ")")
+		end
+		self.focus = 1   -- Continue when there is a save, otherwise New Game
+	elseif scr == "slots" then
+		refresh_slots(self)
+	elseif scr == "pause" then
+		gui.set_text(self.btn_quit_title.text, "Quit to Title")
+		local season = data.seasons[S.season]
+		gui.set_text(self.pause_info, S.player.name .. "   -   " .. season.name .. ", Day " .. S.day .. ", Year " .. S.year .. "   -   Slot " .. (S.slot or "?"))
+	end
+	local root = self.screens[scr]
+	if root then
+		gui.set_color(root, vmath.vector4(0.04, 0.03, 0.02, 0))
+		gui.animate(root, "color.w", 0.35, gui.EASING_OUTQUAD, 0.25)
+	end
+end
+
+local function focusable(self, scr)
+	local list = {}
+	for _, b in ipairs(self.btns[scr] or {}) do
+		if not b.hidden and not b.nofocus then table.insert(list, b) end
+	end
+	return list
+end
+
+local function update_buttons(self, scr)
+	local list = focusable(self, scr)
+	local focused = list[self.focus]
+	for _, b in ipairs(self.btns[scr]) do
+		gui.set_enabled(b.node, not b.hidden)
+		local hover = not b.hidden and gui.pick_node(b.node, self.mx, self.my)
+		if hover and self.mouse_moved and not b.nofocus then
+			for i, fb in ipairs(list) do if fb == b then self.focus = i; focused = b end end
+		end
+		local on = hover or b == focused
+		if b.wood then
+			local want = on and "button_hot" or "button"
+			if self.icons[b.node] ~= want then self.icons[b.node] = want; gui.play_flipbook(b.node, want) end
+		end
+		if b.danger then gui.set_color(b.text, on and vmath.vector4(1, 0.62, 0.52, 1) or vmath.vector4(1, 0.45, 0.38, 1))
+		elseif b.wood then gui.set_color(b.text, on and GOLD or CREAM)
+		else gui.set_color(b.text, on and CREAM or GOLD) end
+		local sc = (on and not b.nofocus) and 1.04 or 1
+		gui.set_scale(b.node, vmath.vector3(sc, sc, 1))
+	end
+	self.mouse_moved = false
+end
+
+local function screen_input(self, scr, action_id, action)
+	if action_id == CLICK and action.pressed then
+		for _, b in ipairs(self.btns[scr]) do
+			if not b.hidden and gui.pick_node(b.node, action.x, action.y) then b.fn(self, b); return end
+		end
+		return
+	end
+	if action_id == K.back and action.pressed then
+		if scr == "slots" then S.screen = "title"
+		elseif scr == "create" then S.screen = "slots"
+		elseif scr == "pause" then self.defer = function() S.menu = nil end end
+		return
+	end
+	if scr == "create" then create_input(self, action_id, action); return end
+	if action_id == K.pause and action.pressed and scr == "pause" then self.defer = function() S.menu = nil end; return end
+	if not (action.pressed or action.repeated) then return end
+	local list = focusable(self, scr)
+	if #list == 0 then return end
+	if action_id == K.up or action_id == K.left then self.focus = (self.focus - 2) % #list + 1
+	elseif action_id == K.down or action_id == K.right then self.focus = self.focus % #list + 1
+	elseif action_id == K.confirm or action_id == K.use then
+		local b = list[self.focus]
+		if b then b.fn(self, b) end
+	end
+end
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	self.make_doll = function(parent) return build_doll(parent, 0, 0, 6) end
+	self.update_doll = update_doll
+	self.icons = {}
+	self.mx, self.my = 0, 0
+	self.btns, self.screens = {}, {}
+	self.play_nodes = {}
+	COLLECT = self.play_nodes
+	build_overlays(self)
+	build_zone_title(self)
+	build_banner(self)
+	build_clock(self)
+	build_energy(self)
+	build_hotbar(self)
+	build_toasts(self)
+	build_inventory(self)
+	build_craft(self)
+	build_shop(self)
+	build_petshop(self)
+	build_timers(self)
+	build_vendor(self)
+	build_prompt(self)
+	build_map(self)
+	build_fishing(self)
+	build_tracker(self)
+	build_questlog(self)
+	build_dialogue(self)
+	COLLECT = nil
+	build_title(self)
+	build_slots(self)
+	build_create(self)
+	build_pause(self)
+	self.fade = img(nil, W / 2, H / 2, W, H, nil, { color = vmath.vector4(0, 0, 0, 0) })
+end
+
+-- ---------------------------------------------------------------- update parts
+local function update_status(self)
+	local season = data.seasons[S.season]
+	gui.set_text(self.date, season.name .. "  Day " .. S.day)
+	gui.set_text(self.year, season.khmer .. "  -  Year " .. S.year)
+	gui.set_text(self.time, fmt_time(S.minutes))
+	set_icon(self, self.season_icon, "ui_season_" .. season.id)
+	local night = S.minutes >= 19 * 60
+	set_icon(self, self.weather, S.raining and "ui_rain" or (night and "ui_moon" or "ui_sun"))
+	gui.set_text(self.money, data.riel(self.shown_money or S.money))
+	gui.set_text(self.gold, (S.gold or 0) .. " G")
+	local pulse = 0.65 + 0.35 * math.abs(math.sin((self.clock_t or 0) * 5))
+	for _, b in ipairs(self.bars) do
+		local mx = b.def.max and (S[b.def.max] or 100) or 100
+		local v = math.max(0, math.min(1, (S[b.def.key] or 0) / mx))
+		gui.set_size(b.fill, v3(20, self.energy_h * v))
+		local c = b.def.col
+		if v < 0.2 then c = vmath.vector4(c.x, c.y, c.z, pulse) end   -- blink when low
+		gui.set_color(b.fill, c)
+	end
+end
+
+local function update_slot(self, s, i, selected)
+	local st = S.inv[i]
+	set_icon(self, s.icon, st and items.get(st.id).icon or nil)
+	gui.set_text(s.count, (st and st.count > 1) and tostring(st.count) or "")
+	local want = selected and "slot_selected" or "slot"
+	if self.icons[s.slot] ~= want then self.icons[s.slot] = want; gui.play_flipbook(s.slot, want) end
+end
+
+local function update_hotbar(self, dt)
+	for i = 1, 10 do update_slot(self, self.hot[i], i, i == S.hot) end
+	local sel = S.inv[S.hot]
+	local label = sel and items.get(sel.id).name or ""
+	if sel and items.get(sel.id).tool == "can" then label = label .. "  (" .. S.water .. "/" .. S.max_water .. ")" end
+	if label ~= self.last_hot then
+		self.last_hot = label
+		self.hot_name_t = 2.5
+		gui.set_text(self.hot_name, label)
+	end
+	self.hot_name_t = self.hot_name_t - dt
+	local a = math.max(0, math.min(1, self.hot_name_t))
+	gui.set_color(self.hot_name, vmath.vector4(1, 0.96, 0.86, a))
+end
+
+local function update_toasts(self, dt)
+	if S.menu == "dialogue" then
+		for i = 1, 4 do gui.set_enabled(self.toast_nodes[i].bg, false) end
+		return
+	end
+	for i = #self.toasts, 1, -1 do
+		self.toasts[i].t = self.toasts[i].t - dt
+		if self.toasts[i].t <= 0 then table.remove(self.toasts, i) end
+	end
+	while #self.toasts < 4 and #self.queue > 0 do
+		table.insert(self.toasts, { text = table.remove(self.queue, 1), t = 4.5 })
+	end
+	for i = 1, 4 do
+		local n = self.toast_nodes[i]
+		local t = self.toasts[#self.toasts - i + 1]   -- newest at the bottom
+		gui.set_enabled(n.bg, t ~= nil)
+		if t then
+			gui.set_text(n.text, t.text)
+			gui.set_size(n.bg, v3(math.min(W - 340, #t.text * 7.6 + 40), 44))
+			local a = math.min(1, t.t / 0.5)
+			gui.set_color(n.bg, vmath.vector4(1, 1, 1, a))
+			gui.set_color(n.text, vmath.vector4(1, 0.96, 0.86, a))
+		end
+	end
+end
+
+local function update_overlays(self, dt)
+	-- warm golden-hour glow from 5 PM, fading into a deep blue night after 7:30 PM
+	local m = S.minutes
+	local col = vmath.vector4(0.05, 0.05, 0.2, 0)
+	if m > 17 * 60 and m <= 19.5 * 60 then
+		local t = (m - 17 * 60) / (2.5 * 60)
+		col = vmath.vector4(1.0, 0.55 - t * 0.2, 0.2, math.sin(t * math.pi * 0.5) * 0.18)
+	elseif m > 19.5 * 60 then
+		local t = math.min(1, (m - 19.5 * 60) / (2.5 * 60))
+		col = vmath.vector4(1.0 - t * 0.95, 0.35 - t * 0.3, 0.2, 0.18 + t * 0.4)
+	end
+	if S.raining then col = vmath.vector4(col.x * 0.5 + 0.1, col.y * 0.5 + 0.12, col.z * 0.5 + 0.2, math.max(col.w, 0.15)) end
+	gui.set_color(self.night, col)
+	for _, d in ipairs(self.rain) do
+		gui.set_enabled(d, S.raining)
+		if S.raining then
+			local p = gui.get_position(d)
+			p.y = p.y - 700 * dt
+			p.x = p.x - 150 * dt
+			if p.y < -20 then p.y = H + math.random(0, 60); p.x = math.random(0, W + 200) end
+			gui.set_position(d, p)
+		end
+	end
+	local f = data.festival_on(S.season, S.day)
+	gui.set_enabled(self.banner, f ~= nil and not S.menu)
+	if f then
+		gui.set_text(self.banner_text, f.name)
+		gui.set_text(self.banner_sub, f.sub)
+		gui.set_size(self.banner, v3(math.max(420, #f.name * 10 + 120), 48))
+	end
+end
+
+local function update_inventory(self)
+	local hover
+	for i = 1, inv.SIZE do
+		local s = self.inv_slots[i]
+		update_slot(self, s, i, i == self.pick or (self.pick == nil and i == S.hot))
+		if gui.pick_node(s.slot, self.mx, self.my) then hover = i end
+	end
+	local show = hover or self.pick
+	local st = show and S.inv[show]
+	if st then
+		local it = items.get(st.id)
+		local extra = it.sell and ("   (sells " .. data.riel(it.sell) .. ")") or ""
+		gui.set_text(self.inv_name, it.name .. extra)
+		gui.set_text(self.inv_desc, it.desc or "")
+	else
+		gui.set_text(self.inv_name, "")
+		gui.set_text(self.inv_desc, "")
+	end
+end
+
+local function update_craft(self)
+	local list = recipes.in_tab(S.craft_tab or "tools")
+	S.craft_sel = math.max(1, math.min(S.craft_sel or 1, #list))
+	local titles = { workbench = "Workbench", kiln = "Clay Kiln" }
+	gui.set_text(self.craft_title, titles[S.craft_station] or "Crafting")
+	for _, tb in ipairs(self.craft_tabs) do set_tab_look(tb, tb.id == S.craft_tab) end
+	for i = 1, CRAFT_ROWS do
+		local row = self.craft_rows[i]
+		local r = list[i]
+		for _, n in ipairs({ row.icon, row.text, row.hl, row.lock }) do gui.set_enabled(n, r ~= nil) end
+		if r then
+			local it = items.get(r.out[1])
+			local usable = recipes.usable(r, S.craft_station)
+			set_icon(self, row.icon, it.icon)
+			gui.set_text(row.text, it.name .. (r.out[2] > 1 and (" x" .. r.out[2]) or ""))
+			gui.set_color(row.text, (usable and inv.can_craft(r)) and INK or vmath.vector4(0.27, 0.16, 0.08, 0.4))
+			gui.set_color(row.icon, vmath.vector4(1, 1, 1, usable and 1 or 0.45))
+			gui.set_text(row.lock, usable and "" or (r.station == "kiln" and "kiln" or "bench"))
+			gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, i == S.craft_sel and 0.45 or 0))
+		end
+	end
+	local r = list[S.craft_sel]
+	if r then
+		local it = items.get(r.out[1])
+		local usable = recipes.usable(r, S.craft_station)
+		set_icon(self, self.craft_icon, it.icon)
+		gui.set_text(self.craft_name, it.name)
+		if not r.station then gui.set_text(self.craft_station_t, "craft anywhere")
+		elseif usable then gui.set_text(self.craft_station_t, "made at " .. recipes.STATION_NAMES[r.station])
+		else gui.set_text(self.craft_station_t, "needs " .. recipes.STATION_NAMES[r.station] .. " - press E on one") end
+		gui.set_color(self.craft_station_t, usable and INK_SOFT or RED)
+		gui.set_text(self.craft_desc, it.desc or "")
+		local i = 0
+		for id, n in pairs(r.needs) do
+			i = i + 1
+			if i <= 4 then
+				local have = inv.count(id)
+				set_icon(self, self.craft_needs[i].icon, items.get(id).icon)
+				gui.set_text(self.craft_needs[i].text, items.get(id).name .. "   " .. have .. " / " .. n)
+				gui.set_color(self.craft_needs[i].text, have >= n and GREEN or RED)
+			end
+		end
+		for j = i + 1, 4 do
+			set_icon(self, self.craft_needs[j].icon, nil)
+			gui.set_text(self.craft_needs[j].text, "")
+		end
+		gui.set_color(self.craft_btn, vmath.vector4(1, 1, 1, (usable and inv.can_craft(r)) and 1 or 0.45))
+	end
+end
+
+local function update_shop(self)
+	local selling = S.shop_tab == "sell"
+	set_tab_look(self.shop_tabs.buy, not selling)
+	set_tab_look(self.shop_tabs.sell, selling)
+	gui.set_enabled(self.shop_buy, not selling)
+	gui.set_enabled(self.shop_sell, selling)
+	gui.set_text(self.shop_hint, selling and "LEFT/RIGHT tab   |   E / ESC leave"
+		or "1-9 buy   |   LEFT/RIGHT tab   |   E / ESC leave")
+	gui.set_text(self.shop_demand, S.demand and ("Today: +50% for " .. items.get(S.demand).name) or "")
+	gui.set_text(self.shop_money, "You have " .. data.riel(S.money))
+	if not selling then
+		local list = shop.items()
+		for i = 1, SHOP_ROWS do
+			local row = self.shop_rows[i]
+			local it = list[i]
+			for _, n in ipairs({ row.icon, row.name, row.desc, row.price, row.hl }) do gui.set_enabled(n, it ~= nil) end
+			if it then
+				local def = items.get(it.id)
+				set_icon(self, row.icon, def.icon)
+				gui.set_text(row.name, "[" .. i .. "]  " .. def.name)
+				gui.set_text(row.desc, def.desc or "")
+				gui.set_text(row.price, data.riel(it.price))
+				gui.set_color(row.price, S.money >= it.price and INK or RED)
+				local hover = gui.pick_node(row.hl, self.mx, self.my)
+				gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, hover and 0.35 or 0))
+			end
+		end
+		return
+	end
+	local list = shop.sell_list()
+	self.sell_scroll = math.max(0, math.min(self.sell_scroll, #list - SELL_ROWS))
+	self.sell_view = {}
+	for i = 1, SELL_ROWS do
+		local row = self.sell_rows[i]
+		local it = list[i + self.sell_scroll]
+		self.sell_view[i] = it
+		for _, n in ipairs({ row.icon, row.name, row.each, row.one, row.all, row.hl }) do gui.set_enabled(n, it ~= nil) end
+		if it then
+			local def = items.get(it.id)
+			set_icon(self, row.icon, def.icon)
+			gui.set_text(row.name, def.name .. "   x" .. it.count)
+			local hot = it.id == S.demand
+			gui.set_text(row.each, data.riel(it.price) .. " each" .. (hot and "   (+50% today!)" or ""))
+			gui.set_color(row.each, hot and GREEN or INK_SOFT)
+			gui.set_text(row.all_t, "Sell all")
+			local hover = gui.pick_node(row.hl, self.mx, self.my)
+			gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, hover and 0.3 or 0))
+		end
+	end
+	gui.set_enabled(self.sell_empty, #list == 0)
+	gui.set_text(self.sell_more, #list > SELL_ROWS and ("showing " .. (self.sell_scroll + 1) .. "-" ..
+		math.min(#list, self.sell_scroll + SELL_ROWS) .. " of " .. #list .. "  (mouse wheel)") or "")
+end
+
+local function update_fishing_ui(self, dt)
+	local F = S.fishing
+	local bite = F and F.phase == "bite"
+	gui.set_enabled(self.fish_bang, bite)
+	if bite then
+		local sx, sy = world_to_gui(S.px or 0, S.py or 0)
+		self.bang_t = (self.bang_t or 0) + dt
+		gui.set_position(self.fish_bang, v3(sx, sy + 110 + math.abs(math.sin(self.bang_t * 12)) * 12))
+	end
+	local reel = F and F.phase == "reel" and F.reel
+	gui.set_enabled(self.reel_root, reel and true or false)
+	if reel then
+		gui.set_size(self.reel_zone, v3(56, reel.zone_h * REEL_H))
+		gui.set_position(self.reel_zone, v3(-16, -REEL_H / 2 + reel.zone_y * REEL_H))
+		gui.set_color(self.reel_zone, reel.inside and vmath.vector4(0.5, 0.95, 0.35, 0.75) or vmath.vector4(0.45, 0.75, 0.35, 0.45))
+		local wob = reel.inside and 0 or math.sin(reel.t * 40) * 2
+		gui.set_position(self.reel_fish, v3(-16 + wob, -REEL_H / 2 + reel.fish_y * REEL_H))
+		set_icon(self, self.reel_fish, F.fish.legend and "icon_mekong_catfish" or "icon_fish")
+		gui.set_size(self.reel_prog, v3(12, math.max(1, reel.progress * REEL_H)))
+		local p = reel.progress
+		gui.set_color(self.reel_prog, p > 0.6 and GREEN or (p > 0.3 and vmath.vector4(0.95, 0.75, 0.2, 1) or RED))
+		local stars = F.fish.diff >= 80 and "Something HUGE is pulling!" or (F.fish.diff >= 50 and "A strong fish!" or "Something's on the line!")
+		gui.set_text(self.reel_label, stars)
+	end
+	local caught = F and F.phase == "caught"
+	gui.set_enabled(self.catch_root, caught and true or false)
+	if caught then
+		set_icon(self, self.catch_icon, "icon_" .. F.fish.id)
+		gui.set_text(self.catch_name, F.fish.name)
+		gui.set_text(self.catch_size, F.cm .. " cm   -   sells for " .. data.riel(F.fish.sell))
+		gui.set_text(self.catch_note, F.first and "New fish for your log!" or (F.record and "New size record!" or ""))
+	end
+end
+
+local function update_map(self)
+	for _, zid in ipairs(zones.order) do
+		gui.set_enabled(self.map_fog[zid], not S.visited[zid])
+		gui.set_text(self.map_labels[zid], S.visited[zid] and (zones.list[zid].name .. " (" .. zones.list[zid].sub .. ")") or "???")
+	end
+	local r = zones.list[S.zone].map
+	local fx = (S.px or 0) / math.max(1, S.zone_w or 1)
+	local fy = (S.py or 0) / math.max(1, S.zone_h or 1)
+	gui.set_position(self.marker, v3(r.x + fx * r.w - zones.MAP_W / 2, r.y + fy * r.h - zones.MAP_H / 2))
+	local f, ahead = next_festival()
+	local season = data.seasons[S.season]
+	local fest = ""
+	if f then fest = ahead == 0 and ("   |   Today: " .. f.name) or ("   |   " .. f.name .. " in " .. ahead .. (ahead == 1 and " day" or " days")) end
+	gui.set_text(self.map_footer, season.name .. ", Day " .. S.day .. fest .. "   |   M / ESC to close")
+	local hover = ""
+	local lx, ly = self.mx - (W - zones.MAP_W) / 2, self.my - (H - zones.MAP_H) / 2
+	for _, zid in ipairs(zones.order) do
+		local zr = zones.list[zid].map
+		if S.visited[zid] and lx >= zr.x and lx <= zr.x + zr.w and ly >= zr.y and ly <= zr.y + zr.h then
+			hover = zones.list[zid].desc
+		end
+	end
+	gui.set_text(self.map_hover, hover)
+end
+
+-- ---------------------------------------------------------------- story updates
+local DLG_SPEED = 55   -- characters per second
+
+local function dlg_page(self)
+	local conv = S.dialog
+	return conv and conv.pages[self.dlg_i]
+end
+
+local function dlg_set_page(self, i)
+	self.dlg_i, self.dlg_chars = i, 0
+	local pg = S.dialog.pages[i]
+	if not pg then return end
+	local who = pg[1]
+	if who == "player" then
+		gui.set_text(self.dlg_name, S.player.name)
+		gui.set_text(self.dlg_title, "")
+	else
+		gui.set_text(self.dlg_name, story.npcs[who].name)
+		gui.set_text(self.dlg_title, story.npcs[who].title)
+	end
+end
+
+local function dlg_close(self)
+	local conv = S.dialog
+	self.defer = function()
+		S.dialog = nil
+		S.menu = conv.menu
+		if conv.menu == "shop" then S.shop_tab = "buy" end
+		local vid = conv.menu and conv.menu:match("^vendor:(.+)$")
+		if vid then S.menu, S.vendor, S.vendor_tab = "vendor", vid, 1 end
+		if conv.on_end then conv.on_end() end
+	end
+	self.dlg_closing = true
+end
+
+local function dlg_choose(self, i)
+	local conv = S.dialog
+	local c = conv.choices[i]
+	if not c then return end
+	conv.chosen = true
+	quests.choose(conv, c)
+	conv.menu = c.menu
+	if c.pages and #c.pages > 0 then
+		local start = #conv.pages + 1
+		for _, pg in ipairs(c.pages) do table.insert(conv.pages, pg) end
+		dlg_set_page(self, start)
+	else
+		dlg_close(self)
+	end
+end
+
+local function dlg_showing_choices(self)
+	local conv = S.dialog
+	return conv and conv.choices and not conv.chosen and self.dlg_i >= #conv.pages
+		and self.dlg_chars >= #(conv.pages[self.dlg_i] or { "", "", "" })[3]
+end
+
+local function dlg_advance(self)
+	local conv = S.dialog
+	if not conv or self.dlg_closing then return end
+	local pg = dlg_page(self)
+	if pg and self.dlg_chars < #pg[3] then self.dlg_chars = #pg[3]; return end   -- finish typing first
+	if dlg_showing_choices(self) then dlg_choose(self, self.dlg_sel or 1); return end
+	if self.dlg_i < #conv.pages then dlg_set_page(self, self.dlg_i + 1) else dlg_close(self) end
+end
+
+local function update_dialogue(self, dt)
+	local conv = S.dialog
+	local open = S.menu == "dialogue" and conv ~= nil
+	gui.set_enabled(self.dlg_root, open)
+	if not open then self.dlg_conv = nil; return end
+	if self.dlg_conv ~= conv then
+		self.dlg_conv, self.dlg_closing, self.dlg_sel = conv, false, 1
+		if #conv.pages == 0 then table.insert(conv.pages, { conv.npc, "neutral", "..." }) end
+		dlg_set_page(self, 1)
+	end
+	if conv.fresh then conv.fresh = nil end
+	local pg = dlg_page(self)
+	if not pg then return end
+	self.dlg_chars = math.min(#pg[3], self.dlg_chars + DLG_SPEED * dt)
+	gui.set_text(self.dlg_text, pg[3]:sub(1, math.floor(self.dlg_chars)))
+	-- portrait: NPC art, or the player's own layered look
+	local is_player = pg[1] == "player"
+	gui.set_enabled(self.dlg_portrait, not is_player)
+	gui.set_enabled(self.dlg_doll_root, is_player)
+	if is_player then
+		self.dlg_doll = self.dlg_doll or self.make_doll(self.dlg_doll_root)
+		self.update_doll(self.dlg_doll, S.player, "down_0", false)
+	else
+		set_icon(self, self.dlg_portrait, "portrait_" .. pg[1] .. "_" .. (pg[2] or "neutral"))
+	end
+	-- choices
+	local show = dlg_showing_choices(self)
+	for i = 1, 3 do
+		local c = show and conv.choices[i]
+		local row = self.dlg_choices[i]
+		gui.set_enabled(row.text, c and true or false)
+		gui.set_enabled(row.hl, c and true or false)
+		if c then
+			if gui.pick_node(row.hl, self.mx, self.my) and self.mouse_moved_dlg then self.dlg_sel = i end
+			gui.set_text(row.text, (i == self.dlg_sel and "> " or "   ") .. c.text)
+			gui.set_color(row.hl, vmath.vector4(0.85, 0.6, 0.25, i == self.dlg_sel and 0.35 or 0))
+		end
+	end
+	self.mouse_moved_dlg = false
+	local typing = self.dlg_chars < #pg[3]
+	self.dlg_blink = ((self.dlg_blink or 0) + dt) % 0.8
+	gui.set_enabled(self.dlg_more, not typing and not show)
+	gui.set_color(self.dlg_more, vmath.vector4(0.45, 0.32, 0.2, self.dlg_blink < 0.4 and 1 or 0.3))
+end
+
+local function dialogue_input(self, action_id, action)
+	local conv = S.dialog
+	if not conv or conv.fresh then return end
+	if not (action.pressed or action.repeated) then return end
+	if dlg_showing_choices(self) then
+		if action_id == K.up then self.dlg_sel = (self.dlg_sel - 2) % #conv.choices + 1; return end
+		if action_id == K.down then self.dlg_sel = self.dlg_sel % #conv.choices + 1; return end
+		if action_id == CLICK and action.pressed then
+			for i = 1, #conv.choices do
+				if gui.pick_node(self.dlg_choices[i].hl, action.x, action.y) then dlg_choose(self, i); return end
+			end
+			return
+		end
+	end
+	if action.pressed and (action_id == K.use or action_id == K.interact or action_id == K.confirm
+		or action_id == CLICK or action_id == K.back) then
+		dlg_advance(self)
+	end
+end
+
+local function update_tracker(self)
+	local id = quests.tracked()
+	local show = id ~= nil and S.menu == nil
+	gui.set_enabled(self.trk_root, show)
+	if not show then return end
+	local q = quests.def(id)
+	gui.set_text(self.trk_title, q.title)
+	local goal = ""
+	if quests.ready(id) and #q.goals > 0 and q.goals[1].type ~= "talk" then
+		goal = "Talk to " .. quests.npc_name(q.turnin)
+	elseif #q.goals > 0 then
+		goal = quests.goal_text(id, 1)
+	else
+		goal = "Talk to " .. quests.npc_name(q.turnin)
+	end
+	gui.set_text(self.trk_goal, goal)
+	gui.set_size(self.trk_root, v3(math.max(300, math.max(#q.title * 9, #goal * 7) + 40), 74))
+end
+
+local function update_questlog(self)
+	local list = quests.active_list()
+	local done, total = quests.count_done()
+	gui.set_text(self.ql_count, done .. " of " .. total .. " quests complete")
+	gui.set_enabled(self.ql_empty, #list == 0)
+	for i = 1, 5 do
+		local row = self.ql_rows[i]
+		local id = list[i]
+		for _, n in pairs(row) do gui.set_enabled(n, id ~= nil) end
+		if id then
+			local q = quests.def(id)
+			set_icon(self, row.face, "portrait_" .. q.turnin .. "_neutral")
+			gui.set_text(row.title, (q.main and "" or "[Side] ") .. q.title)
+			gui.set_text(row.desc, q.desc or "")
+			local parts = {}
+			for g = 1, #q.goals do table.insert(parts, quests.goal_text(id, g)) end
+			local ready = quests.ready(id)
+			if ready then table.insert(parts, "-> Talk to " .. quests.npc_name(q.turnin)) end
+			gui.set_text(row.goal, table.concat(parts, "   "))
+			gui.set_color(row.goal, ready and GREEN or INK)
+		end
+	end
+end
+
+function update(self, dt)
+	if self.defer then local f = self.defer; self.defer = nil; f() end
+	self.clock_t = (self.clock_t or 0) + dt
+	if self.flags then
+		local fr = math.floor(self.clock_t * 6) % 3
+		if fr ~= self.flag_frame then
+			self.flag_frame = fr
+			for _, fl in ipairs(self.flags) do gui.play_flipbook(fl, "flag_" .. fr) end
+		end
+	end
+	local scr = current_screen()
+	if scr ~= self.screen_was then
+		self.screen_was = scr
+		if scr then enter_screen(self, scr) end
+	end
+	for name, root in pairs(self.screens) do gui.set_enabled(root, name == scr) end
+	if scr then
+		update_buttons(self, scr)
+		if scr == "create" then update_create(self, dt) end
+	end
+
+	local playing = S.screen == "play"
+	if playing ~= self.play_shown then
+		self.play_shown = playing
+		for _, n in ipairs(self.play_nodes) do gui.set_enabled(n, playing) end
+		self.icons = {}          -- re-apply every icon after re-enabling the nodes
+		self.toasts, self.queue = {}, self.queue or {}
+		self.shown_money = S.money
+	end
+	if not playing then return end
+
+	-- money counts up / down smoothly
+	self.shown_money = self.shown_money or S.money
+	local diff = S.money - self.shown_money
+	if math.abs(diff) < 1 then self.shown_money = S.money
+	else self.shown_money = self.shown_money + diff * math.min(1, dt * 6) end
+
+	update_status(self)
+	update_hotbar(self, dt)
+	update_toasts(self, dt)
+	update_overlays(self, dt)
+
+	gui.set_enabled(self.inv_root, S.menu == "inventory")
+	gui.set_enabled(self.craft_root, S.menu == "craft")
+	gui.set_enabled(self.shop_root, S.menu == "shop")
+	gui.set_enabled(self.petshop_root, S.menu == "petshop")
+	gui.set_enabled(self.vendor_root, S.menu == "vendor")
+	update_timers(self)
+	update_prompt(self)
+	gui.set_enabled(self.map_root, S.menu == "map")
+	update_fishing_ui(self, dt)
+	-- quest messages from main/quests.lua
+	if S.notices and #S.notices > 0 then
+		for _, n in ipairs(S.notices) do table.insert(self.queue, n) end
+		S.notices = {}
+	end
+	update_dialogue(self, dt)
+	update_tracker(self)
+	gui.set_enabled(self.ql_root, S.menu == "quests")
+	if S.menu == "quests" then update_questlog(self) end
+	if S.menu == "pause" then self.menu_was = S.menu; return end
+	if S.menu ~= "inventory" then self.pick = nil end
+	if S.menu == "inventory" then update_inventory(self)
+	elseif S.menu == "craft" then update_craft(self)
+	elseif S.menu == "shop" then update_shop(self)
+	elseif S.menu == "petshop" then update_petshop(self)
+	elseif S.menu == "vendor" then update_vendor(self)
+	elseif S.menu == "map" then update_map(self) end
+	if self.menu_was ~= S.menu and S.menu then
+		local root = ({ inventory = self.inv_root, craft = self.craft_root, shop = self.shop_root, petshop = self.petshop_root, vendor = self.vendor_root, map = self.map_root,
+			quests = self.ql_root })[S.menu]
+		if root then
+			gui.set_scale(root, vmath.vector3(0.92, 0.92, 1))
+			gui.animate(root, "scale", vmath.vector3(1, 1, 1), gui.EASING_OUTBACK, 0.18)
+		end
+	end
+	self.menu_was = S.menu
+end
+
+-- ---------------------------------------------------------------- input (mouse in menus)
+local function toast(self, t) if t then table.insert(self.queue, t) end end
+
+function on_input(self, action_id, action)
+	if action.x then
+		if action.x ~= self.mx or action.y ~= self.my then self.mouse_moved = true end
+		self.mx, self.my = action.x, action.y
+	end
+	local scr = current_screen()
+	if scr then
+		if action_id then screen_input(self, scr, action_id, action) end
+		return
+	end
+	if S.screen ~= "play" then return end
+	if S.menu == "dialogue" then
+		if action.x then self.mouse_moved_dlg = true end
+		if action_id then dialogue_input(self, action_id, action) end
+		return
+	end
+	-- ESC: close the open menu, or open the pause menu
+	if (action_id == K.back or action_id == K.pause) and action.pressed then
+		if S.menu == "fishing" then return end   -- game.script: ESC lets the line go
+		if S.menu then S.menu = nil else S.menu = "pause" end
+		return
+	end
+	if S.menu == "shop" and S.shop_tab == "sell" and (action_id == K.hot_prev or action_id == K.hot_next) and action.pressed then
+		self.sell_scroll = (self.sell_scroll or 0) + (action_id == K.hot_next and 1 or -1)
+		return
+	end
+	if action_id ~= CLICK or not action.pressed or not S.menu then return end
+	if S.menu == "petshop" then
+		if gui.pick_node(self.pet_tabs.buy.node, action.x, action.y) then S.pet_tab = "buy"; return end
+		if gui.pick_node(self.pet_tabs.mine.node, action.x, action.y) then S.pet_tab = "mine"; return end
+		if S.pet_tab == "mine" then
+			for i = 1, #(S.pets or {}) do
+				if i <= animals.MAX_PETS and gui.pick_node(self.mine_rows[i].btn, action.x, action.y) then
+					local _, m = animals.set_follow(i); toast(self, m); return
+				end
+			end
+		else
+			for i = 1, PET_ROWS do
+				if animals.SHOP[i] and gui.pick_node(self.pet_rows[i].hl, action.x, action.y) then
+					local _, m = animals.buy(i); toast(self, m); return
+				end
+			end
+		end
+		return
+	end
+	if S.menu == "vendor" then
+		local v = vendors.list[S.vendor]
+		if v and v.tabs then
+			for i, tb in ipairs(self.v_tabs) do
+				if gui.pick_node(tb.node, action.x, action.y) then S.vendor_tab = i; return end
+			end
+		end
+		for i = 1, VENDOR_ROWS do
+			if self.v_view and self.v_view[i] and gui.pick_node(self.v_rows[i].hl, action.x, action.y) then
+				local _, m, look = vendors.buy(S.vendor, i, S.vendor_tab)
+				toast(self, m)
+				if look then msg.post(GAME, "refresh_look") end
+				return
+			end
+		end
+		return
+	end
+	if S.menu == "inventory" then
+		for i = 1, inv.SIZE do
+			if gui.pick_node(self.inv_slots[i].slot, action.x, action.y) then
+				if self.pick == nil then
+					if S.inv[i] then self.pick = i end
+				else
+					inv.swap(self.pick, i)
+					self.pick = nil
+				end
+				return
+			end
+		end
+		self.pick = nil
+	elseif S.menu == "craft" then
+		for _, tb in ipairs(self.craft_tabs) do
+			if gui.pick_node(tb.node, action.x, action.y) then S.craft_tab = tb.id; S.craft_sel = 1; return end
+		end
+		local list = recipes.in_tab(S.craft_tab or "tools")
+		for i = 1, #list do
+			if i <= CRAFT_ROWS and gui.pick_node(self.craft_rows[i].hl, action.x, action.y) then S.craft_sel = i; return end
+		end
+		if gui.pick_node(self.craft_btn, action.x, action.y) then
+			local r = list[S.craft_sel or 1]
+			if r then local _, m = inv.craft(r, S.craft_station); toast(self, m) end
+		end
+	elseif S.menu == "shop" then
+		if gui.pick_node(self.shop_tabs.buy.node, action.x, action.y) then S.shop_tab = "buy"; return end
+		if gui.pick_node(self.shop_tabs.sell.node, action.x, action.y) then S.shop_tab = "sell"; return end
+		if S.shop_tab == "sell" then
+			for i = 1, SELL_ROWS do
+				local it = self.sell_view and self.sell_view[i]
+				if it then
+					if gui.pick_node(self.sell_rows[i].one, action.x, action.y) then local _, m = shop.sell(it.id, 1); toast(self, m); return end
+					if gui.pick_node(self.sell_rows[i].all, action.x, action.y) then local _, m = shop.sell(it.id, it.count); toast(self, m); return end
+				end
+			end
+			if gui.pick_node(self.sell_harvest, action.x, action.y) then local _, m = shop.sell_harvest(); toast(self, m) end
+			return
+		end
+		for i = 1, SHOP_ROWS do
+			if gui.is_enabled(self.shop_rows[i].hl) and gui.pick_node(self.shop_rows[i].hl, action.x, action.y) then
+				local _, m = shop.buy(i)
+				toast(self, m)
+				return
+			end
+		end
+	end
+end
+
+function on_message(self, message_id, message)
+	if message_id == hash("toast") then
+		toast(self, message.text)
+	elseif message_id == hash("zone") then
+		if S.screen ~= "play" then return end
+		gui.set_text(self.zone_title, message.name)
+		gui.set_text(self.zone_sub, message.sub)
+		for _, n in ipairs({ self.zone_title, self.zone_sub }) do
+			gui.cancel_animation(n, "color.w")
+			local c = gui.get_color(n); c.w = 1; gui.set_color(n, c)
+			gui.animate(n, "color.w", 0, gui.EASING_INQUAD, 1.0, 2.0)
+		end
+	elseif message_id == hash("fade") then
+		gui.cancel_animation(self.fade, "color.w")
+		gui.set_color(self.fade, vmath.vector4(0, 0, 0, 1))
+		gui.animate(self.fade, "color.w", 0, gui.EASING_OUTQUAD, 0.45)
+	end
+end

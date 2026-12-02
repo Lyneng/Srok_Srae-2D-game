@@ -1,0 +1,2 @@
+prototype: "/main/npc.go"
+load_dynamically: false

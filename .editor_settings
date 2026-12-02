@@ -1,0 +1,423 @@
+{
+  :bundle {
+    :last-bundle-command :project.bundle-macos
+    :macos {
+      :architectures #{
+        "arm64-macos"
+        "x86_64-macos"
+      }
+      :build_report false
+      :contentless false
+      :liveupdate false
+      :texture_compression "enabled"
+      :variant "debug"
+      :with_symbols true
+    }
+    :output-directory "D:\\2. Develop Game\\PACKED GAME"
+    :windows {
+      :build_report false
+      :contentless false
+      :liveupdate false
+      :platform "x86_64-win32"
+      :texture_compression "enabled"
+      :variant "release"
+      :with_symbols true
+    }
+  }
+  :code {
+    :breakpoints [
+    ]
+  }
+  :scene {
+    :resource-settings {
+      "/assets/images/crop_chili_ripe.png" {
+        :camera {
+          :focus-point [
+            5.454181642917192
+            9.32338707759451
+            0.0
+          ]
+          :fov-x 27.226948046542795
+          :fov-y 33.92896602723025
+          :mode-2d true
+          :position [
+            5.454181642917192
+            9.32338707759451
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/assets/images/crop_chili_young.png" {
+        :camera {
+          :focus-point [
+            8.0
+            8.0
+            0.0
+          ]
+          :fov-x 14.12345679012345
+          :fov-y 17.59999999999999
+          :mode-2d true
+          :position [
+            8.0
+            8.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/game.atlas" {
+        :camera {
+          :focus-point [
+            72.73614723904113
+            83.48394427465175
+            0.0
+          ]
+          :fov-x 154.0089001466484
+          :fov-y 191.91878325966954
+          :mode-2d true
+          :position [
+            72.73614723904113
+            83.48394427465175
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/game.go" {
+        :camera {
+          :focus-point [
+            640.0
+            360.0
+            0.0
+          ]
+          :fov-x 3014.3350253807102
+          :fov-y 1407.9999999999998
+          :mode-2d true
+          :position [
+            640.0
+            360.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/hud.gui" {
+        :camera {
+          :focus-point [
+            419.1191525483408
+            1172.7652697598753
+            0.0
+          ]
+          :fov-x 3433.137220797284
+          :fov-y 4278.217152070461
+          :mode-2d true
+          :position [
+            419.1191525483408
+            1172.7652697598753
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/main.collection" {
+        :camera {
+          :focus-point [
+            636.0
+            356.0
+            0.0
+          ]
+          :fov-x 1136.9382716049383
+          :fov-y 1416.8
+          :mode-2d true
+          :position [
+            636.0
+            356.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/player.go" {
+        :camera {
+          :focus-point [
+            -1.282930093578185
+            23.764755388172688
+            0.0
+          ]
+          :fov-x 78.73143709911781
+          :fov-y 98.11148315428528
+          :mode-2d true
+          :position [
+            -1.282930093578185
+            23.764755388172688
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/ui.atlas" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 1.765432098765525
+          :fov-y 2.2000000000001156
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/worldmap.atlas" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 1.765432098765525
+          :fov-y 2.2000000000001156
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/zones/farm.collection" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 5.322307692307894
+          :fov-y 2.2000000000000837
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/zones/village.collection" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 5.322307692307971
+          :fov-y 2.2000000000001156
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+    }
+  }
+  :workflow {
+    :open-tabs [
+      [
+      ]
+    ]
+    :recent-files [
+      [
+        "/tools/make_art.py"
+        :code
+      ]
+      [
+        "/main/crop.factory"
+        :form
+      ]
+      [
+        "/assets/images/crop_chili_young.png"
+        :scene
+      ]
+      [
+        "/assets/images/crop_chili_ripe.png"
+        :scene
+      ]
+      [
+        "/main/game.atlas"
+        :scene
+      ]
+      [
+        "/main/player.go"
+        :scene
+      ]
+      [
+        "/main/ui.atlas"
+        :scene
+      ]
+      [
+        "/main/map.lua"
+        :code
+      ]
+      [
+        "/zones/wat.collection"
+        :scene
+      ]
+      [
+        "/main/loader.script"
+        :code
+      ]
+      [
+        "/main/objects.lua"
+        :code
+      ]
+      [
+        "/main/main.collection"
+        :scene
+      ]
+      [
+        "/input/game.input_binding"
+        :form
+      ]
+      [
+        "/main/zones.lua"
+        :code
+      ]
+      [
+        "/main/items.lua"
+        :code
+      ]
+      [
+        "/main/hud.gui"
+        :scene
+      ]
+      [
+        "/main/hud.gui_script"
+        :code
+      ]
+      [
+        "/main/recipes.lua"
+        :code
+      ]
+      [
+        "/main/worldmap.atlas"
+        :scene
+      ]
+      [
+        "/zones/zone.lua"
+        :code
+      ]
+      [
+        "/main/state.lua"
+        :code
+      ]
+      [
+        "/zones/zone.script"
+        :code
+      ]
+      [
+        "/main/game.script"
+        :code
+      ]
+      [
+        "/main/game.go"
+        :scene
+      ]
+      [
+        "/main/inventory.lua"
+        :code
+      ]
+      [
+        "/main/quests.lua"
+        :code
+      ]
+      [
+        "/zones/village.collection"
+        :scene
+      ]
+      [
+        "/zones/farm.collection"
+        :scene
+      ]
+      [
+        "/tools/art_v13.py"
+        :code
+      ]
+    ]
+  }
+}

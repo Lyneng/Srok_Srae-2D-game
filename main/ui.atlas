@@ -1,0 +1,606 @@
+images {
+  image: "/assets/ui/banner.png"
+}
+images {
+  image: "/assets/ui/bar_frame.png"
+}
+images {
+  image: "/assets/ui/button.png"
+}
+images {
+  image: "/assets/ui/button_hot.png"
+}
+images {
+  image: "/assets/ui/flag_0.png"
+}
+images {
+  image: "/assets/ui/flag_1.png"
+}
+images {
+  image: "/assets/ui/flag_2.png"
+}
+images {
+  image: "/assets/ui/flagpole.png"
+}
+images {
+  image: "/assets/ui/icon_acc_backpack.png"
+}
+images {
+  image: "/assets/ui/icon_acc_garland.png"
+}
+images {
+  image: "/assets/ui/icon_acc_hat_flower.png"
+}
+images {
+  image: "/assets/ui/icon_acc_hat_krama.png"
+}
+images {
+  image: "/assets/ui/icon_acc_hat_straw.png"
+}
+images {
+  image: "/assets/ui/icon_acc_necklace.png"
+}
+images {
+  image: "/assets/ui/icon_acc_scarf.png"
+}
+images {
+  image: "/assets/ui/icon_acc_sunglasses.png"
+}
+images {
+  image: "/assets/ui/icon_ak_ambok.png"
+}
+images {
+  image: "/assets/ui/icon_axe.png"
+}
+images {
+  image: "/assets/ui/icon_bai_sach_chrouk.png"
+}
+images {
+  image: "/assets/ui/icon_bamboo.png"
+}
+images {
+  image: "/assets/ui/icon_bamboo_rod.png"
+}
+images {
+  image: "/assets/ui/icon_bamboo_sprinkler.png"
+}
+images {
+  image: "/assets/ui/icon_banana.png"
+}
+images {
+  image: "/assets/ui/icon_bitter_melon.png"
+}
+images {
+  image: "/assets/ui/icon_catfish.png"
+}
+images {
+  image: "/assets/ui/icon_chi_bundle.png"
+}
+images {
+  image: "/assets/ui/icon_chili.png"
+}
+images {
+  image: "/assets/ui/icon_clay.png"
+}
+images {
+  image: "/assets/ui/icon_coconut.png"
+}
+images {
+  image: "/assets/ui/icon_copper.png"
+}
+images {
+  image: "/assets/ui/icon_copper_axe.png"
+}
+images {
+  image: "/assets/ui/icon_copper_bar.png"
+}
+images {
+  image: "/assets/ui/icon_copper_can.png"
+}
+images {
+  image: "/assets/ui/icon_copper_hoe.png"
+}
+images {
+  image: "/assets/ui/icon_copper_pickaxe.png"
+}
+images {
+  image: "/assets/ui/icon_copper_rod.png"
+}
+images {
+  image: "/assets/ui/icon_corn.png"
+}
+images {
+  image: "/assets/ui/icon_cucumber.png"
+}
+images {
+  image: "/assets/ui/icon_duck_egg.png"
+}
+images {
+  image: "/assets/ui/icon_durian.png"
+}
+images {
+  image: "/assets/ui/icon_egg.png"
+}
+images {
+  image: "/assets/ui/icon_eggplant.png"
+}
+images {
+  image: "/assets/ui/icon_feed.png"
+}
+images {
+  image: "/assets/ui/icon_fence.png"
+}
+images {
+  image: "/assets/ui/icon_fiber.png"
+}
+images {
+  image: "/assets/ui/icon_fish.png"
+}
+images {
+  image: "/assets/ui/icon_fish_amok.png"
+}
+images {
+  image: "/assets/ui/icon_fish_fry.png"
+}
+images {
+  image: "/assets/ui/icon_fish_trap.png"
+}
+images {
+  image: "/assets/ui/icon_fruit_shake.png"
+}
+images {
+  image: "/assets/ui/icon_giant_barb.png"
+}
+images {
+  image: "/assets/ui/icon_ginger.png"
+}
+images {
+  image: "/assets/ui/icon_goat_milk.png"
+}
+images {
+  image: "/assets/ui/icon_gold.png"
+}
+images {
+  image: "/assets/ui/icon_gold_chi.png"
+}
+images {
+  image: "/assets/ui/icon_grilled_fish.png"
+}
+images {
+  image: "/assets/ui/icon_grilled_squid.png"
+}
+images {
+  image: "/assets/ui/icon_hay.png"
+}
+images {
+  image: "/assets/ui/icon_hoe.png"
+}
+images {
+  image: "/assets/ui/icon_iced_coffee.png"
+}
+images {
+  image: "/assets/ui/icon_iced_tea.png"
+}
+images {
+  image: "/assets/ui/icon_jackfruit.png"
+}
+images {
+  image: "/assets/ui/icon_kampot_pepper.png"
+}
+images {
+  image: "/assets/ui/icon_kdam_chha.png"
+}
+images {
+  image: "/assets/ui/icon_kiln.png"
+}
+images {
+  image: "/assets/ui/icon_knife.png"
+}
+images {
+  image: "/assets/ui/icon_krama.png"
+}
+images {
+  image: "/assets/ui/icon_kuy_teav.png"
+}
+images {
+  image: "/assets/ui/icon_lemongrass.png"
+}
+images {
+  image: "/assets/ui/icon_lok_lak.png"
+}
+images {
+  image: "/assets/ui/icon_long_bean.png"
+}
+images {
+  image: "/assets/ui/icon_mango.png"
+}
+images {
+  image: "/assets/ui/icon_mekong_catfish.png"
+}
+images {
+  image: "/assets/ui/icon_milk.png"
+}
+images {
+  image: "/assets/ui/icon_morning_glory.png"
+}
+images {
+  image: "/assets/ui/icon_mushroom.png"
+}
+images {
+  image: "/assets/ui/icon_mustard_greens.png"
+}
+images {
+  image: "/assets/ui/icon_nom_pang.png"
+}
+images {
+  image: "/assets/ui/icon_num_banh_chok.png"
+}
+images {
+  image: "/assets/ui/icon_num_krok.png"
+}
+images {
+  image: "/assets/ui/icon_palm_juice.png"
+}
+images {
+  image: "/assets/ui/icon_palm_sugar.png"
+}
+images {
+  image: "/assets/ui/icon_papaya.png"
+}
+images {
+  image: "/assets/ui/icon_peanut.png"
+}
+images {
+  image: "/assets/ui/icon_pickaxe.png"
+}
+images {
+  image: "/assets/ui/icon_prawn.png"
+}
+images {
+  image: "/assets/ui/icon_pumpkin.png"
+}
+images {
+  image: "/assets/ui/icon_rice.png"
+}
+images {
+  image: "/assets/ui/icon_rumduol.png"
+}
+images {
+  image: "/assets/ui/icon_sapling_banana.png"
+}
+images {
+  image: "/assets/ui/icon_sapling_coconut.png"
+}
+images {
+  image: "/assets/ui/icon_sapling_durian.png"
+}
+images {
+  image: "/assets/ui/icon_sapling_jackfruit.png"
+}
+images {
+  image: "/assets/ui/icon_sapling_mango.png"
+}
+images {
+  image: "/assets/ui/icon_sapling_papaya.png"
+}
+images {
+  image: "/assets/ui/icon_scarecrow.png"
+}
+images {
+  image: "/assets/ui/icon_seed_bitter_melon.png"
+}
+images {
+  image: "/assets/ui/icon_seed_chili.png"
+}
+images {
+  image: "/assets/ui/icon_seed_corn.png"
+}
+images {
+  image: "/assets/ui/icon_seed_cucumber.png"
+}
+images {
+  image: "/assets/ui/icon_seed_eggplant.png"
+}
+images {
+  image: "/assets/ui/icon_seed_ginger.png"
+}
+images {
+  image: "/assets/ui/icon_seed_kampot_pepper.png"
+}
+images {
+  image: "/assets/ui/icon_seed_lemongrass.png"
+}
+images {
+  image: "/assets/ui/icon_seed_long_bean.png"
+}
+images {
+  image: "/assets/ui/icon_seed_morning_glory.png"
+}
+images {
+  image: "/assets/ui/icon_seed_mustard_greens.png"
+}
+images {
+  image: "/assets/ui/icon_seed_peanut.png"
+}
+images {
+  image: "/assets/ui/icon_seed_pumpkin.png"
+}
+images {
+  image: "/assets/ui/icon_seed_rice.png"
+}
+images {
+  image: "/assets/ui/icon_seed_sugarcane.png"
+}
+images {
+  image: "/assets/ui/icon_seed_sweet_potato.png"
+}
+images {
+  image: "/assets/ui/icon_seed_taro.png"
+}
+images {
+  image: "/assets/ui/icon_seed_tomato.png"
+}
+images {
+  image: "/assets/ui/icon_seed_watermelon.png"
+}
+images {
+  image: "/assets/ui/icon_shirt.png"
+}
+images {
+  image: "/assets/ui/icon_sickle.png"
+}
+images {
+  image: "/assets/ui/icon_snakehead.png"
+}
+images {
+  image: "/assets/ui/icon_stone.png"
+}
+images {
+  image: "/assets/ui/icon_sugarcane.png"
+}
+images {
+  image: "/assets/ui/icon_sugarcane_juice.png"
+}
+images {
+  image: "/assets/ui/icon_sweet_potato.png"
+}
+images {
+  image: "/assets/ui/icon_taro.png"
+}
+images {
+  image: "/assets/ui/icon_tomato.png"
+}
+images {
+  image: "/assets/ui/icon_trey_riel.png"
+}
+images {
+  image: "/assets/ui/icon_water.png"
+}
+images {
+  image: "/assets/ui/icon_water_jar.png"
+}
+images {
+  image: "/assets/ui/icon_watering_can.png"
+}
+images {
+  image: "/assets/ui/icon_watermelon.png"
+}
+images {
+  image: "/assets/ui/icon_wood.png"
+}
+images {
+  image: "/assets/ui/icon_workbench.png"
+}
+images {
+  image: "/assets/ui/logo.png"
+}
+images {
+  image: "/assets/ui/panel.png"
+}
+images {
+  image: "/assets/ui/panel_dark.png"
+}
+images {
+  image: "/assets/ui/portrait_achar_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_achar_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_chantrea_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_chantrea_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_chea_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_chea_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_chief_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_chief_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_grandma_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_grandma_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_grandpa_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_grandpa_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_kid_boy_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_kid_boy_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_kid_girl_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_kid_girl_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_kid_small_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_kid_small_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_lina_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_lina_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_man1_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_man1_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_man2_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_man2_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_man3_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_man3_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_meas_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_meas_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_monk_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_monk_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_nimol_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_nimol_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_pou_rith_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_pou_rith_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_srey_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_srey_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_sreypov_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_sreypov_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_vendor_f_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_vendor_f_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_vendor_m_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_vendor_m_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_vuth_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_vuth_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_woman1_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_woman1_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_woman2_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_woman2_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_woman3_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_woman3_neutral.png"
+}
+images {
+  image: "/assets/ui/portrait_yeay_sok_happy.png"
+}
+images {
+  image: "/assets/ui/portrait_yeay_sok_neutral.png"
+}
+images {
+  image: "/assets/ui/slot.png"
+}
+images {
+  image: "/assets/ui/slot_selected.png"
+}
+images {
+  image: "/assets/ui/ui_coin.png"
+}
+images {
+  image: "/assets/ui/ui_energy.png"
+}
+images {
+  image: "/assets/ui/ui_heart.png"
+}
+images {
+  image: "/assets/ui/ui_hunger.png"
+}
+images {
+  image: "/assets/ui/ui_marker.png"
+}
+images {
+  image: "/assets/ui/ui_moon.png"
+}
+images {
+  image: "/assets/ui/ui_rain.png"
+}
+images {
+  image: "/assets/ui/ui_season_cool.png"
+}
+images {
+  image: "/assets/ui/ui_season_hot.png"
+}
+images {
+  image: "/assets/ui/ui_season_rainy.png"
+}
+images {
+  image: "/assets/ui/ui_sun.png"
+}
+images {
+  image: "/assets/ui/ui_thirst.png"
+}
+images {
+  image: "/assets/ui/white.png"
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

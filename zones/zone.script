@@ -1,0 +1,15 @@
+local S = require "main.state"
+function init(self)
+	local url = msg.url("#ground")
+	local x0, y0, w, h = tilemap.get_bounds(url)
+	local grid = { w = w, h = h, collision = {}, farm = {}, water = {} }
+	for layer, t in pairs({ collision = grid.collision, farm = grid.farm, water = grid.water }) do
+		for y = y0, y0 + h - 1 do
+			for x = x0, x0 + w - 1 do
+				if tilemap.get_tile(url, layer, x, y) ~= 0 then t[x .. "," .. y] = true end
+			end
+		end
+		tilemap.set_visible(url, layer, false)
+	end
+	S.grid = grid
+end

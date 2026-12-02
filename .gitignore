@@ -1,0 +1,5 @@
+/.internal
+/build
+/.externalToolBuilders
+.DS_Store
+/builds

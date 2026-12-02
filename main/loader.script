@@ -1,0 +1,15 @@
+local zones = require "main.zones"
+local S = require "main.state"
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("change_zone") then
+		if self.current then msg.post(zones.list[self.current].proxy, "unload") end
+		self.current = message.to
+		self.spawn = message.spawn
+		msg.post(zones.list[message.to].proxy, "async_load")
+	elseif message_id == hash("proxy_loaded") then
+		msg.post(sender, "enable")
+		S.zone = self.current
+		msg.post("#game", "zone_ready", { spawn = self.spawn })
+	end
+end
